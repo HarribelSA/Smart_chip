@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>يَقِظ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;800&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap">
+<style>
+:root{--ink:#14121C;--ink2:#1D1A28;--line:#2E2A3A;--muted:#A59FB2;--sand:#F4EFE6;--saffron:#F0A42B;--jade:#1FA38A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 70% 10%,#221E30,var(--ink) 65%);color:var(--sand);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;padding-block:48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:16px}
+h1{font-family:Alexandria,sans-serif;font-weight:800;font-size:56px;margin:0;line-height:1}
+.tag{color:var(--muted);margin:6px 0 0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:8px;background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:22px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+a.card:hover,a.card:focus-visible{border-color:var(--saffron);transform:translateY(-2px);outline:none}
+a.card b{font-family:Alexandria,sans-serif;font-weight:500;font-size:20px}
+a.card span{color:var(--muted);font-size:14px;line-height:1.6}
+a.card i{font-style:normal;color:var(--saffron);font-size:13px;margin-top:auto}
+.note{color:var(--muted);font-size:13px;line-height:1.7;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg width="72" height="72" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.2" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+    <div><h1>يَقِظ</h1><p class="tag">شريحة ذكية لطرق أكثر أماناً · YAQIZ</p></div>
+  </div>
+  <div class="grid">
+    <a class="card" href="site/"><b>منصة الشريحة (الكمبيوتر)</b><span>كاميرا المقصورة بالذكاء الاصطناعي، كشف الدم والإصابات، سيناريوهات الحوادث، واستجابة الطوارئ.</span><i>افتح ←</i></a>
+    <a class="card" href="app/"><b>تطبيق الجوال</b><span>صحة المركبة، الرحلات، السلامة، التأمين والمطالبات، والحساب.</span><i>افتح ←</i></a>
+    <a class="card" href="dashboard/"><b>داشبورد الشركة</b><span>الحوادث والمطالبات والمخالفات ونقاط القيادة لكل المركبات.</span><i>افتح ←</i></a>
+    <a class="card" href="site/#ops"><b>غرفة العمليات</b><span>سجل الحوادث المباشر من الشريحة.</span><i>افتح ←</i></a>
+  </div>
+  <p class="note">نسخة تجريبية: بيانات المركبة والتأمين والداشبورد محاكاة أو عينة مولّدة حتى ربط الشريحة بمركبة حقيقية.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داشبورد يَقِظ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--color-fg:#F4EFE6;--color-fg-muted:#A59FB2;--color-bg:#14121C;--color-panel:#1D1A28;--color-border-line:#2E2A3A;--color-ok:#3FD0B2;--color-warn:#F0A42B;--color-bad:#FF8A6E;
+--font-anthropic-sans:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-anthropic-serif:"Alexandria","IBM Plex Sans Arabic",serif;
+--cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-gap-xl:28px;--cds-pad-lg:18px;--cds-radius:18px;
+--cds-chart-grid:#2E2A3A;--cds-chart-status-critical:#E0553A;--cds-text-secondary:#A59FB2;--cds-surface-popover:#262233;--cds-border:#3A3449;--cds-shadow-popover:0 8px 24px #0008;color-scheme:dark}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);padding:28px max(16px,env(safe-area-inset-left,0px))}
+#dash-root{max-width:1200px;margin:0 auto}
+.dash-skeleton:empty::before{content:"…"}
+</style>
+<script src="d3.min.js"></script>
+<script>
+// Minimal stand-in for the hosted dashboard runtime: loads the sample CSVs and runs the same page code.
+(function () {
+  const files = { vehicles: "vehicles.csv", incidents: "incidents.csv", claims: "claims.csv", violations: "violations.csv" };
+  const data = {}, calcs = {}, draws = [], hooks = [];
+  const status = (id) => (id in data ? "ok" : "loading");
+  function get(id) {
+    if (calcs[id]) { const c = calcs[id]; if (!c.inputs.every((i) => get(i).status === "ok")) return { status: "loading", data: null }; return { status: "ok", data: c.fn(...c.inputs.map((i) => get(i).data)) }; }
+    return { status: status(id), data: data[id] || [] };
+  }
+  function run() { hooks.forEach((f) => f()); draws.forEach(([n, fn]) => document.querySelectorAll(`[data-draw="${n}"]`).forEach((el) => fn(el))); }
+  window.dash = {
+    data: get, calc: (id, c) => { calcs[id] = c; }, loader: () => {}, onData: (f) => { hooks.push(f); f(); },
+    draw: (n, fn) => { if (typeof fn === "function") draws.push([n, fn]); else if (!fn) run(); },
+    colors: ["#F0A42B", "#1FA38A", "#8E86A6", "#E0553A"], params: () => ({}), setParams: () => {}, resetParams: () => {}, setLink: () => {}, refresh: () => {},
+  };
+  window.addEventListener("DOMContentLoaded", async () => {
+    await Promise.all(Object.entries(files).map(async ([id, f]) => { data[id] = await d3.csv(f); }));
+    run(); let w = 0; window.addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; run(); } });
+  });
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
+<style>
+.yq{direction:rtl;display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans)}
+.yq h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.yq h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.yq .lead{color:var(--color-fg);font-size:var(--cds-font-size-body);margin:6px 0 0;max-width:70ch}
+.yq .lead b{font-variant-numeric:tabular-nums}
+.yq .note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0}
+.yq .sim{display:inline-block;border:1px dashed var(--color-warn);color:var(--color-warn);border-radius:999px;padding:2px 10px;font-size:var(--cds-font-size-caption);margin-top:8px}
+.yq .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.yq .tile,.yq .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.yq .tile .k{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.yq .tile .v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:4px}
+.yq .tile .s{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px}
+.yq .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-md)}
+.yq .card h2{margin-bottom:4px}
+.yq .chart{position:relative;min-height:240px;margin-top:var(--cds-gap-sm)}
+.yq .chart svg{display:block;width:100%}
+.yq .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption)}
+.yq .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.yq .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:6px}
+.yq .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.yq .tw{overflow-x:auto;margin-top:var(--cds-gap-sm)}
+.yq table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.yq th{color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);text-align:start;padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.yq td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.yq .sev{display:inline-block;border-radius:999px;padding:1px 9px}
+.yq .sev-h{background:color-mix(in srgb,var(--color-bad) 18%,transparent);color:var(--color-bad)}
+.yq .sev-m{background:color-mix(in srgb,var(--color-warn) 18%,transparent);color:var(--color-warn)}
+.yq .sev-l{background:color-mix(in srgb,var(--color-ok) 18%,transparent);color:var(--color-ok)}
+.yq .bad{color:var(--color-bad)} .yq .warn{color:var(--color-warn)} .yq .ok{color:var(--color-ok)}
+.yq details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+</style>
+
+<div class="yq" dir="rtl" lang="ar" data-read>
+  <header id="top">
+    <h1>لوحة يَقِظ للعمليات والتأمين</h1>
+    <p class="lead">في آخر 90 يوماً رصدت شرائح يَقِظ <b data-draw="t-inc" data-source="kpis" data-field="incidents" data-row="0" class="dash-skeleton"></b> حادثاً، منها <b data-draw="t-high" data-source="kpis" data-field="high" data-row="0" class="dash-skeleton"></b> عالية الخطورة، ووصل الإسعاف بمتوسط <b data-draw="t-amb" data-source="kpis" data-field="avg_ambulance_min" data-row="0" class="dash-skeleton"></b> دقيقة من لحظة الرصد.</p>
+    <span class="sim">بيانات تجريبية مولّدة للعرض، وليست عملاء حقيقيين</span> <a href="../site/#ops" style="color:var(--color-warn);font-size:12px;margin-inline-start:10px">غرفة العمليات المباشرة</a>
+  </header>
+
+  <section class="tiles" id="kpis">
+    <div class="tile"><div class="k">المركبات المشتركة</div><div class="v" data-draw="k-veh" data-source="kpis" data-field="vehicles" data-row="0">—</div><div class="s">الشرائح المتصلة: <span data-draw="k-conn" data-source="kpis" data-field="connected" data-row="0">—</span></div></div>
+    <div class="tile"><div class="k">حوادث آخر 90 يوماً</div><div class="v" data-draw="k-inc" data-source="kpis" data-field="incidents" data-row="0">—</div><div class="s">عالية الخطورة: <span data-draw="k-high" data-source="kpis" data-field="high" data-row="0">—</span></div></div>
+    <div class="tile"><div class="k">متوسط زمن الرصد</div><div class="v"><span data-draw="k-det" data-source="kpis" data-field="avg_detect_s" data-row="0">—</span> ث</div><div class="s">من الصدمة إلى بدء الاستجابة</div></div>
+    <div class="tile"><div class="k">متوسط وصول الإسعاف</div><div class="v"><span data-draw="k-amb" data-source="kpis" data-field="avg_ambulance_min" data-row="0">—</span> د</div><div class="s">في الحوادث التي طُلب لها إسعاف</div></div>
+    <div class="tile"><div class="k">مطالبات مفتوحة</div><div class="v" data-draw="k-open" data-source="kpis" data-field="open_claims" data-row="0">—</div><div class="s">بقيمة <span data-draw="k-openamt" data-source="kpis" data-field="open_amount" data-row="0">—</span> ريال</div></div>
+    <div class="tile"><div class="k">متوسط نقاط القيادة</div><div class="v" data-draw="k-score" data-source="kpis" data-field="avg_score" data-row="0">—</div><div class="s">من 100، لكل المركبات</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="card" id="weekly">
+      <h2>الحوادث أسبوعياً حسب الخطورة</h2>
+      <p class="note">آخر 13 أسبوعاً</p>
+      <div class="chart" data-draw="c-weekly" data-source="inc_weekly"></div>
+      <div class="legend"><span><i style="background:var(--cds-chart-status-critical)"></i>عالٍ</span><span><i style="background:var(--color-warn)"></i>متوسط</span><span><i style="background:var(--color-ok)"></i>منخفض</span></div>
+    </div>
+    <div class="card" id="types">
+      <h2>أنواع الحوادث</h2>
+      <p class="note">عدد الحوادث في آخر 90 يوماً</p>
+      <div class="chart" data-draw="c-types" data-source="inc_types"></div>
+    </div>
+    <div class="card" id="claims-status">
+      <h2>المطالبات حسب الحالة</h2>
+      <p class="note">القيمة بالريال، وعدد المطالبات بجانب كل شريط</p>
+      <div class="chart" data-draw="c-claims" data-source="claims_status"></div>
+    </div>
+    <div class="card" id="roads">
+      <h2>مخالفات السرعة حسب الطريق</h2>
+      <p class="note">آخر 30 يوماً، بعد هامش 5 كم/س فوق الحد</p>
+      <div class="chart" data-draw="c-roads" data-source="viol_road"></div>
+    </div>
+    <div class="card" id="scores">
+      <h2>توزيع نقاط القيادة</h2>
+      <p class="note">عدد المركبات في كل فئة نقاط. النقاط الأعلى تعني خصم تأمين أكبر.</p>
+      <div class="chart" data-draw="c-scores" data-source="vehicles"></div>
+    </div>
+    <div class="card" id="cities">
+      <h2>الحوادث حسب المدينة</h2>
+      <p class="note">آخر 90 يوماً</p>
+      <div class="chart" data-draw="c-cities" data-source="inc_cities"></div>
+    </div>
+  </section>
+
+  <section class="card" id="recent">
+    <h2>آخر الحوادث المرصودة</h2>
+    <p class="note">كل حادث كما سجلته الشريحة، مع الإسعاف ورقم المطالبة إن فُتحت</p>
+    <div class="tw"><table data-source="incidents" data-row-key="date,time">
+      <thead><tr><th data-field="date">التاريخ</th><th data-field="time">الوقت</th><th data-field="vehicle_id">المركبة</th><th data-field="city">المدينة</th><th data-field="type">النوع</th><th data-field="severity">الخطورة</th><th data-field="impact_g">الصدمة G</th><th data-field="speed_kmh">السرعة</th><th data-field="ambulance_min">وصول الإسعاف (د)</th><th data-field="claim_id">المطالبة</th></tr></thead>
+      <tbody data-draw="tb-recent"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="attention">
+    <h2>مركبات تحتاج متابعة</h2>
+    <p class="note">نقاط قيادة أقل من 75، أو صحة مركبة أقل من 80، أو عطلان فأكثر</p>
+    <div class="tw"><table data-source="attention" data-row-key="vehicle_id">
+      <thead><tr><th data-field="vehicle_id">المركبة</th><th data-field="customer">العميل</th><th data-field="make">النوع</th><th data-field="city">المدينة</th><th data-field="driving_score">نقاط القيادة</th><th data-field="health">صحة المركبة</th><th data-field="faults">أعطال</th><th data-field="violations_month">مخالفات الشهر</th><th data-field="reason">السبب</th></tr></thead>
+      <tbody data-draw="tb-att"></tbody>
+    </table></div>
+  </section>
+
+  <details><summary>كيف تُحسب الأرقام</summary>
+    <p>زمن الرصد: من لحظة الصدمة حتى بدء الشريحة للاستجابة. وصول الإسعاف: من الرصد حتى وصول الفرقة. المطالبة المفتوحة: حالتها «تم الإرسال» أو «قيد المراجعة». نقاط القيادة من السرعة والفرملة والتسارع والقيادة الليلية خلال 30 يوماً.</p>
+  </details>
+</div>
+
+<script>
+const num = (v) => (v === null || v === "" || v === undefined ? null : +v);
+const fmt0 = d3.format(",.0f"), fmt1 = d3.format(".1f");
+const SEV = ["عالٍ", "متوسط", "منخفض"];
+const SEVCOL = { "عالٍ": "var(--cds-chart-status-critical)", "متوسط": "var(--color-warn)", "منخفض": "var(--color-ok)" };
+const TODAY = d3.utcParse("%Y-%m-%d")("2026-12-03");
+
+dash.calc("kpis", {
+  title: "المؤشرات الرئيسية", description: "أعداد ومتوسطات من المركبات والحوادث والمطالبات",
+  inputs: ["vehicles", "incidents", "claims"],
+  fn: (vehicles, incidents, claims) => {
+    const amb = incidents.map((r) => num(r.ambulance_min)).filter((x) => x !== null);
+    const open = claims.filter((c) => c.status === "تم الإرسال" || c.status === "قيد المراجعة");
+    return [{
+      vehicles: vehicles.length,
+      connected: vehicles.filter((v) => v.chip === "متصلة").length,
+      incidents: incidents.length,
+      high: incidents.filter((r) => r.severity === "عالٍ").length,
+      avg_detect_s: +d3.mean(incidents, (r) => num(r.detect_seconds)).toFixed(1),
+      avg_ambulance_min: amb.length ? +d3.mean(amb).toFixed(1) : null,
+      open_claims: open.length,
+      open_amount: d3.sum(open, (c) => num(c.amount)),
+      avg_score: Math.round(d3.mean(vehicles, (v) => num(v.driving_score))),
+    }];
+  },
+});
+dash.calc("inc_weekly", {
+  title: "الحوادث أسبوعياً", description: "عدد الحوادث في كل أسبوع من آخر 13 أسبوعاً حسب الخطورة",
+  inputs: ["incidents"],
+  fn: (incidents) => {
+    const parse = d3.utcParse("%Y-%m-%d"), rows = [];
+    for (let w = 12; w >= 0; w--) {
+      const end = d3.utcDay.offset(TODAY, -7 * w + 1), start = d3.utcDay.offset(end, -7);
+      const inW = incidents.filter((r) => { const d = parse(r.date); return d >= start && d < end; });
+      rows.push({ week: d3.utcFormat("%Y-%m-%d")(start), high: inW.filter((r) => r.severity === "عالٍ").length, medium: inW.filter((r) => r.severity === "متوسط").length, low: inW.filter((r) => r.severity === "منخفض").length });
+    }
+    return rows;
+  },
+});
+dash.calc("inc_types", {
+  title: "أنواع الحوادث", description: "عدد الحوادث لكل نوع", inputs: ["incidents"],
+  fn: (incidents) => d3.rollups(incidents, (v) => v.length, (r) => r.type).map(([type, count]) => ({ type, count })).sort((a, b) => b.count - a.count),
+});
+dash.calc("inc_cities", {
+  title: "الحوادث حسب المدينة", description: "عدد الحوادث لكل مدينة", inputs: ["incidents"],
+  fn: (incidents) => d3.rollups(incidents, (v) => v.length, (r) => r.city).map(([city, count]) => ({ city, count })).sort((a, b) => b.count - a.count),
+});
+dash.calc("claims_status", {
+  title: "المطالبات حسب الحالة", description: "عدد المطالبات ومجموع قيمتها لكل حالة", inputs: ["claims"],
+  fn: (claims) => ["تم الإرسال", "قيد المراجعة", "تمت الموافقة", "مرفوضة"].map((status) => { const c = claims.filter((x) => x.status === status); return { status, count: c.length, amount: d3.sum(c, (x) => num(x.amount)) }; }),
+});
+dash.calc("viol_road", {
+  title: "المخالفات حسب الطريق", description: "مجموع المخالفات لكل طريق في آخر 30 يوماً", inputs: ["violations"],
+  fn: (violations) => d3.rollups(violations, (v) => d3.sum(v, (r) => num(r.count)), (r) => r.road).map(([road, count]) => ({ road, count })).sort((a, b) => b.count - a.count),
+});
+dash.calc("attention", {
+  title: "مركبات تحتاج متابعة", description: "نقاط أقل من 75 أو صحة أقل من 80 أو عطلان فأكثر", inputs: ["vehicles"],
+  fn: (vehicles) => vehicles.filter((v) => num(v.driving_score) < 75 || num(v.health) < 80 || num(v.faults) >= 2).map((v) => ({
+    vehicle_id: v.vehicle_id, customer: v.customer, make: v.make, city: v.city, driving_score: num(v.driving_score), health: num(v.health), faults: num(v.faults), violations_month: num(v.violations_month),
+    reason: [num(v.driving_score) < 75 ? "قيادة خطرة" : null, num(v.health) < 80 ? "صحة منخفضة" : null, num(v.faults) >= 2 ? "أعطال متعددة" : null].filter(Boolean).join("، "),
+  })).sort((a, b) => a.driving_score - b.driving_score),
+});
+
+// ---- numbers in text and tiles ----
+function kpiDraw(name, field, f) {
+  dash.draw(name, (el) => {
+    const k = dash.data("kpis");
+    if (k.status !== "ok" || !k.data || !k.data[0]) { if (k.status !== "loading") el.classList.remove("dash-skeleton"); el.textContent = "—"; return; }
+    el.classList.remove("dash-skeleton");
+    const v = k.data[0][field]; el.textContent = v === null ? "—" : f ? f(v) : v;
+  });
+}
+kpiDraw("t-inc", "incidents"); kpiDraw("t-high", "high"); kpiDraw("t-amb", "avg_ambulance_min", fmt1);
+kpiDraw("k-veh", "vehicles"); kpiDraw("k-conn", "connected"); kpiDraw("k-inc", "incidents"); kpiDraw("k-high", "high");
+kpiDraw("k-det", "avg_detect_s", fmt1); kpiDraw("k-amb", "avg_ambulance_min", fmt1); kpiDraw("k-open", "open_claims"); kpiDraw("k-openamt", "open_amount", fmt0); kpiDraw("k-score", "avg_score");
+
+// ---- shared chart helpers ----
+function failed(el, s) { el.replaceChildren(); const p = document.createElement("p"); p.className = "note"; p.textContent = s === "error" ? "تعذر تحميل البيانات لهذا الرسم." : "—"; el.append(p); }
+function tip(el) { let t = el.querySelector(".tip"); if (!t) { t = document.createElement("div"); t.className = "tip"; t.hidden = true; el.append(t); } return t; }
+function showTip(el, t, ev, text) { const r = el.getBoundingClientRect(); t.textContent = text; t.hidden = false; const x = ev.clientX - r.left, y = ev.clientY - r.top; t.style.left = Math.max(0, Math.min(r.width - t.offsetWidth, x - t.offsetWidth / 2)) + "px"; t.style.top = Math.max(0, y - 40) + "px"; }
+
+// horizontal bars, labels on the right (RTL), bars growing to the left
+function hbars(el, rows, label, value, fmtV, color, extra) {
+  el.replaceChildren();
+  const W = el.clientWidth || 400, rowH = 30, H = rows.length * rowH + 8;
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", rows.map((r) => `${r[label]}: ${fmtV(r[value])}`).join("، "));
+  const probe = svg.append("text").attr("x", -999).attr("y", -999);
+  const lw = Math.min(W * 0.42, Math.max(60, ...rows.map((r) => { probe.text(r[label]); return probe.node().getComputedTextLength(); })) + 12);
+  probe.remove();
+  const vw = 70, x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[value]) || 1]).range([0, W - lw - vw]);
+  const t = tip(el);
+  rows.forEach((r, i) => {
+    const y = i * rowH + 4, g = svg.append("g");
+    g.append("text").attr("x", W).attr("y", y + 15).attr("text-anchor", "start").attr("direction", "rtl").text(r[label]);
+    g.append("rect").attr("x", W - lw - x(r[value])).attr("y", y + 2).attr("width", Math.max(2, x(r[value]))).attr("height", rowH - 12).attr("rx", 4).style("fill", color(r, i));
+    g.append("text").attr("x", W - lw - x(r[value]) - 6).attr("y", y + 15).attr("text-anchor", "start").text(fmtV(r[value]) + (extra ? extra(r) : ""));
+    g.on("pointermove", (ev) => showTip(el, t, ev, `${r[label]}: ${fmtV(r[value])}${extra ? extra(r) : ""}`)).on("pointerleave", () => { t.hidden = true; });
+  });
+  el.append(t);
+}
+function hbarDraw(name, src, label, value, fmtV, color, extra) {
+  dash.draw(name, (el) => { const d = dash.data(src); if (d.status !== "ok") return failed(el, d.status); hbars(el, d.data, label, value, fmtV, color, extra); });
+}
+hbarDraw("c-types", "inc_types", "type", "count", (v) => v, () => dash.colors[0]);
+hbarDraw("c-cities", "inc_cities", "city", "count", (v) => v, () => dash.colors[1] || dash.colors[0]);
+hbarDraw("c-roads", "viol_road", "road", "count", (v) => v, () => "var(--color-warn)");
+hbarDraw("c-claims", "claims_status", "status", "amount", (v) => fmt0(v), (r) => r.status === "مرفوضة" ? "var(--cds-chart-status-critical)" : r.status === "تمت الموافقة" ? "var(--color-ok)" : dash.colors[0], (r) => ` · ${r.count}`);
+
+// stacked weekly bars
+dash.draw("c-weekly", (el) => {
+  const d = dash.data("inc_weekly"); if (d.status !== "ok") return failed(el, d.status);
+  el.replaceChildren();
+  const W = el.clientWidth || 400, H = 220, m = { t: 8, r: 28, b: 26, l: 8 };
+  const keys = [["high", "عالٍ"], ["medium", "متوسط"], ["low", "منخفض"]];
+  const rows = d.data.slice().reverse();  // newest on the left reads naturally right-to-left: oldest on the right
+  const x = d3.scaleBand().domain(rows.map((r) => r.week)).range([W - m.r, m.l]).padding(0.25);
+  const ymax = d3.max(rows, (r) => r.high + r.medium + r.low) || 1;
+  const y = d3.scaleLinear().domain([0, Math.max(3, ymax)]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", "عدد الحوادث في كل أسبوع حسب الخطورة");
+  svg.append("g").selectAll("line").data(y.ticks(4)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", (v) => y(v)).attr("y2", (v) => y(v)).style("stroke", "var(--cds-chart-grid)");
+  svg.append("g").selectAll("text").data(y.ticks(4)).join("text").attr("x", W - m.r + 6).attr("y", (v) => y(v) + 4).text((v) => v);
+  const t = tip(el), fmtD = d3.utcFormat("%d/%m"), parse = d3.utcParse("%Y-%m-%d");
+  rows.forEach((r) => {
+    let acc = 0;
+    keys.forEach(([k, lab]) => {
+      if (!r[k]) return;
+      svg.append("rect").attr("x", x(r.week)).attr("width", x.bandwidth()).attr("y", y(acc + r[k])).attr("height", y(acc) - y(acc + r[k])).style("fill", SEVCOL[lab]);
+      acc += r[k];
+    });
+    svg.append("rect").attr("x", x(r.week)).attr("width", x.bandwidth()).attr("y", m.t).attr("height", H - m.b - m.t).style("fill", "transparent")
+      .on("pointermove", (ev) => showTip(el, t, ev, `أسبوع ${fmtD(parse(r.week))}: عالٍ ${r.high} · متوسط ${r.medium} · منخفض ${r.low}`)).on("pointerleave", () => { t.hidden = true; });
+  });
+  const every = W < 420 ? 3 : 2;
+  svg.append("g").selectAll("text").data(rows.filter((_, i) => i % every === 0)).join("text").attr("x", (r) => x(r.week) + x.bandwidth() / 2).attr("y", H - 8).attr("text-anchor", "middle").text((r) => fmtD(parse(r.week)));
+  el.append(t);
+});
+
+// score histogram
+dash.draw("c-scores", (el) => {
+  const d = dash.data("vehicles"); if (d.status !== "ok") return failed(el, d.status);
+  el.replaceChildren();
+  const bins = [[50, 60], [60, 70], [70, 80], [80, 90], [90, 101]].map(([a, b]) => ({ label: `${a}–${Math.min(b, 100)}`, a, count: d.data.filter((v) => +v.driving_score >= a && +v.driving_score < b).length }));
+  const W = el.clientWidth || 400, H = 220, m = { t: 18, r: 8, b: 26, l: 8 };
+  const x = d3.scaleBand().domain(bins.map((b) => b.label)).range([W - m.r, m.l]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, d3.max(bins, (b) => b.count) || 1]).range([H - m.b, m.t]);
+  const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", bins.map((b) => `${b.label}: ${b.count}`).join("، "));
+  bins.forEach((b) => {
+    svg.append("rect").attr("x", x(b.label)).attr("width", x.bandwidth()).attr("y", y(b.count)).attr("height", H - m.b - y(b.count)).attr("rx", 4).style("fill", b.a < 70 ? "var(--cds-chart-status-critical)" : b.a < 80 ? "var(--color-warn)" : dash.colors[0]);
+    svg.append("text").attr("x", x(b.label) + x.bandwidth() / 2).attr("y", y(b.count) - 5).attr("text-anchor", "middle").text(b.count);
+    svg.append("text").attr("x", x(b.label) + x.bandwidth() / 2).attr("y", H - 8).attr("text-anchor", "middle").text(b.label);
+  });
+});
+
+// tables
+const SEVCLS = { "عالٍ": "sev sev-h", "متوسط": "sev sev-m", "منخفض": "sev sev-l" };
+function cell(tr, text, cls) { const td = document.createElement("td"); if (cls) { const s = document.createElement("span"); s.className = cls; s.textContent = text; td.append(s); } else td.textContent = text; tr.append(td); }
+dash.draw("tb-recent", (tb) => {
+  const d = dash.data("incidents"); tb.replaceChildren();
+  if (d.status !== "ok") { const tr = document.createElement("tr"); cell(tr, d.status === "error" ? "تعذر تحميل الحوادث." : "—"); tb.append(tr); return; }
+  d.data.slice(0, 12).forEach((r) => {
+    const tr = document.createElement("tr");
+    cell(tr, r.date); cell(tr, r.time); cell(tr, r.vehicle_id); cell(tr, r.city); cell(tr, r.type); cell(tr, r.severity, SEVCLS[r.severity]);
+    cell(tr, r.impact_g); cell(tr, r.speed_kmh); cell(tr, r.ambulance_min || "—"); cell(tr, r.claim_id || "—");
+    tb.append(tr);
+  });
+});
+dash.draw("tb-att", (tb) => {
+  const d = dash.data("attention"); tb.replaceChildren();
+  if (d.status !== "ok") { const tr = document.createElement("tr"); cell(tr, d.status === "error" ? "تعذر تحميل المركبات." : "—"); tb.append(tr); return; }
+  d.data.forEach((r) => {
+    const tr = document.createElement("tr");
+    cell(tr, r.vehicle_id); cell(tr, r.customer); cell(tr, r.make); cell(tr, r.city);
+    cell(tr, r.driving_score, r.driving_score < 75 ? "bad" : null); cell(tr, r.health, r.health < 80 ? "warn" : null); cell(tr, r.faults); cell(tr, r.violations_month); cell(tr, r.reason);
+    tb.append(tr);
+  });
+});
+</script>
+
+</div>
+</body>
+</html>

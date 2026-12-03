@@ -1,8 +1,11 @@
 import tensorflow as tf
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
+import json
 import os
 
-DATASET_DIR = "training_data/"
+from config import CLASS_INDEX_PATH, MODEL_PATH, TRAINING_DIR
+
+DATASET_DIR = TRAINING_DIR
 IMG_SIZE = 224
 BATCH = 16
 
@@ -45,6 +48,11 @@ final_model.compile(
 
 final_model.fit(train, validation_data=val, epochs=10)
 
-final_model.save("model/injury_model.h5")
+final_model.save(MODEL_PATH)
 
-print("Model Saved → model/injury_model.h5")
+# Save the class order Keras used, so the app reads predictions correctly.
+with open(CLASS_INDEX_PATH, "w", encoding="utf-8") as f:
+    json.dump(train.class_indices, f)
+
+print("Model saved:", MODEL_PATH)
+print("Classes:", train.class_indices)

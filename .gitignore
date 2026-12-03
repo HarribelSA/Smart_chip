@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.idea/workspace.xml
+PythonProject/data/
+PythonProject/reports/
+PythonProject/yolov8n-pose.pt
+yolov8n-pose.pt

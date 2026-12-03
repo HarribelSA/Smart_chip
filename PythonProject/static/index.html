@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يَقِظ · لوحة المراقبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.4" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+      <span>يَقِظ</span>
+    </div>
+    <nav class="nav">
+      <a href="#live" class="active">المراقبة الحية</a>
+      <a href="#tracking">الموقع والتتبع</a>
+      <a href="#speed">مخالفات السرعة</a>
+      <a href="#health">تشخيص الأعطال</a>
+      <a href="#vehicle">بيانات المركبة</a>
+      <a href="#analyze">تحليل ملف</a>
+    </nav>
+    <div class="status-box">
+      <span class="muted">الكاميرا</span>
+      <span id="cam-status">...</span>
+      <span class="muted small" id="cam-backend"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div>
+        <h1>المراقبة الحية</h1>
+        <p class="muted" id="clock">جارٍ الاتصال بالشريحة...</p>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" id="btn-report">حفظ التقرير الطبي</button>
+        <button class="btn danger" id="btn-crash">محاكاة حادث</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="card kpi" id="kpi-risk"><span class="muted">مستوى الخطورة</span><b id="risk">-</b><span class="small" id="risk-en"></span></div>
+      <div class="card kpi"><span class="muted">السرعة الحالية</span><b><span id="speed-now">0</span><small> كم/س</small></b><span class="small" id="speed-limit"></span></div>
+      <div class="card kpi"><span class="muted">الركاب المرصودون</span><b id="pcount">0</b><span class="small muted" id="model-line"></span></div>
+      <div class="card kpi"><span class="muted">صحة المركبة</span><b id="health-score">-</b><span class="small muted">من 100</span></div>
+      <div class="card kpi"><span class="muted">مخالفات السرعة</span><b id="vcount" class="saffron">0</b><span class="small muted">منذ التشغيل</span></div>
+    </section>
+
+    <section id="live" class="grid2">
+      <div class="card pad0">
+        <div class="card-head"><h2>كاميرا المقصورة</h2><span class="pill" id="live-pill">مباشر</span></div>
+        <img class="video" src="/video" alt="بث كاميرا المقصورة مع تحديد الركاب">
+        <div class="legend"><span><i style="background:#1FA38A"></i>منخفض</span><span><i style="background:#F0A42B"></i>متوسط</span><span><i style="background:#E0553A"></i>عالٍ / دم</span></div>
+      </div>
+      <div class="col">
+        <div class="card" id="crash-card">
+          <div class="card-head"><h2>الحادث</h2><button class="link" id="btn-reset">إعادة الضبط</button></div>
+          <div id="crash-body" class="muted">لا يوجد حادث. الشريحة تراقب التباطؤ المفاجئ واهتزاز الكاميرا.</div>
+          <div class="mini-grid">
+            <div class="mini"><span class="muted small">التباطؤ</span><b id="decel">0</b><span class="small muted">G</span></div>
+            <div class="mini"><span class="muted small">اهتزاز الكاميرا</span><b id="shock">0</b><span class="small muted">%</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>حالة الركاب</h2></div>
+          <div id="people" class="list"><p class="muted">لا يوجد أشخاص أمام الكاميرا.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracking" class="grid2">
+      <div class="card pad0">
+        <div class="card-head"><h2>الموقع الحي</h2><span class="muted small" id="road"></span></div>
+        <div id="map"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>تتبع المركبة</h2><span class="pill" id="lost-pill">وضع طبيعي</span></div>
+        <div class="mini-grid">
+          <div class="mini"><span class="muted small">الإحداثيات</span><span id="coords">-</span></div>
+          <div class="mini"><span class="muted small">عن نطاق الأمان</span><span id="zone">-</span></div>
+          <div class="mini"><span class="muted small">نقاط المسار المسجلة</span><span id="tpoints">0</span></div>
+          <div class="mini"><span class="muted small">خرائط Google</span><a id="maplink" href="#" target="_blank" rel="noopener">فتح الموقع</a></div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="btn-lost">الإبلاغ عن فقدان المركبة</button>
+          <button class="btn ghost" id="btn-found">تم العثور عليها</button>
+        </div>
+        <h3>التنبيهات</h3>
+        <ul id="alerts" class="alerts"></ul>
+      </div>
+    </section>
+
+    <section id="speed" class="card">
+      <div class="card-head"><h2>مخالفات السرعة</h2><span class="muted small">تُسجّل في data/speed_violations.csv</span></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>الوقت</th><th>الطريق</th><th>الحد</th><th>أعلى سرعة</th><th>التجاوز</th><th>الدرجة</th></tr></thead>
+        <tbody id="vbody"><tr><td colspan="6" class="muted">لا توجد مخالفات حتى الآن.</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <section id="health" class="grid2">
+      <div class="card">
+        <div class="card-head"><h2>أنظمة المركبة</h2><button class="link" id="btn-clear">مسح الأكواد</button></div>
+        <div id="systems" class="sys-grid"></div>
+        <h3>القراءات الحية</h3>
+        <div id="readings" class="readings"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>الأعطال المكتشفة</h2></div>
+        <div id="faults" class="list"><p class="muted">لا توجد أعطال.</p></div>
+      </div>
+    </section>
+
+    <section id="vehicle" class="grid2">
+      <div class="card">
+        <div class="card-head"><h2>بيانات المركبة</h2></div>
+        <dl id="vinfo" class="dl"></dl>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>بيانات المالك</h2></div>
+        <dl id="oinfo" class="dl"></dl>
+      </div>
+    </section>
+
+    <section id="analyze" class="card">
+      <div class="card-head"><h2>تحليل صورة أو فيديو بالنموذج</h2></div>
+      <form id="upload" class="row">
+        <label class="file">اختر ملفاً<input type="file" name="file" accept="image/*,video/*" required></label>
+        <button class="btn primary" type="submit">تحليل</button>
+        <span id="analyze-out" class="muted"></span>
+      </form>
+    </section>
+    <p class="muted small foot">يَقِظ · بيانات GPS وOBD محاكاة حتى توصيل العتاد الحقيقي.</p>
+  </main>
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

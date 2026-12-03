@@ -1,0 +1,619 @@
+<title>تطبيق يَقِظ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: a phone app column (max 440px) with a sticky top bar and a fixed bottom tab bar; centered on wide screens. */
+:root{
+  --ink:#14121C; --ink2:#1D1A28; --ink3:#262233; --line:#2E2A3A; --muted:#A59FB2; --sand:#F4EFE6;
+  --saffron:#F0A42B; --jade:#1FA38A; --jade-hi:#3FD0B2; --ember:#E0553A; --ember-hi:#FF8A6E; --dune:#8E86A6;
+  --display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif; --body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{background:#0E0C14;color:var(--sand)}
+body{font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--saffron);outline-offset:2px}
+.app{max-width:440px;margin:0 auto;min-height:100vh;background:var(--ink);position:relative;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:14px 10px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));border-bottom:1px solid transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:var(--display);font-weight:800;font-size:20px}
+.sim{font-size:11px;color:var(--saffron);border:1px dashed #6B5222;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--ink2);display:grid;place-items:center;position:relative}
+.iconbtn .dot{position:absolute;top:8px;inset-inline-end:9px;width:8px;height:8px;border-radius:50%;background:var(--ember)}
+.view{padding-block:6px 20px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:22px;font-weight:700}
+h2{font-size:16px;font-weight:500}
+.muted{color:var(--muted)} .small{font-size:13px} .xs{font-size:12px}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:16px}
+.hero{background:linear-gradient(165deg,#231E31,#1A1724)}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--ink2);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0;border:1px solid var(--line)}
+.tile b{font-family:var(--display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile small{font-size:11px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:999px;background:var(--ink3);white-space:nowrap}
+.pill.ok{background:#12302A;color:var(--jade-hi)} .pill.warn{background:#3A2A12;color:var(--saffron)} .pill.bad{background:#3A1A14;color:var(--ember-hi)}
+.pill .d{width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok-t{color:var(--jade-hi)} .warn-t{color:var(--saffron)} .bad-t{color:var(--ember-hi)}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.li:last-child{border-bottom:0}
+.li .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--ink3)}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-weight:600;font-size:14px}
+.li .tx span{font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;text-align:end;font-weight:500}
+.btn{border:0;border-radius:14px;padding:12px 16px;min-height:44px;font-weight:600;background:var(--ink3);border:1px solid var(--line)}
+.btn.primary{background:var(--saffron);color:var(--ink);border-color:var(--saffron)}
+.btn.danger{background:var(--ember);color:#1E0A05;border-color:var(--ember)}
+.btn.jade{background:var(--jade);color:#0B2A24;border-color:var(--jade)}
+.btn.block{width:100%}
+.seg{display:flex;background:var(--ink2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--ink3);color:var(--sand)}
+.sos{display:flex;align-items:center;gap:14px;background:var(--ember);color:#1E0A05;border-radius:22px;padding:16px 18px;border:0;width:100%;text-align:start;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.sos .c{width:50px;height:50px;border-radius:50%;background:#1E0A05;color:var(--ember-hi);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px;flex:none}
+.sos .fillbar{position:absolute;inset:0;background:#00000030;transform-origin:right;transform:scaleX(0)}
+[dir=ltr] .sos .fillbar{transform-origin:left}
+.sos strong{font-size:17px;display:block}
+.bar{height:8px;border-radius:99px;background:var(--ink3);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--jade)}
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:#17151FF2;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);z-index:6}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 12px;color:var(--muted);text-decoration:none;font-size:11px;min-height:56px}
+.tabbar a.on{color:var(--saffron)}
+.tabbar svg{width:22px;height:22px}
+.mapbox{border-radius:18px;overflow:hidden;background:#191623;aspect-ratio:620/300;max-width:100%}
+.mapbox svg{width:100%;height:100%;display:block}
+.switch{width:46px;height:28px;border-radius:99px;background:var(--ink3);border:1px solid var(--line);position:relative;flex:none;padding:0}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch[aria-checked=true]{background:var(--jade);border-color:var(--jade)}
+.switch[aria-checked=true]::after{inset-inline-start:21px;background:#fff}
+.policy{background:linear-gradient(135deg,#2B2140 0%,#1C2D33 100%);border-radius:24px;padding:20px;border:1px solid #3A3450;position:relative;overflow:hidden}
+.policy::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;border:30px solid #F0A42B14;inset-inline-end:-80px;top:-90px}
+.tl{display:flex;flex-direction:column;gap:0;padding-inline-start:6px}
+.tl .s{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.tl .s::before{content:"";position:absolute;inset-inline-start:9px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl .s:last-child::before{display:none}
+.tl .s .d{width:20px;height:20px;border-radius:50%;background:var(--ink3);border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px}
+.tl .s.done .d{background:var(--jade);border-color:var(--jade);color:#0B2A24}
+.tl .s.now .d{background:var(--saffron);border-color:var(--saffron)}
+.tyres{display:grid;grid-template-columns:1fr 90px 1fr;gap:8px;align-items:center}
+.tyres .t{background:var(--ink3);border-radius:12px;padding:8px 10px;text-align:center}
+.tyres .t b{font-family:var(--display);font-size:17px;display:block}
+.overlay{position:fixed;inset:0;z-index:20;background:#0E0C14;display:flex;justify-content:center;overflow:auto}
+.overlay .in{width:100%;max-width:440px;padding-block:calc(24px + env(safe-area-inset-top,0px)) calc(24px + env(safe-area-inset-bottom,0px));padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.ring{width:150px;height:150px;margin:0 auto;display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink3);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;z-index:15;max-width:400px;width:calc(100% - 36px);box-shadow:0 10px 30px #0008}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.field input,.field select,.field textarea{background:var(--ink3);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--sand);font:inherit;font-size:15px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline}
+.sec-h a,.link{color:var(--saffron);font-size:13px;text-decoration:none;background:none;border:0;padding:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+      <b id="brand-name">يَقِظ</b>
+      <span class="sim" id="sim-pill">بيانات محاكاة</span>
+    </div>
+    <div class="row">
+      <button class="iconbtn" id="btn-lang" aria-label="English" style="font-size:12px;font-weight:600">EN</button>
+      <button class="iconbtn" id="btn-bell" aria-label="الإشعارات"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F4EFE6" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg><span class="dot" id="bell-dot"></span></button>
+    </div>
+  </header>
+  <main id="view" class="view"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<div id="overlay-root"></div>
+
+<script>
+// ===================================================================
+// Yaqiz mobile app (demo). Every number here is simulated in the page:
+// the chip, OBD readings, trips, insurance and claims are sample data.
+// ===================================================================
+const $ = (s, r = document) => r.querySelector(s);
+let lang = "ar";
+try { if (localStorage.getItem("yaqiz-app-lang") === "en") lang = "en"; } catch (e) {}
+const L = (ar, en) => (lang === "en" ? en : ar);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n, d = 0) => Number(n).toLocaleString(lang === "en" ? "en-US" : "ar-SA-u-nu-latn", { minimumFractionDigits: d, maximumFractionDigits: d });
+const today = new Date();
+const dstr = (d) => d.toLocaleDateString(lang === "en" ? "en-GB" : "ar-SA-u-nu-latn-ca-gregory", { day: "numeric", month: "short", year: "numeric" });
+const daysFrom = (n) => { const d = new Date(today); d.setDate(d.getDate() + n); return d; };
+const tstr = (d) => d.toLocaleTimeString(lang === "en" ? "en-GB" : "ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
+
+// ---------------- sample data ----------------
+const USER = { name: ["خالد الشمري", "Khalid Alshammari"], id: "1•••••••42", phone: "05• ••• 4417", email: "khalid@example.com", city: ["الرياض", "Riyadh"], blood: "O+", allergy: ["حساسية من البنسلين", "Penicillin allergy"], chronic: ["لا يوجد", "None"],
+  license: { no: "•••• 8821", cls: ["خاص", "Private"], exp: daysFrom(412) } };
+const CAR = { make: "Toyota Camry", year: 2021, color: ["أبيض لؤلؤي", "Pearl white"], plate: ["أ ب ج 1234", "ABJ 1234"], vin: "4T1B11HK•••••8213", reg: daysFrom(198), km0: 48213, chip: "YQ-CHIP-0A7F-2291", fw: "2.4.1" };
+const CONTACTS = [{ n: ["أم خالد", "Um Khalid"], r: ["الوالدة", "Mother"], p: "05• ••• 1180" }, { n: ["فهد الشمري", "Fahad Alshammari"], r: ["أخ", "Brother"], p: "05• ••• 7302" }];
+const POLICY = { co: ["شركة التأمين (تجريبية)", "Insurer (demo)"], no: "YQ-POL-2026-004871", type: ["تأمين شامل", "Comprehensive"], start: daysFrom(-152), end: daysFrom(213), premium: 2860, deductible: 500, limit: 120000,
+  cover: [["الحوادث والتصادم", "Collision"], ["الحريق والسرقة", "Fire and theft"], ["الكوارث الطبيعية", "Natural hazards"], ["المسؤولية تجاه الغير", "Third-party liability"], ["إصابات السائق والركاب", "Driver and passenger injury"], ["المساعدة على الطريق", "Roadside assistance"]] };
+const ROADS = [["طريق الملك فهد", "King Fahd Road", 120], ["طريق الملك سلمان", "King Salman Road", 100], ["شارع التحلية", "Tahlia Street", 60], ["الدائري الشمالي", "Northern Ring Road", 120]];
+const TRIPS = [
+  { d: daysFrom(-1), from: ["حي الياسمين", "Al Yasmin"], to: ["العليا", "Olaya"], km: 18.4, min: 26, max: 112, score: 91, ev: 0 },
+  { d: daysFrom(-1), from: ["العليا", "Olaya"], to: ["حي الياسمين", "Al Yasmin"], km: 19.1, min: 31, max: 131, score: 74, ev: 1 },
+  { d: daysFrom(-2), from: ["حي الياسمين", "Al Yasmin"], to: ["مطار الملك خالد", "KKIA airport"], km: 24.7, min: 22, max: 118, score: 88, ev: 0 },
+  { d: daysFrom(-4), from: ["حي الياسمين", "Al Yasmin"], to: ["الدرعية", "Diriyah"], km: 31.2, min: 38, max: 104, score: 95, ev: 0 },
+];
+let VIOLATIONS = [
+  { d: daysFrom(-1), road: ROADS[0], limit: 120, peak: 131, grade: ["متوسطة", "Moderate"] },
+  { d: daysFrom(-9), road: ROADS[2], limit: 60, peak: 74, grade: ["متوسطة", "Moderate"] },
+];
+const INCIDENTS = [
+  { d: daysFrom(-48), kind: ["اصطدام خفيف من الخلف", "Minor rear-end collision"], g: 2.1, speed: 22, sev: "LOW", place: ["طريق الملك سلمان", "King Salman Road"], resp: ["اتصال بالسائق، لا حاجة للإسعاف", "Driver called, no ambulance needed"], claim: "CLM-24107" },
+];
+let CLAIMS = [
+  { id: "CLM-24107", d: daysFrom(-48), title: ["إصلاح الصدام الخلفي", "Rear bumper repair"], amount: 3400, status: 3, auto: true },
+];
+const CLAIM_STEPS = [["تم الإرسال", "Submitted"], ["قيد المراجعة", "Under review"], ["تقييم الأضرار", "Damage assessed"], ["تمت الموافقة", "Approved"]];
+let NOTIFS = [
+  { t: daysFrom(-1), ic: "speed", tx: ["تجاوز السرعة على طريق الملك فهد: 131 كم/س (الحد 120)", "Speeding on King Fahd Road: 131 km/h (limit 120)"], lv: "warn" },
+  { t: daysFrom(-2), ic: "tyre", tx: ["ضغط الإطار الخلفي الأيسر منخفض قليلاً", "Rear-left tyre pressure slightly low"], lv: "warn" },
+  { t: daysFrom(-5), ic: "shield", tx: ["خصم القيادة الآمنة لهذا الشهر: 12% على التجديد", "Safe-driving discount this month: 12% on renewal"], lv: "ok" },
+];
+const SETTINGS = { shareFamily: true, shareInsurer: true, autoCall: true, autoClaim: true, notifSpeed: true, notifFaults: true };
+
+// ---------------- live simulation ----------------
+const route = [[60, 250], [60, 180], [180, 180], [180, 90], [330, 90], [330, 160], [440, 160], [440, 60], [560, 60]];
+const sim = { speed: 0, roadIx: 0, pos: 0, km: CAR.km0, todayKm: 37.5, moving: true, temp: 92, batt: 14.1, rpm: 820, fuel: 64, oil: 38, tyres: [35.2, 35.0, 31.4, 35.3], brake: 27, score: 86, lost: false, over: null };
+function step() {
+  const lv = vehicleLive();
+  if (lv) { sim.speed = lv.speed; sim.liveRoad = lv.road; sim.liveCoords = `${lv.lat.toFixed(5)}, ${lv.lat === undefined ? "" : lv.lon.toFixed(5)}`; sim.todayKm += lv.speed / 3600; }
+  else { sim.liveRoad = null; sim.liveCoords = null; }
+  if (sim.moving && !lv) {
+    const lim = ROADS[sim.roadIx][2];
+    const target = Math.min(lim + (Math.random() < 0.04 ? 25 : 0), lim * (0.7 + Math.random() * 0.35));
+    sim.speed += (target - sim.speed) * 0.25 + (Math.random() - 0.5) * 3;
+    sim.speed = Math.max(0, sim.speed);
+    sim.km += sim.speed / 3600; sim.todayKm += sim.speed / 3600;
+    sim.pos = (sim.pos + sim.speed / 9000) % 1;
+    if (Math.random() < 0.01) sim.roadIx = (sim.roadIx + 1) % ROADS.length;
+    // a speeding episode is logged once it ends (limit + 5 km/h margin)
+    if (sim.speed > lim + 5) { if (!sim.over) sim.over = { peak: sim.speed, road: ROADS[sim.roadIx] }; sim.over.peak = Math.max(sim.over.peak, sim.speed); }
+    else if (sim.over) {
+      const v = { d: new Date(), road: sim.over.road, limit: sim.over.road[2], peak: Math.round(sim.over.peak), grade: sim.over.peak - sim.over.road[2] > 30 ? ["جسيمة", "Severe"] : ["متوسطة", "Moderate"] };
+      VIOLATIONS.unshift(v); sim.over = null; sim.score = Math.max(60, sim.score - 2);
+      const msg = [`تجاوز السرعة على ${v.road[0]}: ${v.peak} كم/س (الحد ${v.limit})`, `Speeding on ${v.road[1]}: ${v.peak} km/h (limit ${v.limit})`];
+      NOTIFS.unshift({ t: new Date(), ic: "speed", tx: msg, lv: "warn" }); if (SETTINGS.notifSpeed) toast(L(...msg)); $("#bell-dot").hidden = false;
+    }
+  }
+  sim.rpm = sim.moving ? 900 + sim.speed * 18 + Math.random() * 80 : 780 + Math.random() * 40;
+  sim.temp += (sim.moving ? 93 : 88) - sim.temp > 0 ? 0.1 : -0.1;
+  sim.batt = 13.9 + Math.random() * 0.4;
+  sim.fuel = Math.max(5, sim.fuel - sim.speed / 60000);
+  liveUpdate();
+}
+setInterval(step, 1000);
+
+// ---------------- icons ----------------
+const I = {
+  home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+  speed: '<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l5-5"/>',
+  tyre: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  pin: '<path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  crash: '<path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/>',
+  phone: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  chip: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  trip: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+  bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+};
+const icon = (k, c = "#F4EFE6", s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
+
+// ---------------- shared pieces ----------------
+function healthScore() {
+  let s = 100; if (sim.tyres.some((t) => t < 32)) s -= 6; if (sim.brake > 25) s -= 2; return s;
+}
+const FAULTS = () => [
+  ...(sim.tyres.some((t) => t < 32) ? [{ code: "TPMS", sys: ["الإطارات", "Tyres"], sev: "warn", d: ["ضغط الإطار الخلفي الأيسر 31.4 PSI (الطبيعي 33–36)", "Rear-left tyre at 31.4 PSI (normal 33–36)"], a: ["انفخ الإطار وافحصه من التسريب خلال يومين", "Inflate and check for a leak within two days"] }] : []),
+  { code: "P0420", sys: ["العادم", "Exhaust"], sev: "warn", d: ["كفاءة المحول الحفاز منخفضة", "Catalytic converter efficiency low"], a: ["افحصه عند الصيانة القادمة", "Check at the next service"] },
+];
+function ringSVG(v, label, color = "#1FA38A", size = 112) {
+  const C = 2 * Math.PI * 50, on = (C * v) / 100;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="${esc(label)} ${v}"><circle cx="60" cy="60" r="50" fill="none" stroke="#2E2A3A" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${on} ${C}" transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" fill="#F4EFE6" font-family="Alexandria" font-weight="700" font-size="30">${v}</text><text x="60" y="82" text-anchor="middle" fill="#A59FB2" font-family="IBM Plex Sans Arabic" font-size="12">${esc(label)}</text></svg>`;
+}
+function pointAt(p) {  // position along the sample route, 0..1
+  const segs = []; let total = 0;
+  for (let i = 1; i < route.length; i++) { const l = Math.hypot(route[i][0] - route[i - 1][0], route[i][1] - route[i - 1][1]); segs.push(l); total += l; }
+  let d = p * total;
+  for (let i = 0; i < segs.length; i++) { if (d <= segs[i]) { const f = d / segs[i]; return [route[i][0] + (route[i + 1][0] - route[i][0]) * f, route[i][1] + (route[i + 1][1] - route[i][1]) * f]; } d -= segs[i]; }
+  return route[route.length - 1];
+}
+function mapSVG() {
+  const [x, y] = pointAt(sim.pos);
+  return `<svg viewBox="0 0 620 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${L("موقع المركبة على الخريطة", "Vehicle position on the map")}">
+    <g stroke="#2A2638" stroke-width="16" fill="none" stroke-linecap="round"><path d="M-10 180H640M-10 90H640M60-10V320M330-10V320M440-10V320M-10 300L640 0"/></g>
+    <g stroke="#221F2E" stroke-width="7" fill="none"><path d="M-10 250H640M-10 30H640M180-10V320M560-10V320M260-10V320"/></g>
+    ${sim.lost ? `<circle cx="60" cy="250" r="120" fill="#F0A42B10" stroke="#F0A42B" stroke-dasharray="6 6"/>` : ""}
+    <polyline points="${route.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#F0A42B" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <circle cx="60" cy="250" r="9" fill="#1FA38A"/><text x="76" y="256" fill="#A59FB2" font-size="16" font-family="IBM Plex Sans Arabic">${L("المنزل", "Home")}</text>
+    <g id="carDot" transform="translate(${x} ${y})"><circle r="22" fill="#F0A42B30"/><circle r="11" fill="#F0A42B" stroke="#14121C" stroke-width="4"/></g>
+  </svg>`;
+}
+
+// ---------------- views ----------------
+const TABS = [["home", "الرئيسية", "Home", "home"], ["car", "المركبة", "Vehicle", "car"], ["safety", "السلامة", "Safety", "shield"], ["insurance", "التأمين", "Insurance", "doc"], ["account", "حسابي", "Account", "user"]];
+const VIEWS = {};
+
+VIEWS.home = () => {
+  const h = today.getHours(), greet = h < 12 ? L("صباح الخير", "Good morning") : L("مساء الخير", "Good evening");
+  const hs = healthScore(), f = FAULTS(), monthV = VIOLATIONS.filter((v) => (today - v.d) / 864e5 < 30).length;
+  return `
+  <div><p class="muted small" style="margin:0">${greet}</p><h1>${esc(L(...USER.name))}</h1></div>
+  <section class="card hero stack">
+    <div class="between" style="align-items:flex-start">
+      <div><p class="muted small" style="margin:0">${L("مركبتي", "My vehicle")}</p><h2>${CAR.make} ${CAR.year}</h2><p class="muted small" style="margin:2px 0 0">${L("لوحة", "Plate")} ${esc(L(...CAR.plate))}</p></div>
+      <span class="pill" id="link-pill"><span class="d"></span>${L("محاكاة", "Simulated")}</span>
+    </div>
+    <div class="row" style="gap:16px">
+      ${ringSVG(hs, L("صحة المركبة", "Vehicle health"))}
+      <div class="stack" style="flex:1;gap:8px;min-width:0">
+        ${[["المحرك", "Engine", "ok"], ["الإطارات", "Tyres", sim.tyres.some((t) => t < 32) ? "warn" : "ok"], ["البطارية", "Battery", "ok"], ["الوسائد الهوائية", "Airbags", "ok"]].map(([a, e, s]) => `<div class="between small"><span class="muted">${L(a, e)}</span><span class="${s}-t">${s === "ok" ? L("سليم", "OK") : L("تنبيه", "Check")}</span></div>`).join("")}
+      </div>
+    </div>
+  </section>
+  <section class="grid3">
+    <div class="tile"><small>${L("السرعة الآن", "Speed now")}</small><b><span id="live-speed">${Math.round(sim.speed)}</span> <small>${L("كم/س", "km/h")}</small></b></div>
+    <div class="tile"><small>${L("مسافة اليوم", "Today")}</small><b><span id="live-today">${fmt(sim.todayKm, 1)}</span> <small>${L("كم", "km")}</small></b></div>
+    <div class="tile"><small>${L("مخالفات الشهر", "Violations")}</small><b class="${monthV ? "warn-t" : "ok-t"}">${monthV}</b></div>
+  </section>
+  <button class="sos" id="sos" aria-label="${L("طلب نجدة: اضغط مطولاً", "SOS: press and hold")}">
+    <span class="fillbar" id="sos-fill"></span>
+    <span class="c">SOS</span>
+    <span style="position:relative"><strong>${L("طلب نجدة فوري", "Emergency help")}</strong><span class="small">${L("اضغط مطولاً ثانيتين لإرسال موقعك وحالتك للإسعاف", "Press and hold for 2 seconds to send your location and condition")}</span></span>
+  </button>
+  <section class="card stack">
+    <div class="sec-h"><h2>${L("موقع المركبة", "Vehicle location")}</h2><span class="muted xs" id="live-road">${esc(L(ROADS[sim.roadIx][0], ROADS[sim.roadIx][1]))}</span></div>
+    <div class="mapbox" id="map-home">${mapSVG()}</div>
+  </section>
+  <section class="card stack">
+    <div class="sec-h"><h2>${L("نقاط القيادة", "Driving score")}</h2><a class="link" href="#safety">${L("التفاصيل", "Details")}</a></div>
+    <div class="between"><span class="num" style="font-size:32px;font-weight:700">${sim.score}<small class="muted" style="font-size:14px"> /100</small></span><span class="pill ok">${L("خصم تأمين 12%", "12% insurance discount")}</span></div>
+    <div class="bar"><i style="width:${sim.score}%"></i></div>
+  </section>
+  <section class="card">
+    <div class="sec-h" style="margin-bottom:4px"><h2>${L("آخر التنبيهات", "Latest alerts")}</h2><button class="link" id="see-notifs">${L("الكل", "All")}</button></div>
+    <div class="list">${NOTIFS.slice(0, 3).map(notifRow).join("")}${f.length ? "" : ""}</div>
+  </section>`;
+};
+function notifRow(n) {
+  const c = n.lv === "warn" ? "#F0A42B" : n.lv === "bad" ? "#FF8A6E" : "#3FD0B2";
+  return `<div class="li"><span class="ic">${icon(n.ic, c, 18)}</span><div class="tx"><b>${esc(L(...n.tx))}</b><span>${dstr(n.t)} · ${tstr(n.t)}</span></div></div>`;
+}
+
+VIEWS.car = () => {
+  const f = FAULTS(), t = sim.tyres;
+  const tyre = (v, a, e) => `<div class="t"><span class="xs muted">${L(a, e)}</span><b class="${v < 32 ? "warn-t" : ""}">${v.toFixed(1)}</b><span class="xs muted">PSI</span></div>`;
+  return `
+  <div class="between"><h1>${CAR.make} ${CAR.year}</h1><span class="pill ${f.length ? "warn" : "ok"}">${f.length ? L(`${f.length} تنبيه`, `${f.length} alerts`) : L("سليمة", "Healthy")}</span></div>
+  <section class="grid2">
+    <div class="tile"><small>${L("حرارة المحرك", "Engine temp")}</small><b><span id="r-temp">${sim.temp.toFixed(0)}</span>°</b><small>${L("الطبيعي 80–105", "normal 80–105")}</small></div>
+    <div class="tile"><small>${L("البطارية", "Battery")}</small><b><span id="r-batt">${sim.batt.toFixed(1)}</span> V</b><small>${L("الطبيعي 12.4–14.7", "normal 12.4–14.7")}</small></div>
+    <div class="tile"><small>${L("دوران المحرك", "Engine RPM")}</small><b id="r-rpm">${fmt(sim.rpm)}</b><small>${L("دورة/د", "rpm")}</small></div>
+    <div class="tile"><small>${L("الوقود", "Fuel")}</small><b><span id="r-fuel">${sim.fuel.toFixed(0)}</span>%</b><div class="bar" style="margin-top:4px"><i id="r-fuelbar" style="width:${sim.fuel}%;background:var(--saffron)"></i></div></div>
+    <div class="tile"><small>${L("ضغط الزيت", "Oil pressure")}</small><b>${sim.oil} PSI</b><small>${L("الطبيعي 25–65", "normal 25–65")}</small></div>
+    <div class="tile"><small>${L("تآكل الفرامل", "Brake wear")}</small><b>${sim.brake}%</b><small>${L("التغيير عند 80%", "replace at 80%")}</small></div>
+  </section>
+  <section class="card stack">
+    <h2>${L("ضغط الإطارات", "Tyre pressure")}</h2>
+    <div class="tyres">${tyre(t[0], "أمامي أيسر", "Front left")}<svg viewBox="0 0 60 120" width="90" height="150" aria-hidden="true" style="grid-row:span 2;justify-self:center"><rect x="8" y="6" width="44" height="108" rx="18" fill="#262233" stroke="#3A3449"/><rect x="14" y="26" width="32" height="22" rx="6" fill="#1D1A28"/><rect x="14" y="76" width="32" height="18" rx="6" fill="#1D1A28"/></svg>${tyre(t[1], "أمامي أيمن", "Front right")}${tyre(t[2], "خلفي أيسر", "Rear left")}${tyre(t[3], "خلفي أيمن", "Rear right")}</div>
+  </section>
+  <section class="card">
+    <h2 style="margin-bottom:4px">${L("الأعطال المكتشفة", "Detected faults")}</h2>
+    <div class="list">${f.map((x) => `<div class="li" style="align-items:flex-start"><span class="ic">${icon("wrench", x.sev === "bad" ? "#FF8A6E" : "#F0A42B", 18)}</span><div class="tx"><b>${esc(L(...x.d))}</b><span>${x.code} · ${esc(L(...x.sys))}</span><div class="small" style="margin-top:4px">${esc(L(...x.a))}</div></div></div>`).join("")}</div>
+  </section>
+  <section class="card stack">
+    <h2>${L("الصيانة القادمة", "Upcoming service")}</h2>
+    ${[["تغيير الزيت", "Oil change", 50000, 5000], ["تدوير الإطارات", "Tyre rotation", 50000, 10000], ["فحص الفرامل", "Brake inspection", 55000, 15000]].map(([a, e, at, every]) => {
+      const left = Math.max(0, at - sim.km), p = Math.min(100, 100 - (left / every) * 100);
+      return `<div class="stack" style="gap:6px"><div class="between small"><span>${L(a, e)}</span><span class="muted">${L(`بعد ${fmt(left)} كم`, `in ${fmt(left)} km`)}</span></div><div class="bar"><i style="width:${p}%;background:${p > 85 ? "var(--saffron)" : "var(--jade)"}"></i></div></div>`;
+    }).join("")}
+  </section>
+  <section class="card stack">
+    <div class="sec-h"><h2>${L("التتبع والمركبة المفقودة", "Tracking and lost vehicle")}</h2><span class="pill ${sim.lost ? "warn" : "ok"}">${sim.lost ? L("وضع المفقودة", "Lost mode") : L("طبيعي", "Normal")}</span></div>
+    <div class="mapbox">${mapSVG()}</div>
+    <dl class="kv"><dt>${L("الطريق الحالي", "Current road")}</dt><dd>${esc(L(ROADS[sim.roadIx][0], ROADS[sim.roadIx][1]))}</dd><dt>${L("الإحداثيات", "Coordinates")}</dt><dd class="num" id="r-coords">${coords()}</dd><dt>${L("نطاق الأمان", "Safe zone")}</dt><dd>${L("2 كم حول المنزل", "2 km around home")}</dd></dl>
+    <div class="grid2"><button class="btn ${sim.lost ? "" : "primary"}" id="btn-lost">${sim.lost ? L("تم العثور عليها", "Vehicle found") : L("الإبلاغ عن فقدان", "Report lost")}</button><button class="btn" id="btn-share">${L("مشاركة الموقع", "Share location")}</button></div>
+  </section>
+  <section class="card">
+    <h2 style="margin-bottom:4px">${L("الرحلات الأخيرة", "Recent trips")}</h2>
+    <div class="list">${TRIPS.map((tr) => `<div class="li"><span class="ic">${icon("trip", "#C9C2DA", 18)}</span><div class="tx"><b>${esc(L(...tr.from))} ${L("←", "→")} ${esc(L(...tr.to))}</b><span>${dstr(tr.d)} · ${tr.km} ${L("كم", "km")} · ${tr.min} ${L("د", "min")} · ${L("أعلى سرعة", "max")} ${tr.max}</span></div><span class="num ${tr.score >= 85 ? "ok-t" : "warn-t"}">${tr.score}</span></div>`).join("")}</div>
+  </section>
+  <section class="card"><dl class="kv"><dt>${L("العداد", "Odometer")}</dt><dd class="num"><span id="r-odo">${fmt(sim.km)}</span> ${L("كم", "km")}</dd><dt>${L("اللون", "Colour")}</dt><dd>${esc(L(...CAR.color))}</dd><dt>${L("رقم الهيكل", "VIN")}</dt><dd class="num">${CAR.vin}</dd><dt>${L("الاستمارة تنتهي", "Registration expires")}</dt><dd>${dstr(CAR.reg)}</dd></dl></section>`;
+};
+const coords = () => { if (sim.liveCoords) return sim.liveCoords; const [x, y] = pointAt(sim.pos); return `${(24.8235 - y / 9000).toFixed(5)}, ${(46.6040 + x / 7000).toFixed(5)}`; };
+
+VIEWS.safety = () => `
+  <h1>${L("السلامة والحوادث", "Safety and incidents")}</h1>
+  <section class="card stack" style="align-items:center;text-align:center">
+    ${ringSVG(sim.score, L("نقاط القيادة", "Driving score"), "#F0A42B", 150)}
+    <p class="small muted" style="margin:0;max-width:300px">${L("تُحسب من السرعة والفرملة المفاجئة والتسارع وأوقات القيادة خلال آخر 30 يوماً.", "Calculated from speed, harsh braking, acceleration and driving hours over the last 30 days.")}</p>
+    <div class="stack" style="width:100%;gap:8px">${[["الالتزام بالسرعة", "Speed limits", 82], ["الفرملة", "Braking", 90], ["التسارع", "Acceleration", 88], ["القيادة الليلية", "Night driving", 93]].map(([a, e, v]) => `<div class="stack" style="gap:4px"><div class="between small"><span>${L(a, e)}</span><span class="num">${v}</span></div><div class="bar"><i style="width:${v}%;background:${v < 85 ? "var(--saffron)" : "var(--jade)"}"></i></div></div>`).join("")}</div>
+  </section>
+  <button class="btn danger block" id="btn-sim-crash">${L("محاكاة حادث لتجربة الاستجابة", "Simulate a crash to try the response")}</button>
+  <section class="card">
+    <h2 style="margin-bottom:4px">${L("سجل الحوادث", "Incident history")}</h2>
+    <div class="list">${INCIDENTS.map((x) => `<div class="li" style="align-items:flex-start"><span class="ic">${icon("crash", x.sev === "HIGH" ? "#FF8A6E" : "#F0A42B", 18)}</span><div class="tx"><b>${esc(L(...x.kind))}</b><span>${dstr(x.d)} · ${esc(L(...x.place))} · ${x.g} G · ${x.speed} ${L("كم/س", "km/h")}</span><div class="small" style="margin-top:4px">${esc(L(...x.resp))}</div>${x.claim ? `<a class="link" href="#insurance">${L("المطالبة", "Claim")} ${x.claim}</a>` : ""}</div><span class="pill ${x.sev === "HIGH" ? "bad" : x.sev === "MEDIUM" ? "warn" : "ok"}">${{ LOW: L("بسيط", "Low"), MEDIUM: L("متوسط", "Medium"), HIGH: L("عالٍ", "High") }[x.sev]}</span></div>`).join("")}</div>
+  </section>
+  <section class="card">
+    <h2 style="margin-bottom:4px">${L("مخالفات السرعة", "Speeding violations")}</h2>
+    <div class="list">${VIOLATIONS.map((v) => `<div class="li"><span class="ic">${icon("speed", "#F0A42B", 18)}</span><div class="tx"><b>${esc(L(v.road[0], v.road[1]))}</b><span>${dstr(v.d)} · ${tstr(v.d)} · ${L("الحد", "limit")} ${v.limit}</span></div><div style="text-align:end"><b class="num warn-t">${v.peak}</b><div class="xs muted">+${v.peak - v.limit} · ${esc(L(...v.grade))}</div></div></div>`).join("")}</div>
+  </section>
+  <section class="card stack">
+    <div class="sec-h"><h2>${L("جهات الطوارئ", "Emergency contacts")}</h2></div>
+    <div class="list">${CONTACTS.map((c) => `<div class="li"><span class="ic">${icon("phone", "#3FD0B2", 18)}</span><div class="tx"><b>${esc(L(...c.n))}</b><span>${esc(L(...c.r))} · <span class="num" style="direction:ltr;unicode-bidi:isolate">${c.p}</span></span></div></div>`).join("")}</div>
+  </section>
+  <section class="card stack">
+    <h2>${L("المعلومات الطبية", "Medical information")}</h2>
+    <p class="xs muted" style="margin:0">${L("تُرسل للإسعاف تلقائياً عند الحادث.", "Sent to the ambulance automatically after a crash.")}</p>
+    <dl class="kv"><dt>${L("فصيلة الدم", "Blood type")}</dt><dd>${USER.blood}</dd><dt>${L("الحساسية", "Allergies")}</dt><dd>${esc(L(...USER.allergy))}</dd><dt>${L("أمراض مزمنة", "Chronic conditions")}</dt><dd>${esc(L(...USER.chronic))}</dd></dl>
+  </section>`;
+
+VIEWS.insurance = () => {
+  const days = Math.round((POLICY.end - today) / 864e5), used = Math.round((today - POLICY.start) / (POLICY.end - POLICY.start) * 100);
+  return `
+  <h1>${L("التأمين", "Insurance")}</h1>
+  <section class="policy stack">
+    <div class="between" style="position:relative"><span class="small" style="color:#C9C2DA">${esc(L(...POLICY.co))}</span><span class="pill ok"><span class="d"></span>${L("سارية", "Active")}</span></div>
+    <div style="position:relative"><div class="xs" style="color:#C9C2DA">${L("رقم الوثيقة", "Policy number")}</div><div class="num" style="font-size:20px;font-weight:700;direction:ltr;text-align:start;unicode-bidi:isolate">${POLICY.no}</div></div>
+    <div class="grid2" style="position:relative"><div><div class="xs" style="color:#C9C2DA">${L("النوع", "Type")}</div><b>${esc(L(...POLICY.type))}</b></div><div><div class="xs" style="color:#C9C2DA">${L("المؤمَّن له", "Insured")}</div><b>${esc(L(...USER.name))}</b></div><div><div class="xs" style="color:#C9C2DA">${L("من", "From")}</div><b>${dstr(POLICY.start)}</b></div><div><div class="xs" style="color:#C9C2DA">${L("إلى", "To")}</div><b>${dstr(POLICY.end)}</b></div></div>
+    <div style="position:relative"><div class="between xs" style="color:#C9C2DA;margin-bottom:4px"><span>${L("المدة المنقضية", "Elapsed")}</span><span>${L(`باقي ${days} يوم`, `${days} days left`)}</span></div><div class="bar" style="background:#ffffff1a"><i style="width:${used}%;background:var(--saffron)"></i></div></div>
+  </section>
+  <section class="grid3">
+    <div class="tile"><small>${L("القسط السنوي", "Annual premium")}</small><b>${fmt(POLICY.premium)}</b><small>${L("ريال", "SAR")}</small></div>
+    <div class="tile"><small>${L("التحمّل", "Deductible")}</small><b>${fmt(POLICY.deductible)}</b><small>${L("ريال", "SAR")}</small></div>
+    <div class="tile"><small>${L("حد التغطية", "Cover limit")}</small><b>${fmt(POLICY.limit / 1000)}k</b><small>${L("ريال", "SAR")}</small></div>
+  </section>
+  <section class="card stack">
+    <div class="between"><h2>${L("خصم القيادة الآمنة", "Safe-driving discount")}</h2><span class="num ok-t" style="font-size:24px;font-weight:700">12%</span></div>
+    <p class="small muted" style="margin:0">${L(`نقاط قيادتك ${sim.score} تعطيك خصماً تقديرياً ${fmt(POLICY.premium * 0.12)} ريال عند التجديد. كل 5 نقاط إضافية تزيد الخصم 2%.`, `Your driving score of ${sim.score} gives an estimated ${fmt(POLICY.premium * 0.12)} SAR off at renewal. Every 5 extra points adds 2%.`)}</p>
+  </section>
+  <section class="card">
+    <div class="sec-h" style="margin-bottom:4px"><h2>${L("المطالبات", "Claims")}</h2><button class="link" id="btn-new-claim">${L("+ مطالبة جديدة", "+ New claim")}</button></div>
+    <div class="stack" style="gap:14px">${CLAIMS.map((c) => `<div class="stack" style="gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px">
+      <div class="between"><div><b>${esc(L(...c.title))}</b><div class="xs muted">${c.id} · ${dstr(c.d)}${c.auto ? " · " + L("فُتحت تلقائياً من الشريحة", "opened automatically by the chip") : ""}</div></div><b class="num">${fmt(c.amount)} ${L("ر.س", "SAR")}</b></div>
+      <div class="tl">${CLAIM_STEPS.map((s, i) => `<div class="s ${i < c.status ? "done" : i === c.status ? (c.status === 3 ? "done" : "now") : ""}"><span class="d">${i < c.status || c.status === 3 ? "✓" : ""}</span><span class="small">${L(...s)}</span></div>`).join("")}</div>
+    </div>`).join("")}</div>
+  </section>
+  <section class="card stack">
+    <h2>${L("التغطيات", "Coverage")}</h2>
+    <div class="grid2">${POLICY.cover.map((c) => `<div class="row small"><span class="ok-t">✓</span><span>${L(...c)}</span></div>`).join("")}</div>
+  </section>
+  <section class="card">
+    <h2 style="margin-bottom:4px">${L("المستندات", "Documents")}</h2>
+    <div class="list">${[["وثيقة التأمين", "Insurance policy", dstr(POLICY.end)], ["استمارة المركبة", "Vehicle registration", dstr(CAR.reg)], ["رخصة القيادة", "Driving licence", dstr(USER.license.exp)]].map(([a, e, d]) => `<div class="li"><span class="ic">${icon("doc", "#C9C2DA", 18)}</span><div class="tx"><b>${L(a, e)}</b><span>${L("تنتهي", "Expires")} ${d}</span></div><span class="pill ok">${L("سارية", "Valid")}</span></div>`).join("")}</div>
+  </section>`;
+};
+
+VIEWS.account = () => {
+  const sw = (k, a, e, sub) => `<div class="li"><div class="tx"><b>${L(a, e)}</b>${sub ? `<span>${L(...sub)}</span>` : ""}</div><button class="switch" role="switch" aria-checked="${SETTINGS[k]}" data-set="${k}" aria-label="${L(a, e)}"></button></div>`;
+  return `
+  <section class="card hero row" style="gap:14px">
+    <div style="width:60px;height:60px;border-radius:20px;background:var(--saffron);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;flex:none">${esc(L(...USER.name)).slice(0, 1)}</div>
+    <div style="min-width:0"><h1 style="font-size:19px">${esc(L(...USER.name))}</h1><div class="small muted">${esc(L(...USER.city))} · ${L("عضو يَقِظ بلس", "YAQIZ Plus member")}</div></div>
+  </section>
+  <section class="card"><h2 style="margin-bottom:10px">${L("البيانات الشخصية", "Personal details")}</h2><dl class="kv">
+    <dt>${L("رقم الهوية", "National ID")}</dt><dd class="num">${USER.id}</dd><dt>${L("الجوال", "Mobile")}</dt><dd class="num" style="direction:ltr;unicode-bidi:isolate">${USER.phone}</dd><dt>${L("البريد", "Email")}</dt><dd>${USER.email}</dd>
+    <dt>${L("رخصة القيادة", "Licence")}</dt><dd>${USER.license.no} · ${esc(L(...USER.license.cls))}</dd><dt>${L("تنتهي الرخصة", "Licence expires")}</dt><dd>${dstr(USER.license.exp)}</dd></dl></section>
+  <section class="card"><h2 style="margin-bottom:4px">${L("مركباتي", "My vehicles")}</h2><div class="list"><div class="li"><span class="ic">${icon("car", "#F0A42B", 18)}</span><div class="tx"><b>${CAR.make} ${CAR.year}</b><span>${esc(L(...CAR.plate))} · ${esc(L(...CAR.color))}</span></div><span class="pill ok">${L("مؤمّنة", "Insured")}</span></div></div></section>
+  <section class="card"><h2 style="margin-bottom:4px">${L("شريحة يَقِظ", "YAQIZ chip")}</h2><div class="list">
+    <div class="li"><span class="ic">${icon("chip", "#3FD0B2", 18)}</span><div class="tx"><b class="num" style="direction:ltr;text-align:start;unicode-bidi:isolate">${CAR.chip}</b><span>${L("الإصدار", "Firmware")} ${CAR.fw} · ${L("آخر اتصال الآن", "last seen now")}</span></div><span class="pill ok"><span class="d"></span>${L("متصلة", "Online")}</span></div>
+    <div class="li"><div class="tx"><b>${L("الكاميرا الداخلية", "Cabin camera")}</b><span>${L("تحليل داخل الشريحة، لا تُرفع الصور", "Analysed on the chip, images never uploaded")}</span></div><span class="pill ok">${L("تعمل", "On")}</span></div>
+    <div class="li"><div class="tx"><b>${L("الاشتراك", "Subscription")}</b><span>${L("يَقِظ بلس · يتجدد", "YAQIZ Plus · renews")} ${dstr(daysFrom(64))}</span></div><span class="num">${L("29 ر.س/شهر", "29 SAR/mo")}</span></div>
+  </div></section>
+  <section class="card"><h2 style="margin-bottom:4px">${L("الخصوصية والمشاركة", "Privacy and sharing")}</h2><div class="list">
+    ${sw("shareFamily", "مشاركة موقعي مع العائلة", "Share my location with family", ["أم خالد، فهد", "Um Khalid, Fahad"])}
+    ${sw("shareInsurer", "مشاركة نقاط القيادة مع التأمين", "Share driving score with insurer", ["للحصول على خصم القيادة الآمنة", "To get the safe-driving discount"])}
+    ${sw("autoCall", "الاتصال بالإسعاف تلقائياً", "Call the ambulance automatically", ["بعد 10 ثوانٍ إذا لم ترد", "After 10 seconds if you don't respond"])}
+    ${sw("autoClaim", "فتح مطالبة تأمين تلقائياً", "Open an insurance claim automatically", null)}
+  </div></section>
+  <section class="card"><h2 style="margin-bottom:4px">${L("الإشعارات", "Notifications")}</h2><div class="list">${sw("notifSpeed", "تجاوز السرعة", "Speeding", null)}${sw("notifFaults", "أعطال المركبة", "Vehicle faults", null)}</div></section>
+  <section class="card"><div class="list">
+    <div class="li"><div class="tx"><b>${L("اللغة", "Language")}</b></div><div class="seg" style="width:160px"><button data-lang="ar" class="${lang === "ar" ? "on" : ""}">عربي</button><button data-lang="en" class="${lang === "en" ? "on" : ""}">English</button></div></div>
+    <div class="li"><div class="tx"><b>${L("الدعم", "Support")}</b><span class="num" style="direction:ltr;unicode-bidi:isolate">920 000 000</span></div></div>
+  </div></section>
+  <p class="xs muted" style="text-align:center;margin:0">${L("نسخة تجريبية: كل البيانات في هذا التطبيق محاكاة حتى ربط الشريحة بمركبة حقيقية.", "Demo version: all data in this app is simulated until the chip is connected to a real vehicle.")}</p>`;
+};
+
+// ---------------- emergency flow ----------------
+let emer = null;
+function startEmergency(kind, info) {
+  if (emer) return;
+  const I0 = { g: 7.4, speed: 112, hospital: ["مدينة الملك فهد الطبية", "King Fahad Medical City"], roadKm: 5.4, eta: 9, cond: null, fromChip: false, scenario: null };
+  emer = { kind, t0: Date.now(), cancelled: false, decided: kind === "sos" || !!(info && info.fromChip), info: { ...I0, ...(info || {}) } };
+  if (kind === "sos" && !(info && info.fromChip)) sendSos();
+  if (kind === "crash") { sim.moving = false; sim.speed = 0; }
+  renderEmergency(); emer.timer = setInterval(renderEmergency, 250);
+}
+function renderEmergency() {
+  if (!emer) return;
+  const el = (Date.now() - emer.t0) / 1000, wait = 10;
+  const root = $("#overlay-root");
+  if (!emer.decided && SETTINGS.autoCall && el >= wait) { emer.decided = true; emer.tDec = Date.now(); }
+  if (!emer.decided) {
+    const left = Math.max(0, Math.ceil(wait - el)), C = 2 * Math.PI * 60;
+    root.innerHTML = `<div class="overlay" style="background:#2A0E0A"><div class="in" style="text-align:center">
+      <span class="pill bad" style="align-self:center">${L("تم رصد حادث", "Crash detected")} · ${emer.info.g} G</span>
+      <h1 style="font-size:28px">${L("هل أنت بخير؟", "Are you OK?")}</h1>
+      <p class="muted" style="margin:0">${L("إذا لم ترد سنتصل بالإسعاف 997 ونرسل موقعك وحالتك تلقائياً.", "If you don't respond, we'll call 997 and send your location and condition automatically.")}</p>
+      <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="#ffffff22" stroke-width="10"/><circle cx="75" cy="75" r="60" fill="none" stroke="#FF8A6E" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C * (1 - el / wait)} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="90" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="46" fill="#F4EFE6">${left}</text></svg>
+      <button class="btn jade block" id="em-ok">${L("أنا بخير، ألغِ الطلب", "I'm OK, cancel")}</button>
+      <button class="btn danger block" id="em-help">${L("أحتاج مساعدة الآن", "I need help now")}</button>
+    </div></div>`;
+    $("#em-ok").onclick = () => endEmergency(L("تم الإلغاء. سجّلنا الحادث في سجلك.", "Cancelled. The incident was added to your history."), true);
+    $("#em-help").onclick = () => { emer.decided = true; emer.tDec = Date.now(); renderEmergency(); };
+    return;
+  }
+  if (!emer.tDec) emer.tDec = emer.t0;
+  const s = (Date.now() - emer.tDec) / 1000, E = emer.info, eta = Math.max(0, Math.ceil(E.eta - s / 3));
+  const steps = [
+    [0, ["اتصال تلقائي بالهلال الأحمر 997", "Automatic call to Red Crescent 997"], ["مكالمة طوارئ آلية", "Automatic emergency call"]],
+    [1.5, ["إرسال موقعك وحالتك", "Location and condition sent"], [(E.coords || coords()) + " · " + (E.cond ? E.cond[0] + " · " : "") + `فصيلة الدم ${USER.blood}`, (E.coords || coords()) + " · " + (E.cond ? E.cond[1] + " · " : "") + `Blood ${USER.blood}`]],
+    [3, ["توجيه أقرب سيارة إسعاف", "Nearest ambulance dispatched"], [`${E.hospital[0]} · ${E.roadKm} كم`, `${E.hospital[1]} · ${E.roadKm} km`]],
+    [4.5, ["إبلاغ جهات الطوارئ", "Emergency contacts notified"], [CONTACTS.map((c) => c.n[0]).join("، "), CONTACTS.map((c) => c.n[1]).join(", ")]],
+    ...(emer.kind === "crash" && SETTINGS.autoClaim ? [[6, ["فتح مطالبة تأمين تلقائياً", "Insurance claim opened automatically"], [`مع بيانات الشريحة: السرعة ${E.speed} كم/س، ${E.g} G`, `With chip data: ${E.speed} km/h, ${E.g} G`]]] : []),
+  ];
+  if (emer.kind === "crash" && SETTINGS.autoClaim && s >= 6 && !emer.claimed) {
+    emer.claimed = true;
+    const id = "CLM-" + (24108 + CLAIMS.length);
+    CLAIMS.unshift({ id, d: new Date(), title: ["حادث تصادم (تقرير الشريحة)", "Collision (chip report)"], amount: 0, status: 0, auto: true });
+    INCIDENTS.unshift({ d: new Date(), kind: E.scenario || ["اصطدام أمامي", "Frontal collision"], g: E.g, speed: E.speed, sev: E.sev || "HIGH", place: E.place || [ROADS[sim.roadIx][0], ROADS[sim.roadIx][1]], resp: [`اتصال 997 وإسعاف خلال ${E.eta} دقائق`, `997 called, ambulance in ${E.eta} minutes`], claim: id });
+    NOTIFS.unshift({ t: new Date(), ic: "crash", tx: ["تم رصد حادث وطلب الإسعاف وفتح مطالبة " + id, "Crash detected, ambulance requested and claim " + id + " opened"], lv: "bad" });
+  }
+  root.innerHTML = `<div class="overlay"><div class="in">
+    <div class="between"><span class="pill bad"><span class="d"></span>${emer.kind === "sos" ? L("طلب نجدة", "SOS") : L("استجابة الطوارئ", "Emergency response")}</span><span class="xs muted">${E.fromChip ? L("من شريحة المركبة · مباشر", "From the vehicle chip · live") : L("محاكاة", "Simulation")}</span></div>
+    ${E.fromChip && E.scenario ? `<div class="card" style="border-color:#5A2A1E"><b class="bad-t">${L("رصدت الشريحة حادثاً في مركبتك", "The chip detected a crash in your vehicle")}</b><div class="small" style="margin-top:4px">${esc(L(...E.scenario))} · ${E.g ? E.g + " G · " : ""}${E.speed ? E.speed + " " + L("كم/س", "km/h") : ""}</div>${E.cond ? `<div class="small muted">${esc(L(...E.cond))}</div>` : ""}</div>` : ""}
+    <h1>${eta ? L("الإسعاف في الطريق", "Ambulance on the way") : L("وصل الإسعاف", "Ambulance arrived")}</h1>
+    <div class="card between"><div><div class="xs muted">${L("وقت الوصول المتوقع", "Estimated arrival")}</div><div class="num" style="font-size:40px;font-weight:800">${eta} <small style="font-size:16px">${L("د", "min")}</small></div></div>${icon("heart", "#FF8A6E", 40)}</div>
+    <div class="card"><div class="tl">${steps.map(([at, a, b]) => `<div class="s ${s >= at + 1 ? "done" : s >= at ? "now" : ""}"><span class="d">${s >= at + 1 ? "✓" : ""}</span><div><div class="small" style="font-weight:600">${L(...a)}</div>${s >= at ? `<div class="xs muted">${esc(L(...b))}</div>` : ""}</div></div>`).join("")}</div></div>
+    <div class="card stack" style="background:#1A2A26;border-color:#24453D"><b class="ok-t">${L("حتى يصل الإسعاف", "Until help arrives")}</b>
+      <span class="small">• ${L("لا تتحرك إذا شعرت بألم في الرقبة أو الظهر.", "Don't move if your neck or back hurts.")}</span>
+      <span class="small">• ${L("شغّل الإشارات التحذيرية وابتعد عن حركة السير إن استطعت.", "Switch on hazard lights and keep away from traffic if you can.")}</span>
+      <span class="small">• ${L("اضغط على أي نزيف بقطعة قماش نظيفة.", "Press a clean cloth on any bleeding.")}</span></div>
+    <button class="btn block" id="em-close">${L("إغلاق", "Close")}</button>
+  </div></div>`;
+  $("#em-close").onclick = () => endEmergency(emer.kind === "crash" ? L("أُضيف الحادث لسجلك وفُتحت مطالبة التأمين.", "Incident added to your history and the claim opened.") : L("تم إرسال طلب النجدة.", "SOS sent."), false);
+}
+function endEmergency(msg, cancelled) {
+  if (!emer) return;
+  if (cancelled && emer && emer.kind === "crash") INCIDENTS.unshift({ d: new Date(), kind: ["اصطدام (ألغى السائق الطلب)", "Collision (driver cancelled)"], g: 7.4, speed: 112, sev: "MEDIUM", place: [ROADS[sim.roadIx][0], ROADS[sim.roadIx][1]], resp: ["السائق أكد أنه بخير", "Driver confirmed they were OK"] });
+  clearInterval(emer.timer); emer = null; $("#overlay-root").innerHTML = ""; sim.moving = true; toast(msg); render();
+}
+
+// ---------------- notifications sheet ----------------
+function showNotifs() {
+  $("#bell-dot").hidden = true;
+  $("#overlay-root").innerHTML = `<div class="overlay"><div class="in"><div class="between"><h1>${L("الإشعارات", "Notifications")}</h1><button class="btn" id="n-close">${L("إغلاق", "Close")}</button></div><div class="card"><div class="list">${NOTIFS.map(notifRow).join("")}</div></div></div></div>`;
+  $("#n-close").onclick = () => { $("#overlay-root").innerHTML = ""; };
+}
+function newClaim() {
+  $("#overlay-root").innerHTML = `<div class="overlay"><div class="in"><div class="between"><h1>${L("مطالبة جديدة", "New claim")}</h1><button class="btn" id="c-close">${L("إلغاء", "Cancel")}</button></div>
+    <form class="card stack" id="c-form">
+      <label class="field">${L("نوع الضرر", "Damage type")}<select id="c-type"><option value="0">${L("تصادم", "Collision")}</option><option value="1">${L("كسر زجاج", "Glass")}</option><option value="2">${L("سرقة", "Theft")}</option></select></label>
+      <label class="field">${L("المبلغ التقديري (ريال)", "Estimated amount (SAR)")}<input id="c-amount" type="number" inputmode="numeric" value="1800" min="0"></label>
+      <label class="field">${L("الوصف", "Description")}<textarea id="c-desc" rows="3">${L("خدش في الباب الأمامي الأيمن", "Scratch on the front-right door")}</textarea></label>
+      <p class="xs muted" style="margin:0">${L("تُرفق بيانات الشريحة تلقائياً: الموقع والسرعة وقوة الصدمة.", "Chip data is attached automatically: location, speed and impact force.")}</p>
+      <button class="btn primary block" type="submit">${L("إرسال المطالبة", "Submit claim")}</button>
+    </form></div></div>`;
+  $("#c-close").onclick = () => { $("#overlay-root").innerHTML = ""; };
+  $("#c-form").onsubmit = (e) => {
+    e.preventDefault();
+    const types = [["تصادم", "Collision"], ["كسر زجاج", "Glass"], ["سرقة", "Theft"]];
+    const id = "CLM-" + (24108 + CLAIMS.length);
+    CLAIMS.unshift({ id, d: new Date(), title: types[+$("#c-type").value], amount: +$("#c-amount").value || 0, status: 0, auto: false });
+    $("#overlay-root").innerHTML = ""; toast(L(`تم إرسال المطالبة ${id}`, `Claim ${id} submitted`)); render();
+  };
+}
+
+// ---------------- link to the site (shared live data) ----------------
+// Opened as the site's link with #phone, the app shares that artifact's store: the chip page writes
+// live/vehicle and live/incident, and the app answers with live/sos.
+let db = null;
+const live = { vehicle: null, linked: false };
+let seen = new Set();
+try { seen = new Set(JSON.parse(localStorage.getItem("yaqiz-seen") || "[]")); } catch (e) {}
+const SEVMAP = { HIGH: "HIGH", MEDIUM: "MEDIUM", LOW: "LOW" };
+async function linkSite() {
+  let c = null;
+  try { if (window.parent !== window && window.parent.claude) c = window.parent.claude; } catch (e) { c = null; }
+  if (!c) c = window.claude;
+  try { db = c ? await c.use("db") : null; } catch (e) { db = null; }
+  if (!db) return;
+  live.linked = true; render();
+  db.doc("live/vehicle").onSnapshot((snap) => { live.vehicle = snap.exists ? snap.data() : null; }, () => {});
+  let first = true;
+  db.doc("live/incident").onSnapshot((snap) => {
+    const d = snap.exists ? snap.data() : null, wasFirst = first; first = false;
+    if (!d || d.status !== "active" || !d.id || seen.has(d.id)) return;
+    seen.add(d.id); try { localStorage.setItem("yaqiz-seen", JSON.stringify([...seen].slice(-20))); } catch (e) {}
+    const p = (d.passengers || [])[0], cond = p ? [[p.blood >= 50 ? "نزيف محتمل" : null, p.still >= 5 ? "بلا حركة" : null, p.level ? "خطورة " + ({ HIGH: "عالية", MEDIUM: "متوسطة", LOW: "منخفضة" }[p.level] || p.level) : null].filter(Boolean).join("، "), [p.blood >= 50 ? "possible bleeding" : null, p.still >= 5 ? "motionless" : null, p.level ? "risk " + p.level : null].filter(Boolean).join(", ")] : null;
+    const info = { fromChip: true, g: d.g ?? "—", speed: d.speedBefore ?? Math.round(sim.speed), hospital: [d.hospital, HOSP_EN[d.hospital] || d.hospital], roadKm: d.roadKm, eta: d.etaMin || 9,
+      coords: `${(+d.lat).toFixed(5)}, ${(+d.lon).toFixed(5)}`, cond, scenario: [d.scenario || "حادث", SCEN_EN[d.scenario] || "Crash"], sev: SEVMAP[d.severity] || "HIGH", place: [d.road || "موقع المركبة", d.road || "Vehicle location"] };
+    const age = Date.now() - (d.t || 0);
+    if (wasFirst && age > 10 * 60000) {  // an old incident: history only, no alarm
+      INCIDENTS.unshift({ d: new Date(d.t), kind: info.scenario, g: info.g, speed: info.speed, sev: info.sev, place: info.place, resp: ["رصدته الشريحة وطُلب الإسعاف", "Detected by the chip, ambulance requested"] }); render(); return;
+    }
+    NOTIFS.unshift({ t: new Date(), ic: "crash", tx: ["الشريحة رصدت حادثاً: " + info.scenario[0], "The chip detected a crash: " + info.scenario[1]], lv: "bad" });
+    $("#bell-dot").hidden = false;
+    if (emer) { clearInterval(emer.timer); emer = null; }
+    startEmergency(d.kind === "medical" ? "sos" : "crash", info);
+  }, () => {});
+}
+const HOSP_EN = { "مدينة الملك فهد الطبية": "King Fahad Medical City", "مدينة الملك سعود الطبية": "King Saud Medical City", "مستشفى الملك فيصل التخصصي": "King Faisal Specialist Hospital", "مدينة الملك عبدالعزيز الطبية (الحرس الوطني)": "King Abdulaziz Medical City (National Guard)", "أقرب مستشفى يحدده الإسعاف 997": "Nearest hospital assigned by 997" };
+const SCEN_EN = { "اصطدام أمامي شديد": "Severe frontal collision", "انقلاب المركبة": "Vehicle rollover", "فقدان وعي أثناء القيادة": "Loss of consciousness while driving", "اصطدام خفيف": "Minor collision" };
+async function sendSos() { if (!db) return; try { await db.doc("live/sos").set({ t: Date.now() }); } catch (e) {} }
+function vehicleLive() { const v = live.vehicle; return v && Date.now() - v.t < 20000 ? v : null; }
+
+// ---------------- toast ----------------
+let toastT = null;
+function toast(msg) {
+  let t = $("#toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3500);
+}
+
+// ---------------- render & routing ----------------
+function current() { const h = location.hash.slice(1); return VIEWS[h] ? h : "home"; }
+function render() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+  document.title = L("تطبيق يَقِظ", "YAQIZ app");
+  $("#brand-name").textContent = L("يَقِظ", "YAQIZ"); $("#sim-pill").textContent = L("بيانات محاكاة", "Simulated data");
+  $("#btn-lang").textContent = lang === "en" ? "ع" : "EN"; $("#btn-lang").setAttribute("aria-label", lang === "en" ? "العربية" : "English");
+  $("#btn-bell").setAttribute("aria-label", L("الإشعارات", "Notifications"));
+  const v = current();
+  $("#tabbar").innerHTML = TABS.map(([k, a, e, ic]) => `<a href="#${k}" class="${k === v ? "on" : ""}" ${k === v ? 'aria-current="page"' : ""}>${icon(ic, k === v ? "#F0A42B" : "#A59FB2", 22)}<span>${L(a, e)}</span></a>`).join("");
+  $("#view").innerHTML = VIEWS[v]();
+  bind();
+}
+function bind() {
+  const sos = $("#sos");
+  if (sos) {
+    let t0 = 0, raf = 0;
+    const tick = () => { const p = Math.min(1, (Date.now() - t0) / 2000); $("#sos-fill").style.transform = `scaleX(${p})`; if (p >= 1) { stop(); startEmergency("sos"); } else raf = requestAnimationFrame(tick); };
+    const start = (e) => { e.preventDefault(); t0 = Date.now(); raf = requestAnimationFrame(tick); };
+    const stop = () => { cancelAnimationFrame(raf); const f = $("#sos-fill"); if (f) f.style.transform = "scaleX(0)"; };
+    sos.addEventListener("pointerdown", start); ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => sos.addEventListener(ev, stop));
+    sos.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") startEmergency("sos"); });
+  }
+  const on = (id, fn) => { const x = $(id); if (x) x.onclick = fn; };
+  on("#btn-sim-crash", () => startEmergency("crash"));
+  on("#see-notifs", showNotifs);
+  on("#btn-new-claim", newClaim);
+  on("#btn-lost", () => { sim.lost = !sim.lost; toast(sim.lost ? L("تم تفعيل وضع المفقودة: يُسجل المسار وتصلك التنبيهات", "Lost mode on: route recorded and alerts enabled") : L("تم إيقاف وضع المفقودة", "Lost mode off")); render(); });
+  on("#btn-share", async () => { const txt = `https://maps.google.com/?q=${coords().replace(" ", "")}`; try { await navigator.clipboard.writeText(txt); toast(L("نُسخ رابط الموقع", "Location link copied")); } catch (e) { toast(txt); } });
+  document.querySelectorAll("[data-set]").forEach((b) => { b.onclick = () => { SETTINGS[b.dataset.set] = !SETTINGS[b.dataset.set]; b.setAttribute("aria-checked", SETTINGS[b.dataset.set]); }; });
+  document.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = () => setLang(b.dataset.lang); });
+}
+function setLang(l) { lang = l; try { localStorage.setItem("yaqiz-app-lang", l); } catch (e) {} render(); }
+function liveUpdate() {  // light updates every second without re-rendering the view
+  const set = (id, v) => { const x = $(id); if (x) x.textContent = v; };
+  set("#live-speed", Math.round(sim.speed)); set("#live-today", fmt(sim.todayKm, 1));
+  set("#r-temp", sim.temp.toFixed(0)); set("#r-batt", sim.batt.toFixed(1)); set("#r-rpm", fmt(sim.rpm)); set("#r-fuel", sim.fuel.toFixed(0)); set("#r-odo", fmt(sim.km)); set("#r-coords", coords());
+  set("#live-road", sim.liveRoad || L(ROADS[sim.roadIx][0], ROADS[sim.roadIx][1]));
+  const lp = $("#link-pill"); if (lp) { const on = !!vehicleLive(); lp.className = "pill " + (on ? "ok" : live.linked ? "warn" : ""); lp.innerHTML = `<span class="d"></span>${on ? L("مباشر من الشريحة", "Live from the chip") : live.linked ? L("بانتظار الشريحة", "Waiting for the chip") : L("محاكاة", "Simulated")}`; }
+  const fb = $("#r-fuelbar"); if (fb) fb.style.width = sim.fuel + "%";
+  const [x, y] = pointAt(sim.pos); document.querySelectorAll("#carDot").forEach((g) => g.setAttribute("transform", `translate(${x} ${y})`));
+}
+$("#btn-lang").onclick = () => setLang(lang === "en" ? "ar" : "en");
+$("#btn-bell").onclick = showNotifs;
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+render();
+linkSite();
+</script>

@@ -201,7 +201,7 @@ function hbars(el, rows, label, value, fmtV, color, extra) {
     const y = i * rowH + 4, g = svg.append("g");
     g.append("text").attr("x", W).attr("y", y + 15).attr("text-anchor", "start").attr("direction", "rtl").text(r[label]);
     g.append("rect").attr("x", W - lw - x(r[value])).attr("y", y + 2).attr("width", Math.max(2, x(r[value]))).attr("height", rowH - 12).attr("rx", 4).style("fill", color(r, i));
-    g.append("text").attr("x", W - lw - x(r[value]) - 6).attr("y", y + 15).attr("text-anchor", "end").text(fmtV(r[value]) + (extra ? extra(r) : ""));
+    g.append("text").attr("x", W - lw - x(r[value]) - 6).attr("y", y + 15).attr("text-anchor", "start").text(fmtV(r[value]) + (extra ? extra(r) : ""));
     g.on("pointermove", (ev) => showTip(el, t, ev, `${r[label]}: ${fmtV(r[value])}${extra ? extra(r) : ""}`)).on("pointerleave", () => { t.hidden = true; });
   });
   el.append(t);

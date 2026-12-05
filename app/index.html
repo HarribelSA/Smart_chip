@@ -453,7 +453,7 @@ function renderEmergency() {
     root.innerHTML = `<div class="overlay" style="background:#2A0E0A"><div class="in" style="text-align:center">
       <span class="pill bad" style="align-self:center">${L("تم رصد حادث", "Crash detected")} · ${emer.info.g} G</span>
       <h1 style="font-size:28px">${L("هل أنت بخير؟", "Are you OK?")}</h1>
-      <p class="muted" style="margin:0">${L("إذا لم ترد سنتصل بالإسعاف 997 ونرسل موقعك وحالتك تلقائياً.", "If you don't respond, we'll call 997 and send your location and condition automatically.")}</p>
+      <p class="muted" style="margin:0">${L("إذا لم ترد سنتصل بالإسعاف 911 ونرسل موقعك وحالتك تلقائياً.", "If you don't respond, we'll call 911 and send your location and condition automatically.")}</p>
       <svg class="ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="60" fill="none" stroke="#ffffff22" stroke-width="10"/><circle cx="75" cy="75" r="60" fill="none" stroke="#FF8A6E" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C * (1 - el / wait)} ${C}" transform="rotate(-90 75 75)"/><text x="75" y="90" text-anchor="middle" font-family="Alexandria" font-weight="800" font-size="46" fill="#F4EFE6">${left}</text></svg>
       <button class="btn jade block" id="em-ok">${L("أنا بخير، ألغِ الطلب", "I'm OK, cancel")}</button>
       <button class="btn danger block" id="em-help">${L("أحتاج مساعدة الآن", "I need help now")}</button>
@@ -465,7 +465,7 @@ function renderEmergency() {
   if (!emer.tDec) emer.tDec = emer.t0;
   const s = (Date.now() - emer.tDec) / 1000, E = emer.info, eta = Math.max(0, Math.ceil(E.eta - s / 3));
   const steps = [
-    [0, ["اتصال تلقائي بالهلال الأحمر 997", "Automatic call to Red Crescent 997"], ["مكالمة طوارئ آلية", "Automatic emergency call"]],
+    [0, ["اتصال تلقائي بالهلال الأحمر 911", "Automatic call to Red Crescent 911"], ["مكالمة طوارئ آلية", "Automatic emergency call"]],
     [1.5, ["إرسال موقعك وحالتك", "Location and condition sent"], [(E.coords || coords()) + " · " + (E.cond ? E.cond[0] + " · " : "") + `فصيلة الدم ${USER.blood}`, (E.coords || coords()) + " · " + (E.cond ? E.cond[1] + " · " : "") + `Blood ${USER.blood}`]],
     [3, ["توجيه أقرب سيارة إسعاف", "Nearest ambulance dispatched"], [`${E.hospital[0]} · ${E.roadKm} كم`, `${E.hospital[1]} · ${E.roadKm} km`]],
     [4.5, ["إبلاغ جهات الطوارئ", "Emergency contacts notified"], [CONTACTS.map((c) => c.n[0]).join("، "), CONTACTS.map((c) => c.n[1]).join(", ")]],
@@ -475,7 +475,7 @@ function renderEmergency() {
     emer.claimed = true;
     const id = "CLM-" + (24108 + CLAIMS.length);
     CLAIMS.unshift({ id, d: new Date(), title: ["حادث تصادم (تقرير الشريحة)", "Collision (chip report)"], amount: 0, status: 0, auto: true });
-    INCIDENTS.unshift({ d: new Date(), kind: E.scenario || ["اصطدام أمامي", "Frontal collision"], g: E.g, speed: E.speed, sev: E.sev || "HIGH", place: E.place || [ROADS[sim.roadIx][0], ROADS[sim.roadIx][1]], resp: [`اتصال 997 وإسعاف خلال ${E.eta} دقائق`, `997 called, ambulance in ${E.eta} minutes`], claim: id });
+    INCIDENTS.unshift({ d: new Date(), kind: E.scenario || ["اصطدام أمامي", "Frontal collision"], g: E.g, speed: E.speed, sev: E.sev || "HIGH", place: E.place || [ROADS[sim.roadIx][0], ROADS[sim.roadIx][1]], resp: [`اتصال 911 وإسعاف خلال ${E.eta} دقائق`, `911 called, ambulance in ${E.eta} minutes`], claim: id });
     NOTIFS.unshift({ t: new Date(), ic: "crash", tx: ["تم رصد حادث وطلب الإسعاف وفتح مطالبة " + id, "Crash detected, ambulance requested and claim " + id + " opened"], lv: "bad" });
   }
   root.innerHTML = `<div class="overlay"><div class="in">
@@ -557,7 +557,7 @@ async function linkSite() {
     startEmergency(d.kind === "medical" ? "sos" : "crash", info);
   }, () => {});
 }
-const HOSP_EN = { "مدينة الملك فهد الطبية": "King Fahad Medical City", "مدينة الملك سعود الطبية": "King Saud Medical City", "مستشفى الملك فيصل التخصصي": "King Faisal Specialist Hospital", "مدينة الملك عبدالعزيز الطبية (الحرس الوطني)": "King Abdulaziz Medical City (National Guard)", "أقرب مستشفى يحدده الإسعاف 997": "Nearest hospital assigned by 997" };
+const HOSP_EN = { "مدينة الملك فهد الطبية": "King Fahad Medical City", "مدينة الملك سعود الطبية": "King Saud Medical City", "مستشفى الملك فيصل التخصصي": "King Faisal Specialist Hospital", "مدينة الملك عبدالعزيز الطبية (الحرس الوطني)": "King Abdulaziz Medical City (National Guard)", "أقرب مستشفى يحدده الإسعاف 911": "Nearest hospital assigned by 911" };
 const SCEN_EN = { "اصطدام أمامي شديد": "Severe frontal collision", "انقلاب المركبة": "Vehicle rollover", "فقدان وعي أثناء القيادة": "Loss of consciousness while driving", "اصطدام خفيف": "Minor collision" };
 async function sendSos() { if (!db) return; try { await db.doc("live/sos").set({ t: Date.now() }); } catch (e) {} }
 function vehicleLive() { const v = live.vehicle; return v && Date.now() - v.t < 20000 ? v : null; }

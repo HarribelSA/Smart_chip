@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -771,7 +771,7 @@ th{color:var(--muted);font-weight:500;font-size:13px}
     <div><b>يَقِظ</b><div class="small muted" id="clock">لوحة المراقبة الحية</div></div>
   </div>
   <div class="row">
-    <button class="btn ghost" id="btn-lang" aria-label="Switch language">English</button>
+    <button class="btn ghost" id="btn-lang" aria-label="Switch language">عربي</button>
     <span class="pill" id="phone-pill" title="افتح نفس الرابط على جوالك وأضف #phone في آخره">الجوال…</span>
     <button class="btn ghost" id="btn-report">حفظ التقرير الطبي</button>
     <button class="btn danger" id="btn-crash">محاكاة حادث</button>
@@ -1588,8 +1588,8 @@ const I18N = {"الجوال مربوط": "Phone linked", "الجوال غير م
 const AR_L = "ء-ي٠-٩ٱ-ۓ";
 const I18N_RE = new RegExp("(?<![" + AR_L + "])(" + Object.keys(I18N).sort((a, b) => b.length - a.length)
   .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![" + AR_L + "])", "g");
-let lang = "ar";
-try { if (localStorage.getItem("yaqiz-lang") === "en") lang = "en"; } catch (e) { /* storage blocked */ }
+let lang = "en";
+try { if (localStorage.getItem("yaqiz-lang") === "ar") lang = "ar"; } catch (e) { /* storage blocked */ }
 function tr(text) {
   if (lang !== "en" || !text || !/[؀-ۿ]/.test(text)) return text;
   const whole = I18N[text.trim()];

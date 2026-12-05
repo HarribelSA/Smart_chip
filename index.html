@@ -68,7 +68,6 @@ h2.sec{font-family:Alexandria,sans-serif;font-weight:500;font-size:17px;margin:8
   <div class="word" id="sp-word">YAQIZ</div>
   <div class="tag" id="sp-tag"></div>
   <div class="track"><i></i></div>
-  <div class="foot" id="sp-foot">AlMaarefa University Incubator</div>
 </div>
 <script>
 (function () {
@@ -76,7 +75,7 @@ h2.sec{font-family:Alexandria,sans-serif;font-weight:500;font-size:17px;margin:8
   var T = ar ? [["يَقِظ", "عين لا تنام على الطريق"], ["الرصد", "ترصد الحادث في أقل من ثانية"], ["الكاميرا", "تفهم حالة كل راكب: نزيف، فقدان وعي، وضعية"], ["الاستجابة", "تتصل بالإسعاف 911 وترسل موقعك تلقائياً"], ["كل يوم", "تنبيه السرعة، تتبع المركبة، وتشخيص الأعطال"]]
                : [["YAQIZ", "An eye that never sleeps on the road"], ["DETECT", "Detects a crash in under a second"], ["CABIN AI", "Reads every passenger: bleeding, fainting, posture"], ["RESPOND", "Calls 911 and sends your location on its own"], ["EVERY DAY", "Speeding alerts, vehicle tracking and fault diagnosis"]];
   var sp = document.getElementById("splash"), tag = document.getElementById("sp-tag"), i = 0;
-  if (ar) { sp.dir = "rtl"; document.getElementById("sp-word").textContent = "يَقِظ"; document.getElementById("sp-foot").textContent = "حاضنة جامعة المعرفة"; }
+  if (ar) { sp.dir = "rtl"; document.getElementById("sp-word").textContent = "يَقِظ"; }
   function show() { tag.innerHTML = ""; var s = document.createElement("span"), k = document.createElement("small"); k.textContent = T[i][0]; s.append(k, document.createTextNode(T[i][1])); tag.append(s); i = (i + 1) % T.length; }
   show(); var iv = setInterval(show, 900);
   var t0 = Date.now(), done = false;

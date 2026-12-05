@@ -16,6 +16,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .dash-skeleton:empty::before{content:"…"}
 </style>
 <script src="d3.min.js"></script>
+<script src="../shared/livedb.js"></script>
 <script src="../shared/i18n.js"></script>
 <script>
 // Minimal stand-in for the hosted dashboard runtime: loads the sample CSVs and runs the same page code.
@@ -82,6 +83,11 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
     <p class="lead">في آخر 90 يوماً رصدت شرائح يَقِظ <b data-draw="t-inc" data-source="kpis" data-field="incidents" data-row="0" class="dash-skeleton"></b> حادثاً، منها <b data-draw="t-high" data-source="kpis" data-field="high" data-row="0" class="dash-skeleton"></b> عالية الخطورة، ووصل الإسعاف بمتوسط <b data-draw="t-amb" data-source="kpis" data-field="avg_ambulance_min" data-row="0" class="dash-skeleton"></b> دقيقة من لحظة الرصد.</p>
     <span class="sim">بيانات تجريبية مولّدة للعرض، وليست عملاء حقيقيين</span> <a href="../site/#ops" style="color:var(--color-warn);font-size:12px;margin-inline-start:10px">غرفة العمليات المباشرة</a>
   </header>
+
+  <section class="card" id="live-feed" style="border-color:#5A2A1E">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>مركز الحوادث المباشر</h2><a href="../site/#ops" style="color:var(--color-warn);font-size:12px">فتح غرفة العمليات</a></div>
+    <p class="note" id="live-body" style="margin-top:6px">لا يوجد حادث مباشر الآن. شغّل سيناريو في العرض المباشر.</p>
+  </section>
 
   <section class="tiles" id="kpis">
     <div class="tile"><div class="k">المركبات المشتركة</div><div class="v" data-draw="k-veh" data-source="kpis" data-field="vehicles" data-row="0">—</div><div class="s">الشرائح المتصلة: <span data-draw="k-conn" data-source="kpis" data-field="connected" data-row="0">—</span></div></div>
@@ -328,5 +334,18 @@ dash.draw("tb-att", (tb) => {
 </script>
 
 </div>
+
+<script>
+(async () => {
+  const c = window.claude; const db = c ? await c.use("db") : null; if (!db) return;
+  const SV = { HIGH: ["عالٍ", "bad"], MEDIUM: ["متوسط", "warn"], LOW: ["منخفض", "ok"] };
+  db.doc("live/incident").onSnapshot((s) => {
+    const d = s.exists ? s.data() : null, b = document.getElementById("live-body");
+    if (!d || Date.now() - d.t > 30 * 60000) { b.className = "note"; b.textContent = "لا يوجد حادث مباشر الآن. شغّل سيناريو في العرض المباشر."; return; }
+    const sv = SV[d.severity] || ["—", ""];
+    b.className = sv[1]; b.textContent = `حادث نشط · ${d.scenario} · ${sv[0]}${d.g != null ? " · " + d.g + " G" : ""} · الإسعاف من ${d.hospital} خلال ${d.etaMin} دقيقة`;
+  }, () => {});
+})();
+</script>
 </body>
 </html>

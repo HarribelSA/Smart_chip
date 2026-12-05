@@ -33,9 +33,58 @@ a.btn .go{margin-inline-start:auto;font-size:20px;opacity:.8}
 [dir=rtl] a.btn .go{transform:scaleX(-1)}
 .note{color:var(--muted);font-size:12px;line-height:1.6;margin:4px 0 0}
 @media (prefers-reduced-motion:reduce){a.btn{transition:none}}
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(700px 500px at 50% 35%,#231E31,#14121C 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .6s ease,visibility .6s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .mark{width:120px;height:120px}
+#splash .mark rect,#splash .mark .pins{stroke-dasharray:1;stroke-dashoffset:1;animation:sp-draw 1s ease forwards}
+#splash .mark .pins{animation-delay:.5s}
+#splash .mark .eye{transform-origin:32px 32px;transform:scaleY(.05);animation:sp-open .5s .9s ease forwards}
+#splash .mark .pupil{transform-origin:32px 32px;transform:scale(0);animation:sp-pop .4s 1.3s ease forwards,sp-look 2.4s 1.8s ease-in-out infinite}
+#splash .word{font-family:Alexandria,sans-serif;font-weight:800;font-size:44px;letter-spacing:1px;opacity:0;animation:sp-in .6s 1.1s ease forwards}
+#splash .tag{min-height:56px;max-width:340px;font-size:17px;line-height:1.5;color:#F4EFE6}
+#splash .tag span{display:block;animation:sp-tag .5s ease}
+#splash .tag small{display:block;color:#F0A42B;font-family:Alexandria,sans-serif;font-size:12px;letter-spacing:2px;margin-bottom:4px}
+#splash .track{width:180px;height:4px;border-radius:9px;background:#2E2A3A;overflow:hidden}
+#splash .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1FA38A,#F0A42B);animation:sp-load 3.6s linear forwards}
+#splash .foot{position:absolute;bottom:max(18px,env(safe-area-inset-bottom,0px));font-size:12px;color:#A59FB2}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-open{to{transform:scaleY(1)}}
+@keyframes sp-pop{to{transform:scale(1)}}
+@keyframes sp-look{0%,100%{translate:0 0}30%{translate:-3px 0}60%{translate:3px 0}}
+@keyframes sp-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sp-tag{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sp-load{to{width:100%}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.plan{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.plan b{display:block;font-family:Alexandria,sans-serif;font-size:22px;margin-top:2px;font-variant-numeric:tabular-nums}
+.plan span{font-size:12px;color:var(--muted)}
+h2.sec{font-family:Alexandria,sans-serif;font-weight:500;font-size:17px;margin:8px 0 0}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-live="polite">
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11" pathLength="1"/><path class="pins" pathLength="1" d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path class="eye" d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+  <div class="word" id="sp-word">YAQIZ</div>
+  <div class="tag" id="sp-tag"></div>
+  <div class="track"><i></i></div>
+  <div class="foot" id="sp-foot">AlMaarefa University Incubator</div>
+</div>
+<script>
+(function () {
+  var ar = false; try { ar = localStorage.getItem("yaqiz-lang") === "ar"; } catch (e) {}
+  var T = ar ? [["يَقِظ", "عين لا تنام على الطريق"], ["الرصد", "ترصد الحادث في أقل من ثانية"], ["الكاميرا", "تفهم حالة كل راكب: نزيف، فقدان وعي، وضعية"], ["الاستجابة", "تتصل بالإسعاف 911 وترسل موقعك تلقائياً"], ["كل يوم", "تنبيه السرعة، تتبع المركبة، وتشخيص الأعطال"]]
+               : [["YAQIZ", "An eye that never sleeps on the road"], ["DETECT", "Detects a crash in under a second"], ["CABIN AI", "Reads every passenger: bleeding, fainting, posture"], ["RESPOND", "Calls 911 and sends your location on its own"], ["EVERY DAY", "Speeding alerts, vehicle tracking and fault diagnosis"]];
+  var sp = document.getElementById("splash"), tag = document.getElementById("sp-tag"), i = 0;
+  if (ar) { sp.dir = "rtl"; document.getElementById("sp-word").textContent = "يَقِظ"; document.getElementById("sp-foot").textContent = "حاضنة جامعة المعرفة"; }
+  function show() { tag.innerHTML = ""; var s = document.createElement("span"), k = document.createElement("small"); k.textContent = T[i][0]; s.append(k, document.createTextNode(T[i][1])); tag.append(s); i = (i + 1) % T.length; }
+  show(); var iv = setInterval(show, 900);
+  var t0 = Date.now(), done = false;
+  function hide() { if (done) return; done = true; var wait = Math.max(0, 3600 - (Date.now() - t0)); setTimeout(function () { clearInterval(iv); sp.classList.add("out"); setTimeout(function () { sp.remove(); }, 700); }, wait); }
+  window.addEventListener("load", hide); setTimeout(hide, 6000);
+  sp.addEventListener("click", function () { t0 = 0; hide(); });
+})();
+</script>
 <div class="top">
   <div class="bar">
     <div class="brand"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></div>
@@ -56,6 +105,12 @@ a.btn .go{margin-inline-start:auto;font-size:20px;opacity:.8}
     <a class="btn" href="app/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F0A42B" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span><b data-en="Driver app" data-ar="تطبيق السائق">Driver app</b><span class="s" data-en="Car health, trips, safety, insurance" data-ar="صحة المركبة، الرحلات، السلامة، التأمين">Car health, trips, safety, insurance</span></span><span class="go">→</span></a>
     <a class="btn" href="dashboard/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1FA38A" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b data-en="Company dashboard" data-ar="داشبورد الشركة">Company dashboard</b><span class="s" data-en="Fleet incidents, claims and violations" data-ar="حوادث الأسطول والمطالبات والمخالفات">Fleet incidents, claims and violations</span></span><span class="go">→</span></a>
     <a class="btn" href="site/#ops"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0553A" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span><b data-en="Operations room" data-ar="غرفة العمليات">Operations room</b><span class="s" data-en="Live incident log from the chip" data-ar="سجل الحوادث المباشر من الشريحة">Live incident log from the chip</span></span><span class="go">→</span></a>
+  </div>
+  <h2 class="sec" data-en="Pricing" data-ar="الأسعار">Pricing</h2>
+  <div class="plans">
+    <div class="plan"><span data-en="YAQIZ device" data-ar="جهاز يَقِظ">YAQIZ device</span><b data-en="499 SAR" data-ar="499 ريال">499 SAR</b><span data-en="one-time" data-ar="مرة واحدة">one-time</span></div>
+    <div class="plan"><span data-en="Family plan" data-ar="باقة العائلة">Family plan</span><b data-en="30 SAR" data-ar="30 ريال">30 SAR</b><span data-en="per month" data-ar="شهرياً">per month</span></div>
+    <div class="plan"><span data-en="Fleet plan" data-ar="باقة الأساطيل">Fleet plan</span><b data-en="120 SAR" data-ar="120 ريال">120 SAR</b><span data-en="per vehicle, per month" data-ar="لكل مركبة شهرياً">per vehicle, per month</span></div>
   </div>
   <p class="note" data-en="Demo version: vehicle, insurance and dashboard data are simulated." data-ar="نسخة تجريبية: بيانات المركبة والتأمين والداشبورد محاكاة.">Demo version: vehicle, insurance and dashboard data are simulated.</p>
 </main>

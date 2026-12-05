@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>تطبيق يَقِظ</title>
+<!doctype html><html lang="en" dir="ltr"><head><script src="../shared/livedb.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>تطبيق يَقِظ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
@@ -123,8 +123,8 @@ h2{font-size:16px;font-weight:500}
 // the chip, OBD readings, trips, insurance and claims are sample data.
 // ===================================================================
 const $ = (s, r = document) => r.querySelector(s);
-let lang = "ar";
-try { if (localStorage.getItem("yaqiz-app-lang") === "en") lang = "en"; } catch (e) {}
+let lang = "en";
+try { if (localStorage.getItem("yaqiz-lang") === "ar") lang = "ar"; } catch (e) {}
 const L = (ar, en) => (lang === "en" ? en : ar);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n, d = 0) => Number(n).toLocaleString(lang === "en" ? "en-US" : "ar-SA-u-nu-latn", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -417,7 +417,7 @@ VIEWS.account = () => {
   <section class="card"><h2 style="margin-bottom:4px">${L("شريحة يَقِظ", "YAQIZ chip")}</h2><div class="list">
     <div class="li"><span class="ic">${icon("chip", "#3FD0B2", 18)}</span><div class="tx"><b class="num" style="direction:ltr;text-align:start;unicode-bidi:isolate">${CAR.chip}</b><span>${L("الإصدار", "Firmware")} ${CAR.fw} · ${L("آخر اتصال الآن", "last seen now")}</span></div><span class="pill ok"><span class="d"></span>${L("متصلة", "Online")}</span></div>
     <div class="li"><div class="tx"><b>${L("الكاميرا الداخلية", "Cabin camera")}</b><span>${L("تحليل داخل الشريحة، لا تُرفع الصور", "Analysed on the chip, images never uploaded")}</span></div><span class="pill ok">${L("تعمل", "On")}</span></div>
-    <div class="li"><div class="tx"><b>${L("الاشتراك", "Subscription")}</b><span>${L("يَقِظ بلس · يتجدد", "YAQIZ Plus · renews")} ${dstr(daysFrom(64))}</span></div><span class="num">${L("29 ر.س/شهر", "29 SAR/mo")}</span></div>
+    <div class="li"><div class="tx"><b>${L("الاشتراك", "Subscription")}</b><span>${L("يَقِظ بلس · يتجدد", "YAQIZ Plus · renews")} ${dstr(daysFrom(64))}</span></div><span class="num">${L("30 ر.س/شهر", "30 SAR/mo")}</span></div>
   </div></section>
   <section class="card"><h2 style="margin-bottom:4px">${L("الخصوصية والمشاركة", "Privacy and sharing")}</h2><div class="list">
     ${sw("shareFamily", "مشاركة موقعي مع العائلة", "Share my location with family", ["أم خالد، فهد", "Um Khalid, Fahad"])}
@@ -601,7 +601,7 @@ function bind() {
   document.querySelectorAll("[data-set]").forEach((b) => { b.onclick = () => { SETTINGS[b.dataset.set] = !SETTINGS[b.dataset.set]; b.setAttribute("aria-checked", SETTINGS[b.dataset.set]); }; });
   document.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = () => setLang(b.dataset.lang); });
 }
-function setLang(l) { lang = l; try { localStorage.setItem("yaqiz-app-lang", l); } catch (e) {} render(); }
+function setLang(l) { lang = l; try { localStorage.setItem("yaqiz-lang", l); } catch (e) {} render(); }
 function liveUpdate() {  // light updates every second without re-rendering the view
   const set = (id, v) => { const x = $(id); if (x) x.textContent = v; };
   set("#live-speed", Math.round(sim.speed)); set("#live-today", fmt(sim.todayKm, 1));

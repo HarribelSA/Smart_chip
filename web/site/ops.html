@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
+<html lang="en" dir="ltr">
+<head><script src="../shared/livedb.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>غرفة عمليات يَقِظ</title>
@@ -30,12 +30,13 @@ th{color:var(--muted);font-weight:500;text-align:start;padding:8px;border-bottom
 td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .empty{color:var(--muted);padding:18px 0}
 </style>
+<script src="../shared/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="head">
-    <div><h1>غرفة عمليات يَقِظ</h1><p class="muted small" style="margin:4px 0 0">بيانات مباشرة من شريحة المركبة. تتحدث لحظياً عند كل حادث.</p></div>
-    <span class="pill" id="conn"><span class="d"></span>جارٍ الاتصال…</span>
+    <div><h1>غرفة عمليات يَقِظ</h1><p class="muted small" style="margin:4px 0 0">بيانات مباشرة من شريحة المركبة. تتحدث لحظياً عند كل حادث.</p><p class="muted small" id="local-note" hidden style="margin:4px 0 0">افتح صفحة العرض المباشر في تبويب ثاني وشغّل سيناريو، والحادث يظهر هنا فوراً.</p></div>
+    <span style="display:flex;gap:10px;align-items:center"><span id="lang-slot"></span><span class="pill" id="conn"><span class="d"></span>جارٍ الاتصال…</span></span>
   </div>
   <section class="card alert" id="active" hidden>
     <h2>حادث نشط الآن</h2>
@@ -60,7 +61,7 @@ td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 <script>
 const $ = (id) => document.getElementById(id);
 const SEV = { HIGH: ["عالٍ", "bad"], MEDIUM: ["متوسط", "warn"], LOW: ["منخفض", "ok"] };
-const fmtT = (t) => new Date(t).toLocaleString("ar-SA-u-nu-latn-ca-gregory", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+const fmtT = (t) => new Date(t).toLocaleString(window.yqLang && yqLang() === "en" ? "en-GB" : "ar-SA-u-nu-latn-ca-gregory", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 function td(tr, text, cls) { const c = document.createElement("td"); c.textContent = text; if (cls) c.className = cls; tr.append(c); }
 function setConn(state) {
   const m = { live: ["ok", "مباشر"], wait: ["warn", "بانتظار البيانات"], off: ["bad", "غير متصل بالمتجر المشترك"] }[state];
@@ -88,7 +89,7 @@ function renderLog(items) {
   let db = null;
   try { db = c ? await c.use("db") : null; } catch (e) { db = null; }
   if (!db) { setConn("off"); return; }
-  setConn("wait");
+  setConn("wait"); if (c && c.localLive) $("local-note").hidden = false;
   const slow = setTimeout(() => setConn("wait"), 10000);
   db.doc("live/log").onSnapshot((s) => { clearTimeout(slow); setConn("live"); renderLog(s.exists && Array.isArray(s.data().items) ? s.data().items : []); }, () => setConn("off"));
   db.doc("live/vehicle").onSnapshot((s) => {

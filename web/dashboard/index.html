@@ -1,5 +1,48 @@
-<meta name="dash-one-writer">
-<meta name="dash-form" content="dashboard">
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داشبورد يَقِظ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--color-fg:#F4EFE6;--color-fg-muted:#A59FB2;--color-bg:#14121C;--color-panel:#1D1A28;--color-border-line:#2E2A3A;--color-ok:#3FD0B2;--color-warn:#F0A42B;--color-bad:#FF8A6E;
+--font-anthropic-sans:"IBM Plex Sans Arabic",system-ui,sans-serif;--font-anthropic-serif:"Alexandria","IBM Plex Sans Arabic",serif;
+--cds-font-size-caption:12px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:30px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:20px;--cds-gap-xl:28px;--cds-pad-lg:18px;--cds-radius:18px;
+--cds-chart-grid:#2E2A3A;--cds-chart-status-critical:#E0553A;--cds-text-secondary:#A59FB2;--cds-surface-popover:#262233;--cds-border:#3A3449;--cds-shadow-popover:0 8px 24px #0008;color-scheme:dark}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);padding:28px max(16px,env(safe-area-inset-left,0px))}
+#dash-root{max-width:1200px;margin:0 auto}
+.dash-skeleton:empty::before{content:"…"}
+</style>
+<script src="d3.min.js"></script>
+<script src="../shared/livedb.js"></script>
+<script src="../shared/i18n.js"></script>
+<script>
+// Minimal stand-in for the hosted dashboard runtime: loads the sample CSVs and runs the same page code.
+(function () {
+  const files = { vehicles: "vehicles.csv", incidents: "incidents.csv", claims: "claims.csv", violations: "violations.csv" };
+  const data = {}, calcs = {}, draws = [], hooks = [];
+  const status = (id) => (id in data ? "ok" : "loading");
+  function get(id) {
+    if (calcs[id]) { const c = calcs[id]; if (!c.inputs.every((i) => get(i).status === "ok")) return { status: "loading", data: null }; return { status: "ok", data: c.fn(...c.inputs.map((i) => get(i).data)) }; }
+    return { status: status(id), data: data[id] || [] };
+  }
+  function run() { hooks.forEach((f) => f()); draws.forEach(([n, fn]) => document.querySelectorAll(`[data-draw="${n}"]`).forEach((el) => fn(el))); }
+  window.dash = {
+    data: get, calc: (id, c) => { calcs[id] = c; }, loader: () => {}, onData: (f) => { hooks.push(f); f(); },
+    draw: (n, fn) => { if (typeof fn === "function") draws.push([n, fn]); else run(); },
+    colors: ["#F0A42B", "#1FA38A", "#8E86A6", "#E0553A"], params: () => ({}), setParams: () => {}, resetParams: () => {}, setLink: () => {}, refresh: () => {},
+  };
+  window.addEventListener("DOMContentLoaded", async () => {
+    await Promise.all(Object.entries(files).map(async ([id, f]) => { data[id] = await d3.csv(f); }));
+    run(); let w = 0; window.addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; run(); } });
+  });
+})();
+</script>
+</head>
+<body>
+<div id="dash-root">
 <style>
 .yq{direction:rtl;display:flex;flex-direction:column;gap:var(--cds-gap-xl);font-family:var(--font-anthropic-sans)}
 .yq h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
@@ -33,12 +76,18 @@
 .yq details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 </style>
 
-<div class="yq" dir="rtl" lang="ar" data-read>
-  <header id="top">
+<div class="yq" dir="rtl" lang="ar" data-yq-dir data-read>
+  <header id="top" style="position:relative">
+    <div id="lang-slot" style="float:inline-end;margin-inline-start:12px"></div>
     <h1>لوحة يَقِظ للعمليات والتأمين</h1>
     <p class="lead">في آخر 90 يوماً رصدت شرائح يَقِظ <b data-draw="t-inc" data-source="kpis" data-field="incidents" data-row="0" class="dash-skeleton"></b> حادثاً، منها <b data-draw="t-high" data-source="kpis" data-field="high" data-row="0" class="dash-skeleton"></b> عالية الخطورة، ووصل الإسعاف بمتوسط <b data-draw="t-amb" data-source="kpis" data-field="avg_ambulance_min" data-row="0" class="dash-skeleton"></b> دقيقة من لحظة الرصد.</p>
-    <span class="sim">بيانات تجريبية مولّدة للعرض، وليست عملاء حقيقيين</span>
+    <span class="sim">بيانات تجريبية مولّدة للعرض، وليست عملاء حقيقيين</span> <a href="../site/#ops" style="color:var(--color-warn);font-size:12px;margin-inline-start:10px">غرفة العمليات المباشرة</a>
   </header>
+
+  <section class="card" id="live-feed" style="border-color:#5A2A1E">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>مركز الحوادث المباشر</h2><a href="../site/#ops" style="color:var(--color-warn);font-size:12px">فتح غرفة العمليات</a></div>
+    <p class="note" id="live-body" style="margin-top:6px">لا يوجد حادث مباشر الآن. شغّل سيناريو في العرض المباشر.</p>
+  </section>
 
   <section class="tiles" id="kpis">
     <div class="tile"><div class="k">المركبات المشتركة</div><div class="v" data-draw="k-veh" data-source="kpis" data-field="vehicles" data-row="0">—</div><div class="s">الشرائح المتصلة: <span data-draw="k-conn" data-source="kpis" data-field="connected" data-row="0">—</span></div></div>
@@ -193,15 +242,15 @@ function hbars(el, rows, label, value, fmtV, color, extra) {
   const W = el.clientWidth || 400, rowH = 30, H = rows.length * rowH + 8;
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", rows.map((r) => `${r[label]}: ${fmtV(r[value])}`).join("، "));
   const probe = svg.append("text").attr("x", -999).attr("y", -999);
-  const lw = Math.min(W * 0.42, Math.max(60, ...rows.map((r) => { probe.text(r[label]); return probe.node().getComputedTextLength(); })) + 12);
+  const lw = Math.min(W * 0.42, Math.max(60, ...rows.map((r) => { probe.text(window.yqT ? yqT(String(r[label])) : r[label]); return probe.node().getComputedTextLength(); })) + 12);
   probe.remove();
-  const vw = 70, x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[value]) || 1]).range([0, W - lw - vw]);
+  const vw = 110, x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[value]) || 1]).range([0, W - lw - vw]);
   const t = tip(el);
   rows.forEach((r, i) => {
     const y = i * rowH + 4, g = svg.append("g");
     g.append("text").attr("x", W).attr("y", y + 15).attr("text-anchor", "start").attr("direction", "rtl").text(r[label]);
     g.append("rect").attr("x", W - lw - x(r[value])).attr("y", y + 2).attr("width", Math.max(2, x(r[value]))).attr("height", rowH - 12).attr("rx", 4).style("fill", color(r, i));
-    g.append("text").attr("x", W - lw - x(r[value]) - 6).attr("y", y + 15).attr("text-anchor", "start").text(fmtV(r[value]) + (extra ? extra(r) : ""));
+    g.append("text").attr("x", W - lw - x(r[value]) - 6).attr("y", y + 15).attr("text-anchor", window.yqLang && yqLang() === "en" ? "end" : "start").text(fmtV(r[value]) + (extra ? extra(r) : ""));
     g.on("pointermove", (ev) => showTip(el, t, ev, `${r[label]}: ${fmtV(r[value])}${extra ? extra(r) : ""}`)).on("pointerleave", () => { t.hidden = true; });
   });
   el.append(t);
@@ -283,3 +332,20 @@ dash.draw("tb-att", (tb) => {
   });
 });
 </script>
+
+</div>
+
+<script>
+(async () => {
+  const c = window.claude; const db = c ? await c.use("db") : null; if (!db) return;
+  const SV = { HIGH: ["عالٍ", "bad"], MEDIUM: ["متوسط", "warn"], LOW: ["منخفض", "ok"] };
+  db.doc("live/incident").onSnapshot((s) => {
+    const d = s.exists ? s.data() : null, b = document.getElementById("live-body");
+    if (!d || Date.now() - d.t > 30 * 60000) { b.className = "note"; b.textContent = "لا يوجد حادث مباشر الآن. شغّل سيناريو في العرض المباشر."; return; }
+    const sv = SV[d.severity] || ["—", ""];
+    b.className = sv[1]; b.textContent = `حادث نشط · ${d.scenario} · ${sv[0]}${d.g != null ? " · " + d.g + " G" : ""} · الإسعاف من ${d.hospital} خلال ${d.etaMin} دقيقة`;
+  }, () => {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><script src="../shared/livedb.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>غرفة عمليات يَقِظ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Live operations board: reads the same shared store the chip page and phone app use. */
+:root{--ink:#14121C;--ink2:#1D1A28;--line:#2E2A3A;--muted:#A59FB2;--sand:#F4EFE6;--saffron:#F0A42B;--jade:#3FD0B2;--ember:#FF8A6E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--sand);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:15px;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;margin:0;font-weight:700}
+h1{font-size:24px} h2{font-size:16px;font-weight:500}
+.wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)} .small{font-size:13px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:999px;background:#262233}
+.pill .d{width:8px;height:8px;border-radius:50%;background:currentColor}
+.ok{color:var(--jade)} .warn{color:var(--saffron)} .bad{color:var(--ember)}
+.pill.ok{background:#12302A} .pill.warn{background:#3A2A12} .pill.bad{background:#3A1A14}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
+.tile b{display:block;font-family:Alexandria,sans-serif;font-size:28px;font-variant-numeric:tabular-nums;margin-top:4px}
+.alert{border-color:#5A2A1E;background:#24161A}
+.alert h2{color:var(--ember)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{color:var(--muted);font-weight:500;text-align:start;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.empty{color:var(--muted);padding:18px 0}
+</style>
+<script src="../shared/i18n.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div><h1>غرفة عمليات يَقِظ</h1><p class="muted small" style="margin:4px 0 0">بيانات مباشرة من شريحة المركبة. تتحدث لحظياً عند كل حادث.</p><p class="muted small" id="local-note" hidden style="margin:4px 0 0">افتح صفحة العرض المباشر في تبويب ثاني وشغّل سيناريو، والحادث يظهر هنا فوراً.</p></div>
+    <span style="display:flex;gap:10px;align-items:center"><span id="lang-slot"></span><span class="pill" id="conn"><span class="d"></span>جارٍ الاتصال…</span></span>
+  </div>
+  <section class="card alert" id="active" hidden>
+    <h2>حادث نشط الآن</h2>
+    <p id="active-body" style="margin:8px 0 0"></p>
+  </section>
+  <section class="tiles">
+    <div class="card tile"><span class="muted small">المركبة الآن</span><b id="v-speed">—</b><span class="muted small" id="v-road">—</span></div>
+    <div class="card tile"><span class="muted small">صحة المركبة</span><b id="v-health">—</b><span class="muted small">من 100</span></div>
+    <div class="card tile"><span class="muted small">حوادث مسجلة</span><b id="n-inc">—</b><span class="muted small">آخر 50 حادثاً</span></div>
+    <div class="card tile"><span class="muted small">عالية الخطورة</span><b id="n-high" class="bad">—</b><span class="muted small">طُلب لها إسعاف</span></div>
+    <div class="card tile"><span class="muted small">متوسط وصول الإسعاف</span><b id="n-eta">—</b><span class="muted small">دقيقة</span></div>
+  </section>
+  <section class="card">
+    <h2>سجل الحوادث المباشر</h2>
+    <div class="tw"><table>
+      <thead><tr><th>الوقت</th><th>النوع</th><th>الخطورة</th><th>الصدمة</th><th>السرعة قبلها</th><th>الركاب</th><th>المستشفى</th><th>المسافة</th><th>وصول الإسعاف</th><th>الموقع</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="10" class="empty">لا حوادث بعد. شغّل سيناريو في صفحة الشريحة وسيظهر هنا خلال ثوانٍ.</td></tr></tbody>
+    </table></div>
+  </section>
+  <p class="muted small" style="margin:0">التحليلات العامة للأسطول والتأمين (عينة تجريبية) في داشبورد يَقِظ المنفصل.</p>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const SEV = { HIGH: ["عالٍ", "bad"], MEDIUM: ["متوسط", "warn"], LOW: ["منخفض", "ok"] };
+const fmtT = (t) => new Date(t).toLocaleString(window.yqLang && yqLang() === "en" ? "en-GB" : "ar-SA-u-nu-latn-ca-gregory", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function td(tr, text, cls) { const c = document.createElement("td"); c.textContent = text; if (cls) c.className = cls; tr.append(c); }
+function setConn(state) {
+  const m = { live: ["ok", "مباشر"], wait: ["warn", "بانتظار البيانات"], off: ["bad", "غير متصل بالمتجر المشترك"] }[state];
+  $("conn").className = "pill " + m[0]; $("conn").lastChild.textContent = m[1];
+}
+function renderLog(items) {
+  const tb = $("rows"); tb.replaceChildren();
+  if (!items.length) { const tr = document.createElement("tr"); const c = document.createElement("td"); c.colSpan = 10; c.className = "empty"; c.textContent = "لا حوادث بعد. شغّل سيناريو في صفحة الشريحة وسيظهر هنا خلال ثوانٍ."; tr.append(c); tb.append(tr); }
+  items.forEach((d) => {
+    const tr = document.createElement("tr"), sv = SEV[d.severity] || ["—", ""];
+    const p = (d.passengers || []).map((x) => `${SEV[x.level] ? SEV[x.level][0] : "—"}${x.blood >= 50 ? " · نزيف" : ""}`).join("، ") || "—";
+    td(tr, fmtT(d.t)); td(tr, d.scenario || "—"); td(tr, sv[0], sv[1]); td(tr, d.g != null ? d.g + " G" : "—"); td(tr, d.speedBefore != null ? d.speedBefore + " كم/س" : "—");
+    td(tr, p); td(tr, d.hospital || "—"); td(tr, d.roadKm != null ? d.roadKm + " كم" : "—"); td(tr, d.etaMin != null ? d.etaMin + " د" : "—"); td(tr, `${(+d.lat).toFixed(4)}, ${(+d.lon).toFixed(4)}`);
+    tb.append(tr);
+  });
+  $("n-inc").textContent = items.length;
+  $("n-high").textContent = items.filter((d) => d.severity === "HIGH").length;
+  const etas = items.map((d) => d.etaMin).filter((x) => x != null);
+  $("n-eta").textContent = etas.length ? (etas.reduce((a, b) => a + b, 0) / etas.length).toFixed(1) : "—";
+}
+(async () => {
+  let c = null;
+  try { if (window.parent !== window && window.parent.claude) c = window.parent.claude; } catch (e) { c = null; }
+  if (!c) c = window.claude;
+  let db = null;
+  try { db = c ? await c.use("db") : null; } catch (e) { db = null; }
+  if (!db) { setConn("off"); return; }
+  setConn("wait"); if (c && c.localLive) $("local-note").hidden = false;
+  const slow = setTimeout(() => setConn("wait"), 10000);
+  db.doc("live/log").onSnapshot((s) => { clearTimeout(slow); setConn("live"); renderLog(s.exists && Array.isArray(s.data().items) ? s.data().items : []); }, () => setConn("off"));
+  db.doc("live/vehicle").onSnapshot((s) => {
+    const v = s.exists ? s.data() : null;
+    if (!v) return;
+    $("v-speed").textContent = v.speed + " كم/س"; $("v-road").textContent = (v.road || "—") + (Date.now() - v.t > 30000 ? " · آخر تحديث قديم" : "");
+    $("v-health").textContent = v.health ?? "—";
+  }, () => {});
+  db.doc("live/incident").onSnapshot((s) => {
+    const d = s.exists ? s.data() : null, on = d && d.status === "active" && Date.now() - d.t < 30 * 60000;
+    $("active").hidden = !on;
+    if (on) $("active-body").textContent = `${d.scenario} · ${SEV[d.severity] ? SEV[d.severity][0] : ""} · ${d.g != null ? d.g + " G · " : ""}الإسعاف من ${d.hospital} خلال ${d.etaMin} دقيقة · ${fmtT(d.t)}`;
+  }, () => {});
+})();
+</script>
+</body>
+</html>

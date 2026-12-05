@@ -1,8 +1,13 @@
 import cv2
 import os
+import sys
 
-video_file = "/home/harribelsa/PycharmProjects/PythonProject/vidos/mid.mp4"
-output_folder = "/home/harribelsa/PycharmProjects/PythonProject/training_data/medium"
+from config import BASE_DIR
+
+# usage: python vido.py <video> <class folder: low|medium|high>
+video_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE_DIR, "vidos", "mid.mp4")
+label = sys.argv[2] if len(sys.argv) > 2 else "medium"
+output_folder = os.path.join(BASE_DIR, "training_data", label)
 
 os.makedirs(output_folder, exist_ok=True)
 

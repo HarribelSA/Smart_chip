@@ -22,6 +22,51 @@ The platform is designed to support future smart transportation systems aligned 
 
 ---
 
+# Quick Start
+
+```bash
+cd PythonProject
+pip install -r requirements.txt
+
+# Web dashboard (recommended) -> open http://localhost:8000
+python web_app.py
+
+# Use a video file instead of the webcam
+CAMERA_SOURCE=vidos/mid.mp4 python web_app.py
+
+# Desktop (Tkinter) version
+python main.py
+
+# Tests
+python -m pytest tests
+```
+
+On first run YOLOv8-pose (~6 MB) is downloaded automatically. Without it
+(`USE_YOLO=0`) the camera falls back to OpenCV face detection.
+
+## What is implemented in the code
+
+| Module | What it does |
+| ------ | ------------ |
+| `web_app.py` + `static/` | Web dashboard: live camera stream, map, every reading, actions |
+| `smart_chip.py` | Engine that connects all modules in a background thread |
+| `person_detection.py` | Finds each person (YOLOv8-pose) and judges posture (slumped head / leaning body) and stillness |
+| `blood_detection.py` | Dark-red blob detection **inside each person's box only** |
+| `injury_model.py` | MobileNetV2 injury model, correct class order, BGR to RGB |
+| `injury_logic.py` | Combines blood, posture, stillness, model and crash into one level per person |
+| `crash_detection.py` | Crash from accelerometer G, or sudden deceleration + camera shock |
+| `speed_violations.py` | Speed limit per road, violations logged to `data/speed_violations.csv` |
+| `vehicle_tracking.py` | Lost/stolen mode: route log, safe-zone (geofence) alerts, Google Maps link |
+| `diagnostics.py` | OBD-II trouble codes explained in Arabic + live sensor range checks + health score |
+| `gps_tracker.py` | Simulated GPS route, or a real NMEA GPS module over serial |
+
+GPS and OBD-II data are **simulated** until real hardware is connected
+(`SerialGPS` and `RealOBD` are ready for a GPS module and an ELM327 adapter).
+Blood detection is a colour-based hint, not a medical diagnosis; a dedicated
+model trained on real injury images is needed for clinical accuracy.
+
+---
+
 # Key Features
 
 ## Real-Time Accident Analysis

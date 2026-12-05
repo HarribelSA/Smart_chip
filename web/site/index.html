@@ -1,0 +1,2385 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><script src="../shared/livedb.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة يَقِظ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* Leaflet 1.9.4 */
+/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: none;
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: none;
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: none;
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+
+</style>
+<style>
+:root{--ink:#14121C;--panel:#1D1A28;--panel2:#18151F;--line2:#26222F;--sand:#F4EFE6;--muted:#A59FB2;--soft:#C9C3D4;--saffron:#F0A42B;--jade:#1FA38A;--jade-hi:#3FD0B2;--ember:#E0553A;--ember-hi:#FF8A6E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--sand);font-family:'IBM Plex Sans Arabic',sans-serif}
+h1,h2,h3{font-family:Alexandria,sans-serif;margin:0}
+h1{font-size:26px;font-weight:700}h2{font-size:17px;font-weight:500}h3{font-size:14px;font-weight:500;margin:14px 0 8px}
+a{color:var(--saffron);text-decoration:none}
+.muted{color:var(--muted)}.small{font-size:13px}.saffron{color:var(--saffron)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line2);background:var(--panel2)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-family:Alexandria;font-weight:800;font-size:28px}
+.main{max-width:1400px;margin:0 auto;padding:22px 24px 40px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:0;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--saffron);color:var(--ink)}.btn.danger{background:var(--ember);color:#1E0A05}
+.btn.ghost{background:transparent;color:var(--sand);border:1px solid #3A3449;font-weight:500}
+.btn.on{outline:2px solid var(--saffron)}
+.link{background:none;border:0;color:var(--saffron);font:inherit;font-size:14px;cursor:pointer;min-height:32px}
+.card{background:var(--panel);border:1px solid transparent;border-radius:20px;padding:18px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{display:flex;flex-direction:column;gap:4px}
+.kpi b{font-family:Alexandria;font-weight:700;font-size:30px}
+.kpi.HIGH{background:#2A1611;border-color:#5A2A1E}.kpi.HIGH b{color:var(--ember-hi)}.kpi.MEDIUM b{color:var(--saffron)}.kpi.LOW b{color:var(--jade-hi)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+.col{display:flex;flex-direction:column;gap:18px}
+.stage{position:relative;background:#100E16;border-radius:14px;overflow:hidden;aspect-ratio:16/9}
+.hud{position:absolute;inset:0;pointer-events:none;display:none;flex-direction:column;justify-content:space-between;padding:12px}
+.hud.on{display:flex}
+.phases{display:none;gap:6px;margin-bottom:10px}.phases.on{display:flex}
+.ph{flex:1;background:#14121Cc0;border-radius:10px;padding:6px 8px;font-size:12px;color:#A59FB2;border:1px solid #ffffff14;backdrop-filter:blur(4px)}
+.ph b{display:block;font-family:Alexandria;font-weight:600;font-size:13px;color:#C9C2DA}
+.ph.now{background:#F0A42Bee;color:#14121C;border-color:#F0A42B}.ph.now b{color:#14121C}
+.ph.done{background:#1FA38Acc;color:#0B2A24;border-color:#1FA38A}.ph.done b{color:#0B2A24}
+.ph.bad{background:#E0553Aee;color:#14121C;border-color:#E0553A}.ph.bad b{color:#14121C}
+.cam-note{margin:10px 0 0;background:#3A2A12;color:#F7C77A;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6}
+.cap{display:none;margin-top:10px;background:#14121C;border-radius:12px;padding:10px 14px;border-inline-start:4px solid #F0A42B}.cap.on{display:block}
+.cap b{display:block;font-family:Alexandria;font-weight:600;font-size:18px;color:#F4EFE6}
+.cap span{font-size:13px;color:#C9C2DA}
+.hud .spd{position:absolute;bottom:12px;inset-inline-end:12px;background:#14121Ce0;border-radius:12px;padding:6px 12px;text-align:center;font-family:Alexandria}
+.hud .spd b{font-size:26px;display:block;line-height:1.1;color:#F4EFE6}.hud .spd span{font-size:11px;color:#A59FB2}
+.hud .boom{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:Alexandria;font-weight:800;font-size:44px;color:#fff;text-shadow:0 0 30px #E0553A,0 2px 0 #000;background:#E0553A40}
+.hud .boom.on{display:flex}
+@media (max-width:640px){.ph{font-size:10px;padding:4px}.ph b{font-size:11px}.hud .cap b{font-size:14px}.hud .boom{font-size:28px}}
+.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted)}
+.pill{font-size:12px;padding:6px 12px;border-radius:999px;background:#12302A;color:var(--jade-hi)}
+.pill.warn{background:#3A2A10;color:var(--saffron)}.pill.bad{background:var(--ember);color:#1E0A05}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.mini{background:var(--ink);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.mini b{font-family:Alexandria;font-size:19px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{background:var(--ink);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.item .head{display:flex;justify-content:space-between;gap:8px}
+.sev-HIGH,.sev-حرج,.sev-عالٍ{color:var(--ember-hi)}.sev-MEDIUM,.sev-متوسط{color:var(--saffron)}.sev-LOW,.sev-منخفض,.sev-سليم{color:var(--jade-hi)}
+#crash-card.on{border-color:#5A2A1E;background:#221614}
+#map{height:340px;border-radius:14px;background:#16131F}
+.alerts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft);max-height:160px;overflow:auto}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px;text-align:start;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:13px}
+.sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+.sys{background:var(--ink);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;font-size:13px}
+.readings div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line2);padding:5px 0}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:15px}.dl dt{color:var(--muted)}.dl dd{margin:0}
+.file{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px dashed #3A3449;border-radius:12px;cursor:pointer;font-size:14px}
+.file input{display:none}
+.leaflet-container{font-family:inherit}
+.scen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.scen{display:flex;flex-direction:column;gap:4px;text-align:start;background:var(--ink);color:var(--sand);border:1px solid #3A3449;border-radius:14px;padding:14px;font:inherit;cursor:pointer;min-height:44px}
+.scen b{font-family:Alexandria;font-weight:500;font-size:15px}.scen span{font-size:13px;color:var(--muted)}
+.scen:hover{border-color:var(--saffron)}.scen.on{border-color:var(--ember);background:#221614}
+.timeline{margin:0;padding:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;max-height:220px;overflow:auto}
+.timeline li::marker{color:var(--saffron)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.steps li{display:flex;gap:10px;align-items:flex-start}
+.steps .dot{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #3A3449;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
+.steps li.done .dot{background:var(--jade);border-color:var(--jade);color:var(--ink)}
+.steps li.now .dot{border-color:var(--saffron);animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(240,164,43,.2)}}
+.eta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.eta .mini{flex:1 1 120px}
+.aid{background:#1A2A26;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.aid b{color:var(--jade-hi);font-family:Alexandria;font-weight:500}
+#resp-card.on{border-color:#5A2A1E}
+.timeline .t{color:var(--muted);font-size:12px;margin-inline-end:6px}
+#btn-lang{min-width:84px}
+@media (max-width:640px){.main{padding:16px}.top{padding:16px}}
+.mini-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.item .kv{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px solid var(--line2);padding:3px 0}.item .kv span:last-child{text-align:end}
+.item.tri3{box-shadow:inset 4px 0 0 var(--ember)}.item.tri2{box-shadow:inset 4px 0 0 var(--saffron)}.item.tri1{box-shadow:inset 4px 0 0 var(--jade)}
+[dir=rtl] .item.tri3{box-shadow:inset -4px 0 0 var(--ember)}[dir=rtl] .item.tri2{box-shadow:inset -4px 0 0 var(--saffron)}[dir=rtl] .item.tri1{box-shadow:inset -4px 0 0 var(--jade)}
+.tri-tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}.tri-tag.t3{background:var(--ember);color:#1E0A05}.tri-tag.t2{background:var(--saffron);color:var(--ink)}.tri-tag.t1{background:#12302A;color:var(--jade-hi)}
+.item.claim{border:1px solid #3A3449}
+.modal{position:fixed;inset:0;background:rgba(10,9,14,.78);z-index:2000;display:flex;align-items:flex-start;justify-content:center;padding:24px;overflow:auto}
+.modal[hidden]{display:none}
+.sheet{background:#fff;color:#1b1824;border-radius:18px;max-width:920px;width:100%;overflow:hidden}
+.sheet-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:var(--panel2);color:var(--sand)}
+.rp{max-width:860px;margin:0 auto;padding:28px 30px;font-size:14px;line-height:1.65}
+.rp header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid #F0A42B;padding-bottom:12px;margin-bottom:14px}
+.rp h1{font-size:22px;margin:0}.rp h2{font-size:16px;margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid #e3dfd6}.rp h3{font-size:15px;margin:12px 0 6px}
+.rp .brand{font-weight:700;color:#b87400;font-size:20px}.rp .meta{color:#6b6478;font-size:12.5px}
+.rp table{width:100%;border-collapse:collapse;margin:4px 0}.rp td,.rp th{border:1px solid #e3dfd6;padding:6px 8px;text-align:start;vertical-align:top}.rp th{background:#f6f3ec;width:34%;font-weight:600}
+.rp .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12.5px}.t3{background:#fde3dd;color:#a8240c}.t2{background:#fdf0d6;color:#8a5a00}.t1{background:#dcf3ec;color:#0d6b58}
+.rp .card{border:1px solid #e3dfd6;border-radius:12px;padding:12px 14px;margin:10px 0;break-inside:avoid}
+.rp ul{margin:4px 0;padding-inline-start:20px}.rp .note{background:#f6f3ec;border-radius:10px;padding:10px 12px;color:#4a4456;font-size:12.5px}
+.rp .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rp .sum div{background:#f6f3ec;border-radius:10px;padding:8px 10px}.rp .sum b{display:block;font-size:22px}
+@media print{.rp{padding:0}}
+.sheet .rp,.sheet .rp td,.sheet .rp th{color:#1b1824}.sheet .rp td,.sheet .rp th{white-space:normal;border:1px solid #e3dfd6}.sheet .rp th{color:#4a4456}
+.sheet .rp .card{background:#fff;border:1px solid #e3dfd6;border-radius:12px;padding:12px 14px;min-width:0}.sheet .rp a{color:#b87400}.sheet .rp .meta{color:#6b6478}
+@media print{body>*:not(#rep-modal){display:none!important}.modal{position:static;background:none;padding:0;display:block}.sheet{border-radius:0;max-width:none}.sheet-bar{display:none}}
+</style>
+</head>
+<body>
+<script>window.PHONE = location.hash === "#phone"; window.OPS = location.hash === "#ops"; if (window.PHONE || window.OPS) document.documentElement.classList.add("phone-mode");</script>
+<style>.phone-mode body>*:not(#phone-frame){display:none!important}.phone-mode body{margin:0;background:#14121C}#phone-frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}</style>
+<header class="top">
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.4" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+    <div><b>يَقِظ</b><div class="small muted" id="clock">لوحة المراقبة الحية</div></div>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="btn-lang" aria-label="Switch language">عربي</button>
+    <span class="pill" id="phone-pill" title="افتح نفس الرابط على جوالك وأضف #phone في آخره">الجوال…</span>
+    <button class="btn ghost" id="btn-rep-pat">تقرير المصابين</button>
+    <button class="btn ghost" id="btn-rep-veh">تقرير المركبة</button>
+    <button class="btn danger" id="btn-crash">محاكاة حادث</button>
+  </div>
+</header>
+
+<main class="main">
+  <section class="kpis">
+    <div class="card kpi" id="kpi-risk"><span class="muted">مستوى الخطورة</span><b id="risk">-</b><span class="small muted" id="risk-why"></span></div>
+    <div class="card kpi"><span class="muted">السرعة الحالية</span><b><span id="speed-now">0</span><small class="small muted"> كم/س</small></b><span class="small" id="speed-limit"></span></div>
+    <div class="card kpi"><span class="muted">الأشخاص في المركبة</span><b id="pcount">0</b><span class="small muted" id="inj-count"></span><span class="small muted" id="detector">جارٍ تحميل كاشف الأشخاص</span></div>
+    <div class="card kpi"><span class="muted">صحة المركبة</span><b id="health-score">-</b><span class="small muted">من 100</span></div>
+    <div class="card kpi"><span class="muted">مخالفات السرعة</span><b id="vcount" class="saffron">0</b><span class="small muted">منذ فتح الصفحة</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>سيناريوهات الحوادث والإصابات</h2><span class="small muted" id="scen-status">اختر سيناريو وشغّل الكاميرا أو الفيديو التجريبي</span></div>
+    <div class="scen-grid">
+      <button class="scen" data-s="frontal"><b>اصطدام أمامي شديد</b><span>130 كم/س · نزيف وفقدان وعي</span></button>
+      <button class="scen" data-s="rollover"><b>انقلاب المركبة</b><span>110 كم/س · ميلان الجسم وعدم حركة</span></button>
+      <button class="scen" data-s="unconscious"><b>فقدان وعي أثناء القيادة</b><span>نوبة صحية · توقف تدريجي ورأس متدلٍ</span></button>
+      <button class="scen" data-s="minor"><b>اصطدام خفيف</b><span>35 كم/س · السائق واعٍ ويتحرك</span></button>
+      <button class="scen" data-s="hot"><b>شخص منسي في مركبة مقفلة</b><span>المحرك مطفأ · حرارة المقصورة ترتفع</span></button>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <div class="card-head"><h2>كاميرا المقصورة</h2><span class="pill" id="src-pill">-</span></div>
+      <div class="phases" id="hud-phases"></div>
+      <div class="stage">
+        <video id="video" playsinline muted loop></video>
+        <canvas id="overlay"></canvas>
+        <div class="msg" id="stage-msg">اختر مصدر الصورة</div>
+        <div class="hud" id="hud">
+          <div class="boom" id="hud-boom">اصطدام!</div>
+          <div class="spd"><b id="hud-spd">0</b><span>كم/س</span></div>
+        </div>
+      </div>
+      <div class="cap" id="hud-cap"><b></b><span></span></div>
+      <p class="cam-note" id="cam-note" hidden></p>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="btn-cam">تشغيل الكاميرا</button>
+        <button class="btn ghost" id="btn-demo">فيديو تجريبي</button>
+        <label class="file">رفع صورة أو فيديو<input type="file" id="file" accept="image/*,video/*"></label>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">يُكشف كل شخص ووجهه وعيناه ووضعية رأسه وجسمه وحزام الأمان، ويُبحث عن الدم في الرأس والصدر والذراعين. كل التحليل يتم داخل متصفحك ولا تُرسل الصورة لأي مكان.</p>
+    </div>
+    <div class="col">
+      <div class="card" id="crash-card">
+        <div class="card-head"><h2>الحادث</h2><button class="link" id="btn-reset">إعادة الضبط</button></div>
+        <div id="crash-body" class="muted">لا يوجد حادث. الشريحة تراقب التباطؤ المفاجئ واهتزاز الكاميرا.</div>
+        <div class="mini-grid">
+          <div class="mini"><span class="muted small">التباطؤ</span><b id="decel">0</b><span class="small muted">G</span></div>
+          <div class="mini"><span class="muted small">اهتزاز الكاميرا</span><b id="shock">0</b><span class="small muted">%</span></div>
+        </div>
+      </div>
+      <div class="card" id="resp-card">
+        <div class="card-head"><h2>الاستجابة للطوارئ</h2><span class="pill" id="resp-pill">في وضع الاستعداد</span></div>
+        <div id="resp-body" class="muted small">عند رصد حادث أو حالة طبية تبدأ الشريحة الاستجابة تلقائياً.</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>تحليل الحادث لحظة بلحظة</h2></div>
+        <ol id="timeline" class="timeline"><li class="muted">لم يبدأ أي تحليل بعد.</li></ol>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>المسعف الذكي: حالة الركاب</h2><button class="link" onclick="openReport('pat')">تقرير المصابين</button></div>
+        <div id="people" class="list"><p class="muted">لا يوجد أشخاص أمام الكاميرا.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <div class="card-head"><h2>الموقع الحي</h2><button class="link" id="btn-geo">استخدام موقعي الحقيقي</button></div>
+      <p class="small muted" id="geo-status" style="margin:0 0 10px">المسار الحالي محاكاة في الرياض. اضغط "استخدام موقعي الحقيقي" لعرض موقعك الفعلي من GPS جهازك.</p>
+      <div id="map"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>تتبع المركبة</h2><span class="pill" id="lost-pill">وضع طبيعي</span></div>
+      <div class="mini-grid">
+        <div class="mini"><span class="muted small">الإحداثيات</span><span id="coords">-</span><span class="small muted" id="road"></span></div>
+        <div class="mini"><span class="muted small">نطاق الأمان</span><span id="zone">-</span></div>
+        <div class="mini"><span class="muted small">نقاط المسار المسجلة</span><span id="tpoints">0</span></div>
+        <div class="mini"><span class="muted small">خرائط Google</span><a id="maplink" href="https://maps.google.com" target="_blank" rel="noopener">فتح الموقع</a></div>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="btn-lost">الإبلاغ عن فقدان المركبة</button>
+        <button class="btn ghost" id="btn-found">تم العثور عليها</button>
+      </div>
+      <h3>التنبيهات</h3>
+      <ul id="alerts" class="alerts"></ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>مخالفات السرعة</h2><span class="muted small">حد السرعة حسب الطريق، والتجاوز يُحسب بعد هامش 5 كم/س</span></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>الوقت</th><th>الطريق</th><th>الحد</th><th>أعلى سرعة</th><th>التجاوز</th><th>الدرجة</th></tr></thead>
+      <tbody id="vbody"><tr><td colspan="6" class="muted">لا توجد مخالفات حتى الآن.</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <div class="card-head"><h2>أنظمة المركبة</h2><button class="link" id="btn-clear">مسح الأكواد</button></div>
+      <div id="systems" class="sys-grid"></div>
+      <h3>القراءات الحية</h3>
+      <div id="readings" class="readings"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>الأعطال المكتشفة</h2></div>
+      <div id="faults" class="list"><p class="muted">لا توجد أعطال.</p></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <div class="card-head"><h2>تحليل المركبة الذكي</h2><button class="link" onclick="openReport('veh')">تقرير المركبة</button></div>
+      <div id="veh-ai" class="list"></div>
+      <h3>القيادة والمقصورة</h3>
+      <div id="drive" class="mini-grid"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>الحادث والأضرار والتأمين</h2></div>
+      <div id="damage" class="list"></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><div class="card-head"><h2>بيانات المركبة</h2></div><dl id="vinfo" class="dl"></dl></div>
+    <div class="card"><div class="card-head"><h2>بيانات المالك</h2></div><dl id="oinfo" class="dl"></dl></div>
+  </section>
+  <p class="small muted" style="text-align:center">يَقِظ · الموقع والسرعة وبيانات OBD محاكاة حتى توصيل الشريحة بالمركبة.</p>
+</main>
+<div class="modal" id="rep-modal" hidden>
+  <div class="sheet">
+    <div class="sheet-bar"><b id="rep-title"></b><div class="row"><button class="btn primary" id="rep-print">طباعة / PDF</button><button class="btn ghost" id="rep-dl">تنزيل</button><button class="btn ghost" id="rep-close">إغلاق</button></div></div>
+    <div id="rep-body"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// ================= data & helpers =================
+const POSE_MODEL_URL = "pose_model.wasm"; // MediaPipe pose model (binary)
+const DEMO_VIDEO_URL = "demo.mp4";
+const $ = (id) => document.getElementById(id);
+const AR = { LOW: "منخفض", MEDIUM: "متوسط", HIGH: "عالٍ", UNKNOWN: "غير معروف" };
+const LEVELS = ["LOW", "MEDIUM", "HIGH"];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const fill = (n, kids) => n.replaceChildren(...kids);
+const nowStr = () => new Date().toLocaleTimeString("ar-SA-u-nu-latn", { hour12: false });
+const VEHICLE = { owner: { name: "[اسم المالك]", id: "[رقم الهوية]", phone: "[رقم الجوال]" },
+  vehicle: { type: "Toyota Camry 2021", plate: "[رقم اللوحة]", registration: "سارية", insurance: "[شركة التأمين]" } };
+
+function haversine(a, b, c, d) {
+  const R = 6371000, r = Math.PI / 180, p1 = a * r, p2 = c * r, dp = (c - a) * r, dl = (d - b) * r;
+  const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+// ================= GPS + speeding + tracking =================
+const ROUTE = [[24.8235, 46.6400, "حي الياسمين", 40], [24.8150, 46.6520, "طريق الملك سلمان", 105],
+  [24.7900, 46.6610, "طريق الملك فهد", 125], [24.7600, 46.6700, "طريق الملك فهد", 135],
+  [24.7350, 46.6750, "شارع التحلية", 70], [24.7200, 46.6800, "الدائري الشمالي", 128]];
+const LIMITS = { "حي الياسمين": 50, "شارع التحلية": 60, "طريق الملك سلمان": 100, "طريق الملك فهد": 120, "الدائري الشمالي": 120 };
+let HOME = [24.8235, 46.64]; const SAFE_R = 500, TOL = 5;
+const gps = { seg: 0, prog: 0, speed: 40, fix: null, prevSpeed: null };
+const speedState = { active: null, history: [] };
+const track = { lost: false, since: null, points: [], alerts: [], inside: null };
+
+let realGeo = null, safeCircle = null;
+function startGeo() {
+  if (!navigator.geolocation) { $("geo-status").textContent = "هذا المتصفح لا يدعم تحديد الموقع."; return; }
+  $("geo-status").textContent = "جارٍ طلب الإذن بتحديد موقعك...";
+  navigator.geolocation.watchPosition((pos) => {
+    const c = pos.coords, first = !realGeo;
+    realGeo = { lat: c.latitude, lon: c.longitude, speed: c.speed != null && c.speed >= 0 ? c.speed * 3.6 : 0, acc: Math.round(c.accuracy) };
+    if (first) {
+      HOME = [realGeo.lat, realGeo.lon]; track.inside = null; track.points = []; centered = false;
+      if (safeCircle) safeCircle.setLatLng(HOME);
+      logEvent(`تم ربط موقعك الحقيقي (دقة ${realGeo.acc} م) وتعيين نطاق الأمان حوله`);
+    }
+    $("geo-status").textContent = `موقعك الحقيقي من GPS الجهاز · دقة ${realGeo.acc} م · السرعة من الجهاز`;
+    gpsStep(); render();
+  }, (err) => {
+    $("geo-status").textContent = err.code === 1 ? "لم يُسمح بتحديد الموقع، لذلك المسار محاكاة. اسمح بالموقع من إعدادات المتصفح وحاول مرة ثانية."
+      : "تعذر تحديد موقعك الآن، لذلك المسار محاكاة.";
+  }, { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 });
+}
+const recentSpeeds = [];
+function gpsStep() {
+  if (realGeo) {
+    gps.prevSpeed = gps.fix ? gps.fix.speed : null;
+    const sp = scen || crash ? gps.speed : realGeo.speed;
+    gps.fix = { lat: realGeo.lat, lon: realGeo.lon, speed: r1(sp), road: "موقعك الحقيقي" };
+    recentSpeeds.push([Date.now(), gps.fix.speed]);
+    speedStep(gps.fix); trackStep(gps.fix);
+    return;
+  }
+  const [la1, lo1, road, target] = ROUTE[gps.seg];
+  const [la2, lo2] = ROUTE[(gps.seg + 1) % ROUTE.length];
+  if (!crash && !scen && !hot) gps.speed = Math.max(0, gps.speed + (target - gps.speed) * 0.2 + (Math.random() * 10 - 4));
+  const len = Math.max(haversine(la1, lo1, la2, lo2), 1);
+  gps.prog += gps.speed / 3.6 / len;
+  if (gps.prog >= 1) { gps.prog -= 1; gps.seg = (gps.seg + 1) % ROUTE.length; }
+  const [a1, b1, rd] = ROUTE[gps.seg], [a2, b2] = ROUTE[(gps.seg + 1) % ROUTE.length];
+  gps.prevSpeed = gps.fix ? gps.fix.speed : null;
+  gps.fix = { lat: a1 + (a2 - a1) * gps.prog, lon: b1 + (b2 - b1) * gps.prog, speed: Math.round(gps.speed * 10) / 10, road: rd };
+  recentSpeeds.push([Date.now(), gps.fix.speed]);
+  while (recentSpeeds.length > 20) recentSpeeds.shift();
+  speedStep(gps.fix); trackStep(gps.fix);
+  if (gps.prevSpeed != null) crashSignals.decel = Math.max(0, (gps.prevSpeed - gps.fix.speed) / 3.6 / 9.81);
+  if (crashSignals.decel > 1.2) crashSignals.decelAt = Date.now();
+}
+function speedStep(f) {
+  const limit = LIMITS[f.road] || 80, over = f.speed > limit + TOL;
+  if (over) {
+    if (!speedState.active) speedState.active = { time: nowStr(), road: f.road, limit, peak: f.speed };
+    else speedState.active.peak = Math.max(speedState.active.peak, f.speed);
+  } else if (speedState.active) { speedState.history.unshift(speedState.active); speedState.active = null; }
+}
+function alertT(t) { track.alerts.unshift(`[${nowStr()}] ${t}`); track.alerts = track.alerts.slice(0, 30); }
+function trackStep(f) {
+  const inside = haversine(HOME[0], HOME[1], f.lat, f.lon) <= SAFE_R;
+  if (track.inside === true && !inside) alertT("المركبة خرجت من نطاق الأمان");
+  if (track.inside === false && inside) alertT("المركبة عادت إلى نطاق الأمان");
+  track.inside = inside;
+  if (track.lost) {
+    track.points.push([f.lat, f.lon]);
+    if (f.speed > 3 && track.points.length % 10 === 1) alertT(`المركبة المفقودة تتحرك: ${f.road} بسرعة ${f.speed} كم/س`);
+  }
+}
+
+// ================= diagnostics (OBD-II) =================
+const DTC = {
+  P0101: ["المحرك", "قراءة حساس تدفق الهواء خارج النطاق", "متوسط", "نظّف أو افحص حساس MAF"],
+  P0131: ["المحرك", "حساس الأكسجين يقرأ جهداً منخفضاً", "متوسط", "افحص الحساس خلال أسبوع"],
+  P0217: ["التبريد", "ارتفاع حرارة المحرك", "حرج", "أوقف السيارة فوراً واترك المحرك يبرد"],
+  P0300: ["المحرك", "احتراق غير منتظم في عدة أسطوانات", "عالٍ", "افحص البواجي والكويلات قريباً"],
+  P0420: ["العادم", "كفاءة المحول الحفاز منخفضة", "منخفض", "افحص المحول عند الصيانة القادمة"],
+  P0562: ["الكهرباء", "جهد النظام منخفض", "عالٍ", "افحص البطارية والدينمو"],
+  C0035: ["الفرامل", "خلل في حساس سرعة العجلة الأمامية اليسرى", "عالٍ", "نظام ABS قد لا يعمل"],
+  B0001: ["الوسائد الهوائية", "خلل في دائرة الوسادة الهوائية للسائق", "حرج", "افحصها فوراً"],
+};
+const RULES = { coolant_temp: [70, 105, "°م", "حرارة المحرك", "التبريد", "عالٍ"], battery_voltage: [12.2, 14.8, "فولت", "جهد البطارية", "الكهرباء", "متوسط"],
+  rpm: [600, 6000, "دورة/د", "دوران المحرك", "المحرك", "متوسط"], oil_pressure: [20, 80, "PSI", "ضغط الزيت", "المحرك", "حرج"],
+  fuel_level: [10, 100, "%", "مستوى الوقود", "الوقود", "منخفض"], tire_fl: [30, 40, "PSI", "الإطار الأمامي الأيسر", "الإطارات", "متوسط"],
+  tire_fr: [30, 40, "PSI", "الإطار الأمامي الأيمن", "الإطارات", "متوسط"], tire_rl: [30, 40, "PSI", "الإطار الخلفي الأيسر", "الإطارات", "متوسط"],
+  tire_rr: [30, 40, "PSI", "الإطار الخلفي الأيمن", "الإطارات", "متوسط"], brake_pad_wear: [0, 80, "%", "تآكل الفرامل", "الفرامل", "عالٍ"] };
+const SYSTEMS = ["المحرك", "ناقل الحركة", "الفرامل", "التبريد", "الكهرباء", "الإطارات", "الوسائد الهوائية", "العادم", "الوقود"];
+const SEV = { "منخفض": 1, "متوسط": 2, "عالٍ": 3, "حرج": 4 }, PEN = { "منخفض": 3, "متوسط": 8, "عالٍ": 18, "حرج": 35 };
+let codes = [], diag = { faults: [], readings: {}, score: 100, systems: {} };
+const gauss = (m, s) => m + s * Math.sqrt(-2 * Math.log(Math.random() || 1e-9)) * Math.cos(2 * Math.PI * Math.random());
+const r1 = (x) => Math.round(x * 10) / 10;
+function diagStep() {
+  // a stored fault code appears now and then (real cars rarely have many at once)
+  if (Math.random() < 0.03 && codes.length < 2) { const pool = ["P0101", "P0131", "P0300", "P0420", "P0562", "C0035"], c = pool[Math.floor(Math.random() * pool.length)]; if (!codes.includes(c)) codes.push(c); }
+  const rd = vehicleSensors(); vs.hist.push(rd); if (vs.hist.length > 36) vs.hist.shift();
+  if (rd.coolant_temp > 110 && !codes.includes("P0217")) codes.push("P0217");
+  if (vs.airbag && !codes.includes("B0001")) codes.push("B0001");
+  const faults = codes.map((c) => ({ src: "DTC", code: c, system: DTC[c][0], desc: DTC[c][1], sev: DTC[c][2], advice: DTC[c][3], value: "" }));
+  for (const [k, v] of Object.entries(rd)) {
+    const [lo, hi, u, name, sys, sev] = RULES[k];
+    const bad = (v < lo || v > hi) && (cabin.engine || (k !== "rpm" && k !== "oil_pressure"));
+    vs.oor[k] = bad ? (vs.oor[k] || 0) + 1 : 0;  // confirmed only after two readings in a row
+    if (vs.oor[k] >= 2) faults.push({ src: "حساس", code: k, system: sys, desc: `${name} ${v < lo ? "أقل" : "أعلى"} من الطبيعي`, sev, advice: `الطبيعي بين ${lo} و ${hi} ${u}`, value: `${v} ${u}` });
+  }
+  faults.sort((a, b) => SEV[b.sev] - SEV[a.sev]);
+  const systems = Object.fromEntries(SYSTEMS.map((s) => [s, "سليم"]));
+  [...faults].reverse().forEach((f) => { systems[f.system] = f.sev; });
+  diag = { faults, readings: rd, systems, score: Math.max(0, 100 - faults.reduce((t, f) => t + PEN[f.sev], 0)) };
+}
+
+// ================= crash =================
+let crash = null;
+const crashSignals = { decel: 0, decelAt: 0, shock: 0, shockAt: 0 };
+function impactG(kmh) { if (kmh <= 0) return 0; const st = kmh <= 60 ? 0.15 : kmh <= 130 ? 0.10 : 0.07; return r1(kmh / 3.6 / (st * 9.81)); }
+const sevFromG = (g) => (g < 10 ? "LOW" : g < 25 ? "MEDIUM" : "HIGH");
+function declareCrash(reason) {
+  if (crash) return;
+  const before = Math.max(0, ...recentSpeeds.filter(([t]) => Date.now() - t < 6000).map(([, v]) => v)), g = impactG(before);
+  crash = { time: nowStr(), reason, before: r1(before), g, sev: sevFromG(g), where: gps.fix ? `${gps.fix.lat.toFixed(5)}, ${gps.fix.lon.toFixed(5)}` : "-",
+    type: scen ? (scen.key === "rollover" ? "rollover" : "frontal") : "detected", road: gps.fix ? gps.fix.road : "" };
+  if (crash.sev !== "LOW" && crash.type !== "rollover") vs.coolLeak = true;
+  vs.airbag = crash.type === "rollover" || crash.g >= 20;
+  if (!scen) { vit.mode = crash.sev; vit.t0 = Date.now() / 1000; }
+  setTimeout(buildClaim, 7000);
+  gps.speed = 0;
+  logEvent(`تم رصد حادث (${AR[crash.sev]}): ${reason} · السرعة قبله ${crash.before} كم/س · قوة الصدمة ${g} G · الموقع ${crash.where}`, "HIGH");
+  if (crash.sev !== "LOW") startResponse("crash");
+  else logEvent("اصطدام خفيف: الشريحة تتصل بالسائق للتأكد من سلامته قبل طلب الإسعاف");
+}
+function checkCrash() {
+  const t = Date.now();
+  if (!crash && t - crashSignals.decelAt < 2500 && t - crashSignals.shockAt < 2500) declareCrash("توقف مفاجئ مع اهتزاز الكاميرا");
+}
+
+// ================= emergency response =================
+const HOSPITALS = [  // approximate locations, Riyadh
+  ["مدينة الملك فهد الطبية", 24.6886, 46.7055], ["مستشفى الملك فيصل التخصصي", 24.6704, 46.6767],
+  ["مدينة الملك عبدالعزيز الطبية (الحرس الوطني)", 24.7466, 46.8580], ["مدينة الملك سعود الطبية", 24.6380, 46.7040],
+];
+let resp = null, ambMarker = null;
+function startResponse(kind) {  // kind: "crash" | "medical"
+  if (resp) return;
+  const f = gps.fix || { lat: HOME[0], lon: HOME[1] };
+  let hosp = HOSPITALS.map(([n, la, lo]) => ({ n, la, lo, d: haversine(f.lat, f.lon, la, lo) })).sort((a, b) => a.d - b.d)[0];
+  if (hosp.d > 60000) hosp = { n: "أقرب مستشفى يحدده الإسعاف 911", la: f.lat + 0.04, lo: f.lon + 0.03, d: haversine(f.lat, f.lon, f.lat + 0.04, f.lon + 0.03) };
+  const roadKm = (hosp.d * 1.3) / 1000, etaMin = Math.round(3 + (roadKm / 60) * 60);  // dispatch + drive at ~60 km/h
+  resp = { kind, t0: Date.now(), hosp, roadKm: r1(roadKm), etaMin, at: [f.lat, f.lon] };
+  logEvent(`بدء الاستجابة للطوارئ: ${kind === "crash" ? "حادث" : "حالة طبية"} · المستشفى: ${hosp.n} (${r1(roadKm)} كم)`, "HIGH");
+  if (map) {
+    ambMarker = L.circleMarker([hosp.la, hosp.lo], { radius: 8, color: "#F4EFE6", weight: 2, fillColor: "#E0553A", fillOpacity: 1 }).bindTooltip("سيارة الإسعاف").addTo(map);
+    L.circleMarker([hosp.la, hosp.lo], { radius: 5, color: "#1FA38A", fillOpacity: 1 }).bindTooltip(hosp.n).addTo(map);
+    map.fitBounds([[hosp.la, hosp.lo], resp.at], { padding: [30, 30] });
+  }
+}
+function respSteps() {
+  const cond = L2(`الأشخاص: ${occupantCount()} · المصابون: ${injuredCount()} · حرجة: ${criticalCount()}`, `People: ${occupantCount()} · injured: ${injuredCount()} · critical: ${criticalCount()}`);
+  return [
+    [0, "رصد الحادث وتقييم الخطورة", resp.kind === "crash" && crash ? `${AR[crash.sev]} · ${crash.g} G` : "حالة طبية طارئة"],
+    [2, "اتصال تلقائي بالهلال الأحمر 911", "مكالمة طوارئ آلية (eCall)"],
+    [4, "إرسال الموقع والتقرير الطبي المبدئي", `${resp.at[0].toFixed(5)}, ${resp.at[1].toFixed(5)} · ${cond}`],
+    [6, "توجيه أقرب سيارة إسعاف", `${resp.hosp.n} · ${resp.roadKm} كم`],
+    [8, "إبلاغ جهة الاتصال للطوارئ", "رسالة نصية بالموقع والحالة إلى [رقم قريب]"],
+    [10, "إرشادات للراكب أو المارة حتى وصول الإسعاف", "تظهر بالأسفل حسب الإصابة"],
+  ];
+}
+function renderResponse() {
+  $("resp-card").classList.toggle("on", !!resp);
+  if (!resp) { $("resp-pill").textContent = "في وضع الاستعداد"; $("resp-pill").className = "pill"; $("resp-body").textContent = "عند رصد حادث أو حالة طبية تبدأ الشريحة الاستجابة تلقائياً."; $("resp-body").className = "muted small"; return; }
+  const el_s = (Date.now() - resp.t0) / 1000, steps = respSteps();
+  // the ambulance moves along a straight line (sped up for the demo: 1 second = 10 seconds)
+  const travel = Math.max(1, resp.etaMin * 6), prog = Math.min(1, Math.max(0, el_s - 6) / travel);
+  const left = Math.max(0, Math.ceil(resp.etaMin * (1 - prog)));
+  if (ambMarker) ambMarker.setLatLng([resp.hosp.la + (resp.at[0] - resp.hosp.la) * prog, resp.hosp.lo + (resp.at[1] - resp.hosp.lo) * prog]);
+  $("resp-pill").textContent = prog >= 1 ? "الإسعاف وصل" : "الاستجابة جارية"; $("resp-pill").className = "pill " + (prog >= 1 ? "" : "bad");
+  $("resp-body").className = "";
+  const ol = el("ol", "steps");
+  steps.forEach(([at, label, sub], i) => {
+    const state = el_s >= at + 1.5 ? "done" : el_s >= at ? "now" : "";
+    const li = el("li", state), dot = el("span", "dot", state === "done" ? "✓" : String(i + 1)), tx = el("div");
+    tx.append(el("div", null, label), el("div", "small muted", state ? sub : ""));
+    li.append(dot, tx); ol.append(li);
+  });
+  const eta = el("div", "eta");
+  [["وقت الوصول المتوقع", el_s < 6 ? "…" : `${left} د`], ["المسافة", `${resp.roadKm} كم`], ["المستشفى", resp.hosp.n]].forEach(([k, v]) => {
+    const m = el("div", "mini"); m.append(el("span", "small muted", k), el("b", null, v)); eta.append(m);
+  });
+  const aid = el("div", "aid"); aid.append(el("b", null, "إرشادات الإسعافات الأولية"));
+  const tips = [];
+  people.slice().sort((a, b) => b.tri.cat - a.tri.cat).forEach((p) => p.care.aid.forEach((a) => { const t = T2(a); if (!tips.includes(t)) tips.push(t); }));
+  if (resp.kind === "crash") tips.push(L2("أطفئ المحرك وشغّل الإشارات التحذيرية، وابتعد عن حركة السير.", "Switch off the engine, turn on the hazard lights and keep away from traffic."));
+  tips.push(L2("ابقَ مع المصاب وتحدث معه بهدوء حتى يصل الإسعاف.", "Stay with the injured person and talk calmly until the ambulance arrives."));
+  tips.splice(6);
+  tips.forEach((t) => aid.append(el("span", null, "• " + t)));
+  fill($("resp-body"), [ol, el_s >= 6 ? eta : el("span"), el_s >= 10 ? aid : el("span")]);
+}
+
+// ================= event log =================
+const events = [];
+const evText = (e) => (Array.isArray(e.text) ? T2(e.text) : e.text);
+function renderTimeline() { fill($("timeline"), events.map((e) => { const li = el("li", e.level ? "sev-" + e.level : null); li.append(el("span", "t", e.t), document.createTextNode(evText(e))); return li; })); }
+function logEvent(text, level) {
+  events.unshift({ t: nowStr(), text, level });
+  if (events.length > 60) events.pop();
+  renderTimeline();
+}
+
+// ================= injury & crash scenarios =================
+// A scenario feeds the chip what the car's sensors would report (speed, sudden stop) and changes the camera
+// frame the way a real crash would (shake, tilt, blood, a body that stops moving). The analysis that follows is
+// the same real analysis used on a live camera: nothing below decides the result directly.
+const SCENARIOS = {
+  frontal: { name: "اصطدام أمامي شديد", speed: 130, impactAt: 3, shake: 0.9, tilt: 0, blood: true, freeze: true, gradual: false },
+  rollover: { name: "انقلاب المركبة", speed: 110, impactAt: 3, shake: 1.4, tilt: 38, blood: true, freeze: true, gradual: false },
+  unconscious: { name: "فقدان وعي أثناء القيادة", speed: 80, impactAt: 3, shake: 0, tilt: 28, blood: false, freeze: true, gradual: true },
+  minor: { name: "اصطدام خفيف", speed: 35, impactAt: 3, shake: 0.4, tilt: 0, blood: false, freeze: false, gradual: false },
+  hot: { name: "شخص منسي في مركبة مقفلة", speed: 0, impactAt: 3, shake: 0, tilt: 0, blood: false, freeze: false, gradual: false, parked: true },
+};
+let scen = null;
+function startScenario(key) {
+  const d = SCENARIOS[key];
+  if (!source) { $("btn-demo").click(); }
+  crash = null; events.length = 0; stillness.length = 0; if (ambMarker) { ambMarker.remove(); ambMarker = null; } resp = null;
+  claim = null; worstById = {}; vs.coolLeak = false; vs.airbag = false; codes = codes.filter((c) => c !== "P0217" && c !== "B0001");
+  vit.mode = key; vit.t0 = Date.now() / 1000 + d.impactAt; hot = d.parked ? { alert: false } : null; if (hot) cabin.temp = 34;
+  scen = { ...d, key, t0: performance.now() / 1000, impacted: false, frozen: null, anchor: null, flags: {} };
+  watchFindings.flags = scen.flags;
+  document.querySelectorAll(".scen").forEach((b) => b.classList.toggle("on", b.dataset.s === key));
+  $("scen-status").textContent = "يعمل الآن: " + d.name;
+  gps.speed = d.speed; if (gps.fix) gps.fix.speed = d.speed; recentSpeeds.push([Date.now(), d.speed]);
+  logEvent(`بدء السيناريو: ${d.name} · المركبة تسير بسرعة ${d.speed} كم/س`);
+}
+const PHASES = {
+  frontal: [["القيادة", "130 كم/س"], ["الاصطدام", "توقف مفاجئ"], ["التحليل", "الكاميرا تفحص الركاب"], ["الاستجابة", "الإسعاف في الطريق"]],
+  rollover: [["القيادة", "110 كم/س"], ["الانقلاب", "اهتزاز وميلان"], ["التحليل", "الكاميرا تفحص الركاب"], ["الاستجابة", "الإسعاف في الطريق"]],
+  unconscious: [["القيادة", "80 كم/س"], ["فقدان الوعي", "الرأس يتدلى"], ["التحليل", "لا حركة"], ["الاستجابة", "الإسعاف في الطريق"]],
+  minor: [["القيادة", "35 كم/س"], ["اصطدام خفيف", "تباطؤ بسيط"], ["التحليل", "السائق يتحرك"], ["الاطمئنان", "اتصال بالسائق"]],
+  hot: [["الركن", "المحرك يعمل"], ["إطفاء وقفل", "المالك غادر"], ["الرصد", "شخص داخل المركبة"], ["الاستجابة", "تنبيه وتبريد عن بُعد"]],
+};
+function updateHud(since) {
+  const hud = $("hud");
+  const on = !!scen; [hud, $("hud-phases"), $("hud-cap")].forEach((x) => x.classList.toggle("on", on));
+  if (!scen) return;
+  const phase = since < 0 ? 0 : since < 2 ? 1 : since < 6 ? 2 : 3;
+  if (hud.dataset.phase !== String(phase) || hud.dataset.key !== scen.key) {
+    hud.dataset.phase = phase; hud.dataset.key = scen.key;
+    fill($("hud-phases"), PHASES[scen.key].map(([t, sub], i) => {
+      const d = el("div", "ph " + (i < phase ? "done" : i === phase ? (i === 1 ? "bad" : "now") : ""));
+      d.append(el("b", null, `${i + 1}. ${t}`), el("span", null, sub)); return d;
+    }));
+    const caps = [
+      [`السرعة الآن ${scen.speed} كم/س`, "السائق يقود بشكل طبيعي والشريحة تراقب"],
+      scen.parked ? ["المحرك أُطفئ والمركبة قُفلت", "الكاميرا ما زالت ترى شخصاً بالداخل"] : [scen.gradual ? "السائق فقد وعيه" : "لحظة الاصطدام", scen.gradual ? "المركبة تتباطأ والرأس يميل" : "حساس السرعة والكاميرا رصدا صدمة مفاجئة"],
+      ["الكاميرا تحلل حالة السائق", scen.blood ? "تبحث عن نزيف وتقيس الحركة ووضعية الرأس" : "تقيس الحركة ووضعية الرأس والجسم"],
+      scen.parked ? ["تنبيه المالك وتشغيل التكييف عن بُعد", "الحرارة داخل المقصورة ترتفع بسرعة"] : scen.key === "minor" ? ["الإصابة بسيطة", "الشريحة تتصل بالسائق للاطمئنان عليه"] : ["تم طلب الإسعاف تلقائياً", resp ? `${resp.hosp.n} · ${resp.roadKm} كم` : "اتصال 911"],
+    ];
+    $("hud-cap").querySelector("b").textContent = caps[phase][0];
+    $("hud-cap").querySelector("span").textContent = caps[phase][1];
+  }
+  $("hud-boom").classList.toggle("on", !scen.gradual && !scen.parked && since >= 0 && since < 0.9);
+  const v = String(Math.round(gps.speed || 0)); if ($("hud-spd").textContent !== v) $("hud-spd").textContent = v;
+}
+function scenarioTick() {  // called every frame
+  updateHud(scen ? performance.now() / 1000 - scen.t0 - scen.impactAt : 0);
+  if (!scen) return;
+  const el_ = performance.now() / 1000 - scen.t0, since = el_ - scen.impactAt;
+  if (!scen.impacted && since >= 0) {
+    scen.impacted = true;
+    if (scen.parked) logEvent(B("المحرك أُطفئ والمركبة قُفلت، والكاميرا ما زالت ترى شخصاً بالداخل", "Engine off and car locked, but the camera still sees someone inside"), "MEDIUM");
+    else if (scen.gradual) logEvent("السائق فقد السيطرة: المركبة تتباطأ تدريجياً دون ضغط على الفرامل");
+    else {
+      gps.speed = 0; if (gps.fix) gps.fix.speed = 0;
+      crashSignals.decel = r1(scen.speed / 3.6 / 0.5 / 9.81); crashSignals.decelAt = Date.now();
+      logEvent(`حساس السرعة: توقف مفاجئ من ${scen.speed} إلى 0 كم/س (تباطؤ ${crashSignals.decel} G)`);
+    }
+  }
+  if (scen.gradual && scen.impacted) {
+    gps.speed = Math.max(0, scen.speed * (1 - since / 6)); if (gps.fix) gps.fix.speed = r1(gps.speed);
+    if (gps.speed === 0 && !scen.flags.stopped) { scen.flags.stopped = true; logEvent("المركبة توقفت تماماً على جانب الطريق"); }
+  }
+  if (scen.impacted && since > 25) { scen = null; updateHud(0); $("scen-status").textContent = "انتهى السيناريو. النتائج باقية حتى إعادة الضبط."; document.querySelectorAll(".scen").forEach((b) => b.classList.remove("on")); }
+}
+function drawSource(srcEl, w, h) {
+  const since = scen ? performance.now() / 1000 - scen.t0 - scen.impactAt : -1;
+  if (scen && scen.frozen) { wctx.putImageData(scen.frozen, 0, 0); return; }
+  wctx.fillStyle = "#0E0C14"; wctx.fillRect(0, 0, w, h);
+  wctx.save();
+  if (scen && since >= 0) {
+    if (scen.shake && since < scen.shake) {  // violent camera shake and a flash at the moment of impact
+      const a = 60 * (1 - since / scen.shake);
+      wctx.translate((Math.random() - 0.5) * a * 2, (Math.random() - 0.5) * a * 2);
+    }
+    const tilt = scen.tilt * Math.min(1, since / (scen.gradual ? 3 : 0.6));
+    if (tilt) { wctx.translate(w / 2, h / 2); wctx.rotate((tilt * Math.PI) / 180); wctx.translate(-w / 2, -h / 2); }
+  }
+  wctx.drawImage(srcEl, 0, 0, w, h);
+  wctx.restore();
+  if (scen && since >= 0 && scen.shake && since < scen.shake && Math.random() < 0.5) {
+    wctx.fillStyle = `rgba(255,255,255,${0.35 + Math.random() * 0.4})`; wctx.fillRect(0, 0, w, h);
+  }
+  // the body stops moving after the impact (or after the driver loses consciousness)
+  const freezeAfter = scen ? (scen.gradual ? 3.2 : (scen.shake || 0) + 0.3) : 0;
+  if (scen && scen.freeze && since >= freezeAfter && !scen.frozen) {
+    scen.frozen = wctx.getImageData(0, 0, w, h);
+    logEvent("الكاميرا: جسم السائق توقف عن الحركة");
+  }
+}
+function blobPath(c, cx, cy, r, seed, stretch) {  // an irregular, organic wound/stain outline
+  const n = 14; c.beginPath();
+  for (let k = 0; k <= n; k++) {
+    const a = (k / n) * Math.PI * 2, j = 0.7 + 0.45 * Math.abs(Math.sin(seed * 12.9898 + k * 78.233) * 1.7 % 1);
+    const x = cx + Math.cos(a) * r * j, y = cy + Math.sin(a) * r * j * stretch;
+    if (k === 0) c.moveTo(x, y); else c.quadraticCurveTo(cx + Math.cos(a - 0.2) * r * j * 1.08, cy + Math.sin(a - 0.2) * r * j * stretch * 1.08, x, y);
+  }
+  c.closePath();
+}
+function paintBlood(w, h) {
+  if (!scen || !scen.blood) return;
+  const since = performance.now() / 1000 - scen.t0 - scen.impactAt - 0.8;
+  if (since < 0) return;
+  if (!scen.anchor) {  // the wound sits on the forehead / side of the head of the first detected person
+    const p = people[0];
+    if (p && p.lm[0]) {
+      const sw = Math.abs(p.lm[11].x - p.lm[12].x) * w || 80, eye = p.lm[2] || p.lm[0];
+      scen.anchor = { x: p.lm[0].x * w + sw * 0.16, y: Math.min(p.lm[0].y, eye.y) * h - sw * 0.32, s: sw * 1.15 };
+      const sh = p.lm[12] && p.lm[12].visibility > 0.4 ? p.lm[12] : p.lm[11];  // a shoulder for the clothing stain
+      scen.stainAt = { x: sh.x * w * 0.6 + p.lm[0].x * w * 0.4, y: sh.y * h + sw * 0.4 };
+    } else scen.anchor = { x: w * 0.55, y: h * 0.3, s: w * 0.15 };
+    const rnd = () => Math.random();
+    scen.wound = { seed: rnd() * 10 };
+    scen.drips = Array.from({ length: 3 }, (_, k) => ({ dx: (k - 1) * 0.045 + (rnd() - 0.5) * 0.02, len: 0.45 + rnd() * 0.4, wdt: 0.012 + rnd() * 0.012, speed: 0.5 + rnd() * 0.6 }));
+    scen.splat = Array.from({ length: 8 }, () => ({ dx: (rnd() - 0.5) * 0.7, dy: (rnd() - 0.5) * 0.6, r: 0.006 + rnd() * 0.014 }));
+    scen.stain = { dx: 0.15 + rnd() * 0.2, dy: 1.6 + rnd() * 0.4 };
+  }
+  const a = scen.anchor, S = a.s, g = Math.min(1, since / 3);
+  const c = wctx;
+  c.save();
+  c.globalCompositeOperation = "multiply";  // keeps skin and fabric texture under the blood
+  // wound: dark clotted core with a wetter rim
+  const grad = c.createRadialGradient(a.x, a.y, 0, a.x, a.y, S * 0.2 * (0.4 + g));
+  grad.addColorStop(0, "rgb(95,0,4)"); grad.addColorStop(0.55, "rgb(160,8,12)"); grad.addColorStop(1, "rgb(190,24,24)");
+  c.fillStyle = grad; blobPath(c, a.x, a.y, S * 0.16 * (0.4 + g * 0.8), scen.wound.seed, 0.8); c.fill();
+  // drips running down the face and neck, growing with time
+  scen.drips.forEach((d, k) => {
+    const L = S * d.len * Math.min(1, (since * d.speed) / 3), x0 = a.x + d.dx * S, wd = S * d.wdt;
+    if (L <= 1) return;
+    const lg = c.createLinearGradient(x0, a.y, x0, a.y + L);
+    lg.addColorStop(0, "rgb(150,6,10)"); lg.addColorStop(1, "rgb(185,20,22)");
+    c.fillStyle = lg; c.beginPath();
+    c.moveTo(x0 - wd, a.y); c.bezierCurveTo(x0 - wd * 0.9, a.y + L * 0.4, x0 - wd * 0.6 + Math.sin(k) * 2, a.y + L * 0.8, x0, a.y + L);
+    c.bezierCurveTo(x0 + wd * 0.6, a.y + L * 0.8, x0 + wd * 0.9, a.y + L * 0.4, x0 + wd, a.y); c.fill();
+    c.beginPath(); c.arc(x0, a.y + L, wd * 1.2, 0, 7); c.fill();  // the drop at the end
+  });
+  // spatter from the impact
+  c.fillStyle = "rgb(140,12,16)";
+  scen.splat.forEach((d) => { c.beginPath(); c.arc(a.x + d.dx * S, a.y + d.dy * S * 0.6, S * d.r * Math.min(1, since * 2), 0, 7); c.fill(); });
+  // a spreading stain on the clothing below the neck
+  if (since > 1.5 && scen.stainAt) { c.fillStyle = "rgba(150,10,14,0.9)"; blobPath(c, scen.stainAt.x, scen.stainAt.y, S * 0.22 * Math.min(1, (since - 1.5) / 4), scen.wound.seed + 3, 1.2); c.fill(); }
+  c.restore();
+  // a small wet highlight on the wound
+  c.save(); c.globalAlpha = 0.25; c.fillStyle = "#fff"; c.beginPath(); c.ellipse(a.x - S * 0.04, a.y - S * 0.04, S * 0.03 * g, S * 0.015 * g, -0.5, 0, 7); c.fill(); c.restore();
+}
+const EN = (x) => (typeof I18N !== "undefined" && I18N[x]) || x;
+function watchFindings() {  // write what the analysis found into the timeline, once each
+  const f = watchFindings.flags || (watchFindings.flags = {}), now = Date.now();
+  // while driving: phone at the ear, seatbelt not fastened (no incident needed)
+  people.forEach((p, i) => {
+    if (p.phone && now - (f.ph || 0) > 30000) { f.ph = now; logEvent(B(`الكاميرا: راكب ${i + 1} يضع يده عند أذنه (احتمال استخدام الجوال)`, `Camera: occupant ${i + 1} has a hand at the ear (possible phone use)`), "MEDIUM"); }
+    if (p.belt.st === "off" && (gps.fix ? gps.fix.speed : 0) > 20 && now - (f["bo" + p.id] || 0) > 60000) { f["bo" + p.id] = now; logEvent(B(`الكاميرا: راكب ${i + 1} لا يربط حزام الأمان`, `Camera: occupant ${i + 1} is not wearing a seatbelt`), "MEDIUM"); }
+    if (p.eyes.visible && p.eyes.perclos > 0.35 && p.eyes.hist.length > 60 && !incidentOn() && now - (f["dr" + p.id] || 0) > 30000) { f["dr" + p.id] = now; logEvent(B(`الكاميرا: علامات نعاس على راكب ${i + 1} (إغماض متكرر)`, `Camera: signs of drowsiness on occupant ${i + 1} (frequent eye closure)`), "MEDIUM"); }
+  });
+  if (!scen && !crash && !hot) return;
+  if (crashSignals.shock > 0.35 && !f.shock) { f.shock = 1; logEvent(B(`الكاميرا: اهتزاز عنيف (${Math.round(crashSignals.shock * 100)}% من الصورة تغيّر فجأة)`, `Camera: violent shake (${Math.round(crashSignals.shock * 100)}% of the picture changed at once)`)); }
+  people.forEach((p, i) => {
+    const n = i + 1, id = p.id;
+    if (crash && !resp && (p.tri.cat === 3 || p.still >= 8)) startResponse("crash");
+    if (p.bleed.sev >= 1 && (f["b" + id] || 0) < p.bleed.sev) {
+      f["b" + id] = p.bleed.sev;
+      logEvent(B(`الكاميرا: ${BLEED[p.bleed.sev][0]} على راكب ${n} (${p.bleed.locs.map((r) => REG[r][0]).join("، ")})${p.bleed.spreading ? " ويتسع" : ""}`,
+        `Camera: ${BLEED[p.bleed.sev][1].toLowerCase()} on occupant ${n} (${p.bleed.locs.map((r) => REG[r][1]).join(", ")})${p.bleed.spreading ? ", spreading" : ""}`), p.bleed.sev >= 3 ? "HIGH" : "MEDIUM");
+    }
+    if (p.slumped && !f["s" + id]) { f["s" + id] = 1; logEvent(B(`الكاميرا: راكب ${n} · ${p.post}`, `Camera: occupant ${n} · ${EN(p.post)}`), "MEDIUM"); }
+    if (p.eyes.visible && p.eyes.closedFor >= 3 && !f["e" + id]) { f["e" + id] = 1; logEvent(B(`الكاميرا: عينا راكب ${n} مغمضتان منذ ${Math.round(p.eyes.closedFor)} ثوانٍ`, `Camera: occupant ${n}'s eyes closed for ${Math.round(p.eyes.closedFor)} s`), "MEDIUM"); }
+    if (p.still >= (crash ? 5 : 10) && !f["m" + id]) { f["m" + id] = 1; logEvent(B(`الكاميرا: راكب ${n} بلا حركة منذ ${Math.round(p.still)} ثوانٍ`, `Camera: occupant ${n} has not moved for ${Math.round(p.still)} s`), "HIGH"); }
+    if (p.cons.lvl > (f["c" + id] || 0)) { f["c" + id] = p.cons.lvl; logEvent(B(`المسعف الذكي: راكب ${n} · ${CONS[p.cons.lvl][0]}`, `AI paramedic: occupant ${n} · ${CONS[p.cons.lvl][1]}`), p.cons.lvl >= 2 ? "HIGH" : "MEDIUM"); }
+    if (crash && p.belt.st === "off" && !f["bc" + id]) { f["bc" + id] = 1; logEvent(B(`الكاميرا: راكب ${n} لم يكن يربط حزام الأمان`, `Camera: occupant ${n} was not wearing a seatbelt`), "MEDIUM"); }
+    if (p.violent && !f["v" + id]) { f["v" + id] = 1; logEvent(B(`الكاميرا: حركة عنيفة متكررة لدى راكب ${n} (احتمال تشنج)`, `Camera: violent repeated movement by occupant ${n} (possible seizure)`), "HIGH"); }
+    if (p.tri.cat > (f["t" + id] || 1)) { f["t" + id] = p.tri.cat; logEvent(B(`فرز راكب ${n}: ${TRI[p.tri.cat][0][0]} · ${p.tri.reasons.map((r) => r[0]).join("، ")}`, `Triage occupant ${n}: ${TRI[p.tri.cat][0][1]} · ${p.tri.reasons.map((r) => r[1]).join(", ")}`), TRI[p.tri.cat][1]); }
+    if (p.vit && p.vit.flags.some((x) => x.lvl === 3) && !f["w" + id]) { f["w" + id] = 1; const v = p.vit; logEvent(B(`الساعة الذكية: نبض ${v.hr} · ضغط ${v.sys}/${v.dia} · أكسجين ${v.spo2}% · سكر ${v.glu}`, `Smartwatch: pulse ${v.hr} · BP ${v.sys}/${v.dia} · SpO₂ ${v.spo2}% · glucose ${v.glu}`), "HIGH"); }
+  });
+  if (scen && scen.gradual && people.some((p) => p.cons.lvl >= 2 || (p.slumped && p.still >= 5)) && !crash && !f.medical) {
+    f.medical = 1; logEvent(B("القرار: حالة طبية طارئة بدون اصطدام", "Decision: medical emergency without a crash"), "HIGH"); startResponse("medical");
+  }
+}
+
+// ================= vision =================
+const video = $("video"), canvas = $("overlay"), ctx = canvas.getContext("2d");
+const work = document.createElement("canvas"), wctx = work.getContext("2d", { willReadFrequently: true });
+let landmarker = null, source = null, stillImage = null, people = [], prevGray = null, lastVideoTime = -1;
+const stillness = [];
+
+async function loadDetector() {
+  try {
+    const abs = (p) => new URL(p, document.baseURI).href;
+    const { PoseLandmarker } = await import(abs("mp/vision_bundle.mjs"));
+    const fs = { wasmLoaderPath: abs("mp/vision_wasm_internal.js"), wasmBinaryPath: abs("mp/vision_wasm_internal.wasm") };
+    const model = new Uint8Array(await (await fetch(abs(POSE_MODEL_URL))).arrayBuffer());
+    landmarker = await PoseLandmarker.createFromOptions(fs, {
+      baseOptions: { modelAssetBuffer: model, delegate: "CPU" }, runningMode: "VIDEO", numPoses: 4,
+      minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5 });
+    $("detector").textContent = "كشف الأشخاص: MediaPipe Pose";
+    try {
+      const { FaceLandmarker } = await import(abs("mp/vision_bundle.mjs"));
+      const fm = new Uint8Array(await (await fetch(abs("face_model.wasm"))).arrayBuffer());
+      faceLm = await FaceLandmarker.createFromOptions(fs, { baseOptions: { modelAssetBuffer: fm, delegate: "CPU" }, runningMode: "VIDEO", numFaces: 4, outputFaceBlendshapes: true });
+      $("detector").textContent = "كشف الأشخاص والوجوه والعينين: MediaPipe";
+    } catch (e) { console.warn("face model unavailable", e); }
+  } catch (e) {
+    console.warn("pose detector unavailable", e);
+    $("detector").textContent = "كاشف الأشخاص غير متاح في هذا المتصفح";
+  }
+}
+
+function rgbToHsv(r, g, b) {
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  let h = 0;
+  if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 30; if (h < 0) h += 180; }
+  return [h, mx ? (d / mx) * 255 : 0, mx];
+}
+function posture(lm) {
+  const ok = (p) => p && (p.visibility ?? 1) > 0.4;
+  const nose = lm[0], ls = lm[11], rs = lm[12];
+  if (!(ok(nose) && ok(ls) && ok(rs))) return ["الرأس غير ظاهر", false];
+  const sw = Math.max(Math.abs(ls.x - rs.x), 0.01), sy = (ls.y + rs.y) / 2, mx = (ls.x + rs.x) / 2;
+  if ((nose.y - sy) / sw > -0.15) return ["الرأس متدلٍ للأمام", true];
+  if (Math.abs(nose.x - mx) / sw > 0.6 || Math.abs(ls.y - rs.y) / sw > 0.5) return ["الجسم مائل بشدة", true];
+  return ["جلسة طبيعية", false];
+}
+// ================= paramedic AI: occupants, injuries, consciousness, seatbelt =================
+// Everything in this block runs on the real camera frame inside the browser (MediaPipe pose + face landmarks,
+// colour and shape analysis). It is triage support for the ambulance crew, not a medical diagnosis.
+const L2 = (ar, en) => (lang === "en" ? en : ar);
+const B = (ar, en) => [ar, en];                          // a bilingual phrase
+const T2 = (p) => (Array.isArray(p) ? L2(p[0], p[1]) : p);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let faceLm = null, faces = [], faceTick = 0, nextTrackId = 1, staticSince = null, worstById = {};
+const tracks = stillness;  // one entry per tracked occupant (kept across frames)
+
+const REG = { head: B("الرأس والوجه", "head and face"), chest: B("الصدر والرقبة", "chest and neck"), armL: B("الذراع الأيسر", "left arm"), armR: B("الذراع الأيمن", "right arm") };
+const CONS = [B("واعٍ ويتحرك", "Alert and moving"), B("انتباه منخفض / نعاس", "Reduced alertness / drowsy"), B("احتمال فقدان الوعي", "Possible loss of consciousness"), B("فاقد للوعي على الأرجح", "Likely unconscious")];
+const BLEED = [B("لا يوجد نزيف ظاهر", "No visible bleeding"), B("نزيف بسيط", "Minor bleeding"), B("نزيف متوسط", "Moderate bleeding"), B("نزيف شديد", "Severe bleeding")];
+const TRI = { 3: [B("أحمر · فوري", "RED · immediate"), "HIGH"], 2: [B("أصفر · عاجل", "YELLOW · urgent"), "MEDIUM"], 1: [B("أخضر · بسيط", "GREEN · minor"), "LOW"] };
+const BELT = { on: B("مربوط", "Fastened"), off: B("غير مربوط", "Not fastened"), unk: B("غير مؤكد", "Uncertain"), wait: B("جارٍ الفحص", "Checking") };
+
+function newTrack(t) {
+  return { id: nextTrackId++, born: t, lastSeen: t, c: [0, 0], hist: [], moveSince: t, still: 0, motion: 0, violent: 0,
+    eyes: { visible: false, closed: false, closedAt: t, openSince: t, blinks: [], hist: [], seenAt: -9, closedFor: 0, perclos: 0, noBlinkFor: 0 },
+    blood: { base: {}, ema: {}, conf: 0, areaHist: [] }, belt: { ema: null, n: 0 }, headHist: [], collapseAt: null, phoneSince: null };
+}
+function matchTracks(dets, t) {
+  const used = new Set();
+  dets.forEach((d) => {
+    // anchor on the shoulders (the full-body box jumps when hidden legs are guessed differently)
+    const W = work.width, H = work.height, a = d.lm[11], b = d.lm[12];
+    const c = [((a.x + b.x) / 2) * W, ((a.y + b.y) / 2) * H], R = Math.max(1.6 * Math.hypot((a.x - b.x) * W, (a.y - b.y) * H), 60);
+    let best = null, bd = 1e9;
+    tracks.forEach((k) => { if (used.has(k)) return; const dd = Math.hypot(c[0] - k.c[0], c[1] - k.c[1]); if (dd < R && dd < bd) { bd = dd; best = k; } });
+    if (!best) { best = newTrack(t); tracks.push(best); }
+    used.add(best); best.c = c; best.lastSeen = t; d.k = best;
+  });
+  const keep = incidentOn() || hot ? 90 : 4;
+  for (let i = tracks.length - 1; i >= 0; i--) if (t - tracks[i].lastSeen > keep) tracks.splice(i, 1);
+}
+
+const LUM = (d, i) => 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+function pxi(img, x, y) { x = Math.round(x); y = Math.round(y); return x < 0 || y < 0 || x >= img.width || y >= img.height ? -1 : (y * img.width + x) * 4; }
+// blood: strongly red, saturated and darker than skin or lips (red is at least 2.6x green). Lips are masked out.
+function isBloodPx(d, i) {
+  const r = d[i], g = d[i + 1], b = d[i + 2];
+  if (r < 40 || r > 235 || r < g * 2.6 || r < b * 1.8) return false;
+  const [h, s, v] = rgbToHsv(r, g, b);
+  return (h <= 10 || h >= 170) && s >= 120 && v >= 35 && v <= 215;
+}
+function geometry(lm, w, h) {
+  const P = (k) => (lm[k] && (lm[k].visibility ?? 1) > 0.35 ? [lm[k].x * w, lm[k].y * h] : null);
+  const ls = P(11), rs = P(12), nose = P(0);
+  if (!ls || !rs) return null;
+  const sw = Math.max(Math.hypot(ls[0] - rs[0], ls[1] - rs[1]), 20), R = {};
+  const m1 = P(9), m2 = P(10), mouth = m1 && m2 ? [(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2] : null;
+  if (nose) R.head = { kind: "ell", cx: nose[0], cy: nose[1] - 0.2 * sw, rx: 0.62 * sw, ry: 0.82 * sw, skip: mouth ? [mouth[0], mouth[1], 0.2 * sw] : null };
+  const lh = P(23), rh = P(24);
+  const bot = lh && rh ? Math.max(lh[1], rh[1]) : Math.max(ls[1], rs[1]) + 1.3 * sw;
+  R.chest = { kind: "rect", x0: Math.min(ls[0], rs[0]) - 0.05 * sw, x1: Math.max(ls[0], rs[0]) + 0.05 * sw, y0: Math.min(ls[1], rs[1]) + 0.05 * sw, y1: Math.min(h, bot) };
+  [["armL", 11, 13, 15], ["armR", 12, 14, 16]].forEach(([k, a, b, c]) => { const pts = [P(a), P(b), P(c)].filter(Boolean); if (pts.length >= 2) R[k] = { kind: "line", pts, wd: 0.16 * sw }; });
+  return { R, sw, ls, rs, nose, lh, rh };
+}
+function bloodRegion(img, reg, step) {
+  const d = img.data;
+  if (reg.kind === "line") {
+    let n = 0, hits = 0; const pts = [];
+    for (let s = 0; s < reg.pts.length - 1; s++) {
+      const a = reg.pts[s], b = reg.pts[s + 1], L = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1])), nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L;
+      for (let u = 0; u <= L; u += step) for (let o = -reg.wd; o <= reg.wd; o += step) {
+        const x = a[0] + ((b[0] - a[0]) * u) / L + nx * o, y = a[1] + ((b[1] - a[1]) * u) / L + ny * o, i = pxi(img, x, y);
+        if (i < 0) continue; n++; if (isBloodPx(d, i)) { hits++; pts.push([x, y]); }
+      }
+    }
+    return { frac: n ? hits / n : 0, hits, n, pts };
+  }
+  const bx = reg.kind === "ell" ? [reg.cx - reg.rx, reg.cx + reg.rx, reg.cy - reg.ry, reg.cy + reg.ry] : [reg.x0, reg.x1, reg.y0, reg.y1];
+  const gw = Math.max(1, Math.ceil((bx[1] - bx[0]) / step)), gh = Math.max(1, Math.ceil((bx[3] - bx[2]) / step)), mask = new Uint8Array(gw * gh);
+  let n = 0, hits = 0;
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    const x = bx[0] + gx * step, y = bx[2] + gy * step;
+    if (reg.kind === "ell" && ((x - reg.cx) / reg.rx) ** 2 + ((y - reg.cy) / reg.ry) ** 2 > 1) continue;
+    if (reg.skip && Math.hypot(x - reg.skip[0], y - reg.skip[1]) < reg.skip[2]) continue;
+    const i = pxi(img, x, y); if (i < 0) continue;
+    n++; if (isBloodPx(d, i)) { mask[gy * gw + gx] = 1; hits++; }
+  }
+  // the largest connected patch: real blood is one wound or stain, noise is scattered pixels
+  let best = []; const seen = new Uint8Array(gw * gh);
+  for (let s0 = 0; s0 < mask.length; s0++) {
+    if (!mask[s0] || seen[s0]) continue;
+    const comp = [], st = [s0]; seen[s0] = 1;
+    while (st.length) {
+      const c = st.pop(); comp.push(c); const cx = c % gw, cy = (c / gw) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const x2 = cx + dx, y2 = cy + dy; if (x2 < 0 || y2 < 0 || x2 >= gw || y2 >= gh) continue;
+        const j = y2 * gw + x2; if (mask[j] && !seen[j]) { seen[j] = 1; st.push(j); }
+      }
+    }
+    if (comp.length > best.length) best = comp;
+  }
+  return { frac: n ? best.length / n : 0, hits, n, pts: best.map((c) => [bx[0] + (c % gw) * step, bx[2] + ((c / gw) | 0) * step]) };
+}
+function updateBlood(k, img, geo, t, calm, isImage) {
+  const bb = k.blood, step = Math.max(2, Math.round(geo.sw / 28)), regs = {};
+  let hits = 0, n = 0, top = 0;
+  for (const [name, reg] of Object.entries(geo.R)) {
+    const r = bloodRegion(img, reg, step);
+    hits += r.hits; n += r.n;
+    // before any incident the chip learns what is normally red on this person (a red shirt, a red seat)
+    if (calm && !isImage) bb.base[name] = bb.base[name] == null ? r.frac : Math.min(0.5, bb.base[name] * 0.97 + r.frac * 0.03);
+    const base = isImage ? 0 : bb.base[name] || 0;
+    const s = Math.min(1, Math.max(0, r.frac - base * 1.15 - 0.004) / 0.045);
+    bb.ema[name] = isImage || bb.ema[name] == null ? s : bb.ema[name] * 0.65 + s * 0.35;
+    regs[name] = { score: bb.ema[name], pts: r.pts };
+    top = Math.max(top, bb.ema[name]);
+  }
+  bb.conf = top >= 0.45 ? bb.conf + 1 : Math.max(0, bb.conf - 1);
+  const confirmed = isImage ? top >= 0.45 : bb.conf >= 4;
+  const area = n ? hits / n : 0;
+  bb.areaHist.push([t, area]); while (bb.areaHist.length && t - bb.areaHist[0][0] > 10) bb.areaHist.shift();
+  const old = bb.areaHist.find((e) => e[0] >= t - 3), growth = !isImage && old && t - old[0] > 2 ? area - old[1] : 0;
+  let sev = 0;
+  if (confirmed) sev = area < 0.015 ? 1 : area < 0.04 ? 2 : 3;
+  const spreading = confirmed && growth > 0.006;
+  if (spreading && sev < 3) sev++;
+  const locs = Object.keys(regs).filter((r) => regs[r].score >= 0.45);
+  return { score: top, sev, area, spreading, locs, regs, suspect: !confirmed && top >= 0.2 };
+}
+// seatbelt: a straight strap of different brightness running from one shoulder to the opposite hip
+function beltScore(img, geo) {
+  const { ls, rs, sw } = geo, d = img.data;
+  const lum = (x, y) => { const i = pxi(img, x, y); return i < 0 ? null : LUM(d, i); };
+  let best = 0;
+  for (const [A, O] of [[ls, rs], [rs, ls]]) {
+    const B0 = [O[0] + (O[0] - A[0]) * 0.15, O[1] + 1.35 * sw];
+    for (const ang of [-0.14, -0.07, 0, 0.07, 0.14]) {
+      let dx = B0[0] - A[0], dy = B0[1] - A[1]; const c = Math.cos(ang), s = Math.sin(ang); [dx, dy] = [dx * c - dy * s, dx * s + dy * c];
+      const L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+      for (let o = -0.35; o <= 0.351; o += 0.05) {
+        const ds = [];
+        for (let tt = 0.03; tt <= 0.42; tt += 0.03) {
+          const cx = A[0] + ux * L * tt + nx * o * sw, cy = A[1] + uy * L * tt + ny * o * sw;
+          const c0 = [-0.025, 0, 0.025].map((q) => lum(cx + nx * q * sw, cy + ny * q * sw)), l = lum(cx + nx * 0.13 * sw, cy + ny * 0.13 * sw), r = lum(cx - nx * 0.13 * sw, cy - ny * 0.13 * sw);
+          if (c0.includes(null) || l == null || r == null) continue;
+          const cm = (c0[0] + c0[1] + c0[2]) / 3; ds.push([cm - l, cm - r]);
+        }
+        if (ds.length < 8) continue;
+        const m = ds.reduce((a, [p, q]) => a + p + q, 0) / (2 * ds.length), sg = Math.sign(m);
+        const agree = ds.filter(([p, q]) => Math.sign(p) === sg && Math.sign(q) === sg && Math.min(Math.abs(p), Math.abs(q)) > 10).length / ds.length;
+        const sc = agree * Math.min(1, Math.abs(m) / 28);
+        if (sc > best) { best = sc; window._belt = [A[0] + nx * o * sw, A[1] + ny * o * sw, A[0] + ux * L * 0.42 + nx * o * sw, A[1] + uy * L * 0.42 + ny * o * sw, sc]; }
+      }
+    }
+  }
+  return best;
+}
+const KP = [0, 2, 5, 11, 12, 13, 14, 15, 16];
+function updateMotion(k, lm, w, h, sw, t, isImage) {
+  k.hist.push({ t, p: KP.map((i) => (lm[i] && (lm[i].visibility ?? 1) > 0.5 ? [lm[i].x * w, lm[i].y * h] : null)), sh: ((lm[11].y + lm[12].y) / 2) * h, sw });
+  while (k.hist.length && t - k.hist[0].t > 15) k.hist.shift();
+  if (isImage) { k.motion = 0; k.still = 0; return; }
+  const cur = k.hist[k.hist.length - 1];
+  const avg = (a, b) => { const es = k.hist.filter((e) => e.t >= t - a && e.t <= t - b); return KP.map((_, j) => { const q = es.map((e) => e.p[j]).filter(Boolean); return q.length ? [q.reduce((s, v) => s + v[0], 0) / q.length, q.reduce((s, v) => s + v[1], 0) / q.length] : null; }); };
+  const A1 = avg(0.4, 0), A0 = avg(1.4, 1.0);
+  let sum = 0, n = 0;
+  A1.forEach((q, j) => { const r = A0[j]; if (q && r) { sum += Math.hypot(q[0] - r[0], q[1] - r[1]); n++; } });
+  k.motion = n ? sum / n / sw : 0;
+  if (staticSince != null && t - staticSince > 0.5) k.motion = 0;  // not one pixel changed: nobody moved, whatever the detector jitter says
+  if (k.motion > 0.07 || t - k.born < 1.5) k.moveSince = t;
+  k.still = t - k.moveSince;
+  // violent, repeated movement for several seconds (possible seizure or struggle)
+  k.violent = k.motion > 0.5 ? (k.violent || t) : 0;
+  // head drop: the nose falls towards the shoulders quickly
+  const nose = lm[0], rel = (nose.y * h - cur.sh) / sw;
+  k.headHist.push([t, rel]); while (k.headHist.length && t - k.headHist[0][0] > 3) k.headHist.shift();
+  const old = k.headHist.find((e) => e[0] >= t - 1);
+  if (old && rel - old[1] > 0.35) k.collapseAt = t;
+  // phone at the ear: a wrist next to an ear for two seconds
+  const ok = (p) => p && (p.visibility ?? 1) > 0.5;
+  const near = [[15, 7], [16, 8], [15, 8], [16, 7]].some(([a, b]) => ok(lm[a]) && ok(lm[b]) && Math.hypot((lm[a].x - lm[b].x) * w, (lm[a].y - lm[b].y) * h) < 0.4 * sw);
+  k.phoneSince = near ? k.phoneSince ?? t : null;
+}
+function breathing(k, t) {
+  if (k.still < 6) return { st: "moving" };
+  if (staticSince != null && t - staticSince > 3) return { st: "na" };
+  const pts = k.hist.filter((e) => e.t >= t - Math.min(12, k.still));
+  if (pts.length < 30 || pts[pts.length - 1].t - pts[0].t < 6) return { st: "measuring" };
+  const t0 = pts[0].t, N = Math.floor((pts[pts.length - 1].t - t0) * 10), ys = [];
+  let j = 0;
+  for (let i = 0; i < N; i++) {
+    const tt = t0 + i / 10; while (j < pts.length - 2 && pts[j + 1].t < tt) j++;
+    const a = pts[j], b = pts[j + 1], f = (tt - a.t) / Math.max(1e-3, b.t - a.t); ys.push((a.sh + (b.sh - a.sh) * f) / a.sw);
+  }
+  const mx = (N - 1) / 2, my = ys.reduce((s, v) => s + v, 0) / N; let num = 0, den = 0;
+  ys.forEach((v, i) => { num += (i - mx) * (v - my); den += (i - mx) ** 2; });
+  const sl = num / den, z = ys.map((v, i) => v - my - sl * (i - mx)), sd = Math.sqrt(z.reduce((s, v) => s + v * v, 0) / N);
+  let bestR = 0, bestLag = 0;
+  for (let lag = 14; lag <= Math.min(67, N / 2); lag++) { let s = 0; for (let i = 0; i + lag < N; i++) s += z[i] * z[i + lag]; const r = s / ((N - lag) * sd * sd + 1e-12); if (r > bestR) { bestR = r; bestLag = lag; } }
+  if (sd > 0.003 && bestR > 0.45) return { st: "ok", rate: Math.round(600 / bestLag) };
+  if (sd < 0.002) return { st: "none" };
+  return { st: "unclear" };
+}
+const BREATH = { moving: B("يتحرك (لا حاجة للقياس)", "Moving (no need to measure)"), na: B("لا يمكن قياسه من صورة ثابتة", "Cannot be measured from a still picture"),
+  measuring: B("جارٍ القياس…", "Measuring…"), none: B("لا تظهر حركة تنفس واضحة — تحقق فوراً", "No visible breathing movement — check now"), unclear: B("غير واضح", "Unclear") };
+const breathText = (b) => (b.st === "ok" ? B(`حركة تنفس ظاهرة · نحو ${b.rate} نفَس/د (تقدير)`, `Visible breathing · about ${b.rate}/min (estimate)`) : BREATH[b.st]);
+function updateEyes(k, face, t) {
+  const E = k.eyes;
+  if (!face) { if (t - E.seenAt > 1) E.visible = false; return; }
+  E.visible = true; E.seenAt = t;
+  const closed = face.blink > 0.5;
+  if (closed && !E.closed) E.closedAt = t;
+  if (!closed && E.closed) { if (t - E.closedAt < 0.6) E.blinks.push(t); E.openSince = t; }
+  E.closed = closed;
+  E.hist.push([t, closed]); while (E.hist.length && t - E.hist[0][0] > 20) E.hist.shift();
+  E.blinks = E.blinks.filter((b) => t - b < 60);
+  E.closedFor = closed ? t - E.closedAt : 0;
+  E.perclos = E.hist.filter((x) => x[1]).length / E.hist.length;
+  E.noBlinkFor = closed ? 0 : t - Math.max(E.openSince, E.blinks.length ? E.blinks[E.blinks.length - 1] : 0);
+}
+const eyesText = (E) => (!E.visible ? B("الوجه غير ظاهر", "Face not visible") : E.closed ? B(`مغمضتان منذ ${Math.round(E.closedFor)} ث`, `Closed for ${Math.round(E.closedFor)} s`)
+  : E.noBlinkFor >= 12 ? B(`مفتوحتان بلا رمش منذ ${Math.round(E.noBlinkFor)} ث`, `Open, no blink for ${Math.round(E.noBlinkFor)} s`) : B(`مفتوحتان · ${E.blinks.length} رمشة/د`, `Open · ${E.blinks.length} blinks/min`));
+function consciousness(k, slumped, t, isImage) {
+  const E = k.eyes, why = []; let s = 0;
+  if (!isImage && k.still >= 5) { s += k.still >= 15 ? 40 : k.still >= 10 ? 30 : 18; why.push(B(`بلا حركة منذ ${Math.round(k.still)} ث`, `no movement for ${Math.round(k.still)} s`)); }
+  if (slumped) { s += 20; why.push(B("الرأس أو الجسم في وضعية غير طبيعية", "abnormal head or body position")); }
+  if (E.visible && E.closedFor >= 3) { s += E.closedFor >= 8 ? 30 : 20; why.push(B(`العينان مغمضتان منذ ${Math.round(E.closedFor)} ث`, `eyes closed for ${Math.round(E.closedFor)} s`)); }
+  else if (E.visible && E.perclos > 0.35 && E.hist.length > 60) { s += 12; why.push(B("إغماض متكرر للعينين (نعاس)", "frequent eye closure (drowsiness)")); }
+  if (E.visible && !E.closed && E.noBlinkFor >= 12 && k.still >= 8) { s += 15; why.push(B("عينان مفتوحتان بلا رمش", "eyes open without blinking")); }
+  if (k.collapseAt != null) { s += 15; why.push(B("سقوط مفاجئ للرأس", "sudden head drop")); }
+  if (crash || (scen && scen.impacted && !scen.parked)) s += 5;
+  if (!isImage && k.still < 2) s = Math.min(s, 20);
+  return { lvl: s >= 70 ? 3 : s >= 45 ? 2 : s >= 22 ? 1 : 0, score: Math.min(100, s), why };
+}
+const incidentOn = () => !!(crash || resp || (scen && scen.impacted && !scen.parked));
+function triage(p, v) {
+  const red = [], yel = []; let mech = false;
+  if (p.bleed.sev >= 3) red.push(BLEED[3]); else if (p.bleed.sev >= 1) yel.push(BLEED[p.bleed.sev]);
+  if (p.cons.lvl >= 2) red.push(CONS[p.cons.lvl]); else if (p.cons.lvl === 1 && incidentOn()) yel.push(CONS[1]);
+  if (p.breath.st === "none" && p.cons.lvl >= 2) red.push(B("لا تظهر حركة تنفس", "no visible breathing"));
+  if (p.slumped && p.cons.lvl >= 2) red.push(B("خطر انسداد مجرى الهواء (الرأس متدلٍ)", "airway risk (head slumped)"));
+  if (p.violent) red.push(B("حركة عنيفة متكررة (احتمال تشنج)", "violent repeated movement (possible seizure)"));
+  if (v) v.flags.forEach((f) => (f.lvl === 3 ? red : yel).push(f.t));
+  if (incidentOn() && p.slumped && !red.length) yel.push(B("وضعية غير طبيعية بعد الحادث", "abnormal position after the incident"));
+  if (crash && crash.sev === "HIGH" && !red.length && !yel.length) { yel.push(B("صدمة عالية الطاقة: يُفحص حتى لو بدا سليماً", "high-energy impact: assess even if they look fine")); mech = true; }
+  if (hot && hot.alert && !red.length) yel.push(B(`حرارة المقصورة ${Math.round(cabin.temp)}°م`, `cabin at ${Math.round(cabin.temp)}°C`));
+  const cat = red.length ? 3 : yel.length ? 2 : 1;
+  return { cat, reasons: red.concat(yel), injured: p.bleed.sev >= 1 || p.cons.lvl >= 2 || red.length > 0 || (incidentOn() && yel.length > 0 && !mech) };
+}
+function careAdvice(p, v, prof) {
+  const sus = [], aid = [], type = crash ? crash.type : null;
+  const locs = p.bleed.locs.map((r) => REG[r]);
+  if (p.bleed.sev >= 1) sus.push(B(`جرح نازف: ${locs.map((x) => x[0]).join("، ") || "الجسم"}`, `bleeding wound: ${locs.map((x) => x[1]).join(", ") || "body"}`));
+  if (crash && p.cons.lvl >= 2) sus.push(B("اشتباه إصابة دماغية رضّية (ارتجاج)", "suspected traumatic brain injury (concussion)"));
+  if (crash && p.bleed.locs.includes("head")) sus.push(B("إصابة رأس: راقب القيء والتشوش وحجم البؤبؤين", "head injury: watch for vomiting, confusion and pupil size"));
+  if (crash && (type === "rollover" || crash.sev === "HIGH")) sus.push(B("اشتباه إصابة العمود الفقري والرقبة", "possible spine and neck injury"));
+  if (crash && type === "frontal" && crash.g >= 20) sus.push(p.belt.st === "off" ? B("خطر مرتفع لإصابات الوجه والصدر (الحزام غير مربوط)", "high risk of face and chest injuries (belt not fastened)") : B("احتمال كدمات الصدر والبطن من الحزام", "possible chest and abdominal bruising from the belt"));
+  if (v && v.si >= 1) sus.push(hot && hot.alert ? B("إجهاد حراري وجفاف: نبض سريع مع ضغط منخفض", "heat exhaustion and dehydration: fast pulse with low pressure")
+    : crash ? B("علامات صدمة نزفية: نبض سريع مع ضغط منخفض", "signs of haemorrhagic shock: fast pulse with low pressure") : B("علامات هبوط في الدورة الدموية: نبض سريع مع ضغط منخفض", "signs of circulatory collapse: fast pulse with low pressure"));
+  if (v && v.glu < 70) sus.push(B(`هبوط سكر الدم${prof && prof.diabetic ? " لدى مريض سكري يتناول دواءً خافضاً للسكر" : ""}`, `low blood sugar${prof && prof.diabetic ? " in a diabetic on glucose-lowering medicine" : ""}`));
+  if (!crash && p.cons.lvl >= 2) sus.push(B("حالة طبية مفاجئة دون اصطدام (إغماء أو نوبة أو سكر)", "sudden medical event without a crash (faint, seizure or sugar)"));
+  if (p.violent) sus.push(B("احتمال نوبة تشنج", "possible seizure"));
+  if (hot && hot.alert) sus.push(B("خطر ضربة حرارية داخل مركبة مغلقة", "heatstroke risk inside a closed vehicle"));
+  // first aid, in the order paramedics use: bleeding, airway, breathing, circulation, head and heat
+  if (p.bleed.sev >= 2) aid.push(B("اضغط بقوة ومباشرة على مكان النزيف بقطعة قماش نظيفة ولا ترفعها. إن كان النزيف في الذراع ولم يتوقف فاربط رباطاً ضاغطاً أعلى الجرح.", "Press hard and directly on the bleeding with a clean cloth and do not lift it. If it is an arm and it will not stop, tie a tight band above the wound."));
+  else if (p.bleed.sev === 1) aid.push(B("غطِّ الجرح بشاش نظيف واضغط عليه بلطف.", "Cover the wound with clean gauze and press gently."));
+  if (p.cons.lvl >= 2) aid.push(B("افتح مجرى الهواء: ارفع الذقن بلطف دون إمالة الرقبة.", "Open the airway: lift the chin gently without tilting the neck."));
+  if (p.cons.lvl >= 2) aid.push(B("تأكد من التنفس 10 ثوانٍ. إن لم يتنفس ابدأ الإنعاش القلبي وأبلغ 911.", "Check breathing for 10 seconds. If they are not breathing, start CPR and tell 911."));
+  if (p.violent) aid.push(B("أبعد الأشياء الصلبة عنه ولا تقيّد حركته ولا تضع شيئاً في فمه.", "Move hard objects away, do not hold them down and put nothing in their mouth."));
+  if (crash && crash.sev !== "LOW") aid.push(B("لا تحرّك الرقبة أو الظهر إلا عند خطر حريق.", "Do not move the neck or back unless there is a fire risk."));
+  if (v && v.si >= 0.9) aid.push(B("أبقِه مستلقياً ودافئاً وراقب وعيه.", "Keep them lying down and warm, and watch their consciousness."));
+  if (v && v.glu < 70) aid.push(p.cons.lvl >= 2 ? B("لا تعطه شيئاً بالفم وهو غير واعٍ. أبلغ المسعفين أنه مريض سكري بهبوط.", "Give nothing by mouth while unconscious. Tell paramedics they are diabetic with low sugar.") : B("إن كان واعياً ويستطيع البلع أعطه سكراً أو عصيراً.", "If awake and able to swallow, give sugar or juice."));
+  if (hot && hot.alert) aid.push(B("أخرجه فوراً إلى الظل، وبرّد جسمه بالماء، واتصل بـ 911.", "Get them out to shade now, cool the body with water, and call 911."));
+  if (prof && prof.allergy) aid.push(B(`أبلغ المسعفين: ${prof.allergy[0]}.`, `Tell paramedics: ${prof.allergy[1]}.`));
+  if (!aid.length) aid.push(B("تحدث معه وتأكد أنه بخير، وراقبه.", "Talk to them, check they are OK, and keep watching them."));
+  return { sus, aid };
+}
+
+// ---- pre-registered medical file of the account holder (sample, fictional) + smartwatch and glucose sensor (simulated) ----
+const PROFILE = { name: B("خالد الشمري", "Khalid Alshammari"), age: 34, sex: B("ذكر", "Male"), blood: "O+", weight: "82 kg", diabetic: true,
+  chronic: [B("السكري من النوع الثاني (منذ 2019)", "Type 2 diabetes (since 2019)"), B("ارتفاع خفيف في الكوليسترول", "Mildly high cholesterol")],
+  meds: [B("ميتفورمين 1000 ملغ مرتين يومياً", "Metformin 1000 mg twice daily"), B("جليكلازايد 60 ملغ صباحاً", "Gliclazide 60 mg every morning"), B("أتورفاستاتين 20 ملغ ليلاً", "Atorvastatin 20 mg at night")],
+  allergy: B("حساسية من البنسلين", "Penicillin allergy"), surgery: B("استئصال الزائدة الدودية (2015)", "Appendectomy (2015)"), hba1c: "7.4%",
+  contact: B("[اسم قريب] · [رقم الجوال]", "[relative name] · [phone number]"), devices: B("ساعة ذكية + مستشعر سكر مستمر (CGM)", "Smartwatch + continuous glucose monitor (CGM)") };
+const vit = { hr: 74, sys: 119, dia: 77, spo2: 98, glu: 118, temp: 36.7, mode: null, t0: 0, base: null, hist: [] };
+function vitalsStep() {
+  const s = Date.now() / 1000 - vit.t0, m = vit.mode;
+  let T = { hr: 74, sys: 119, dia: 77, spo2: 98, glu: 118 };
+  if (m === "unconscious") T = s < 0 ? { hr: 96, sys: 116, dia: 74, spo2: 98, glu: 62 } : { hr: 108, sys: 112, dia: 70, spo2: 97, glu: Math.max(44, 58 - s) };
+  else if (m && s >= 0) {
+    if (m === "frontal" || m === "HIGH") T = { hr: 95 + Math.min(37, s * 1.5), sys: Math.max(86, 126 - s * 1.7), dia: Math.max(54, 80 - s), spo2: 95, glu: 150 };
+    else if (m === "rollover" || m === "MEDIUM") T = { hr: 92 + Math.min(30, s * 1.3), sys: Math.max(96, 124 - s * 1.2), dia: Math.max(60, 80 - s * 0.8), spo2: 94, glu: 145 };
+    else if (m === "minor" || m === "LOW") T = s < 15 ? { hr: 104, sys: 134, dia: 86, spo2: 98, glu: 130 } : { hr: 86, sys: 126, dia: 82, spo2: 98, glu: 124 };
+    else if (m === "hot") T = { hr: 96 + Math.min(40, s * 1.2), sys: Math.max(98, 120 - s * 0.6), dia: Math.max(60, 78 - s * 0.4), spo2: 97, glu: 118 };
+  }
+  const k = 0.25, nz = (a) => (Math.random() - 0.5) * a;
+  vit.hr += (T.hr - vit.hr) * k + nz(3); vit.sys += (T.sys - vit.sys) * k + nz(3); vit.dia += (T.dia - vit.dia) * k + nz(2);
+  vit.spo2 += (T.spo2 - vit.spo2) * k + nz(0.6); vit.glu += (T.glu - vit.glu) * k + nz(2);
+  vit.temp += ((m === "hot" && s > 0 ? 37.2 + Math.min(2, s * 0.05) : 36.7) - vit.temp) * 0.2;
+  if (!m || s < 0) vit.base = { hr: vit.hr, sys: vit.sys };
+  vit.hist.push({ t: nowStr(), hr: Math.round(vit.hr), bp: `${Math.round(vit.sys)}/${Math.round(vit.dia)}`, spo2: Math.round(vit.spo2), glu: Math.round(vit.glu) });
+  if (vit.hist.length > 120) vit.hist.shift();
+}
+function vitals() {
+  const hr = Math.round(vit.hr), sys = Math.round(vit.sys), dia = Math.round(vit.dia), spo2 = Math.min(100, Math.round(vit.spo2)), glu = Math.round(vit.glu);
+  const si = Math.round((hr / sys) * 100) / 100, flags = [];
+  if (si >= 1) flags.push({ lvl: 3, t: B(`مؤشر الصدمة ${si} (نبض ÷ ضغط)`, `shock index ${si} (pulse ÷ pressure)`) }); else if (si >= 0.9) flags.push({ lvl: 2, t: B(`مؤشر الصدمة مرتفع ${si}`, `raised shock index ${si}`) });
+  if (hr > 130 || hr < 45) flags.push({ lvl: 3, t: B(`نبض ${hr}`, `pulse ${hr}`) }); else if (hr > 100) flags.push({ lvl: 2, t: B(`تسارع النبض ${hr}`, `fast pulse ${hr}`) }); else if (hr < 50) flags.push({ lvl: 2, t: B(`بطء النبض ${hr}`, `slow pulse ${hr}`) });
+  if (sys < 90) flags.push({ lvl: 3, t: B(`هبوط الضغط ${sys}/${dia}`, `low blood pressure ${sys}/${dia}`) });
+  if (spo2 < 90) flags.push({ lvl: 3, t: B(`أكسجين الدم ${spo2}%`, `blood oxygen ${spo2}%`) }); else if (spo2 < 95) flags.push({ lvl: 2, t: B(`أكسجين الدم منخفض قليلاً ${spo2}%`, `slightly low oxygen ${spo2}%`) });
+  if (glu < 54) flags.push({ lvl: 3, t: B(`هبوط سكر حاد ${glu} ملغ/دل`, `severe low sugar ${glu} mg/dL`) }); else if (glu < 70) flags.push({ lvl: 2, t: B(`هبوط سكر ${glu} ملغ/دل`, `low sugar ${glu} mg/dL`) }); else if (glu > 250) flags.push({ lvl: 2, t: B(`ارتفاع سكر ${glu} ملغ/دل`, `high sugar ${glu} mg/dL`) });
+  const drop = vit.base ? Math.round(vit.base.sys - sys) : 0;
+  if (drop >= 20) flags.push({ lvl: 2, t: B(`الضغط انخفض ${drop} منذ الحادث`, `pressure fell ${drop} since the event`) });
+  return { hr, sys, dia, spo2, glu, temp: Math.round(vit.temp * 10) / 10, si, flags };
+}
+
+// ---- in-cabin environment (simulated sensors): temperature, engine, locks ----
+const cabin = { temp: 27, out: 41, engine: true, locked: false };
+let hot = null;  // a person left inside a parked, locked car
+function cabinStep() {
+  if (hot) { cabin.engine = false; cabin.locked = true; cabin.temp = Math.min(68, cabin.temp + (hot.cooling ? -1.5 : 1.1)); if (hot.cooling) cabin.temp = Math.max(26, cabin.temp); }
+  else { cabin.engine = true; cabin.locked = false; cabin.temp += (24 - cabin.temp) * 0.2; }
+  if (hot && people.length && cabin.temp >= 40 && !hot.alert) {
+    hot.alert = true;
+    logEvent(B(`تنبيه: ${people.length} شخص داخل مركبة مطفأة ومقفلة والحرارة ${Math.round(cabin.temp)}°م`, `Alert: ${people.length} person(s) inside a parked, locked car at ${Math.round(cabin.temp)}°C`), "HIGH");
+    logEvent(B("أُرسل تنبيه عاجل لجوال المالك (محاكاة)", "Urgent alert sent to the owner's phone (simulated)"));
+  }
+  if (hot && hot.alert && cabin.temp >= 45 && !hot.cooling) {
+    hot.cooling = true; logEvent(B("تشغيل التكييف وفتح النوافذ عن بُعد (محاكاة) وطلب الإسعاف", "Remote AC on and windows opened (simulated), ambulance requested"), "HIGH"); startResponse("medical");
+  }
+}
+
+// ---- per-frame analysis of every occupant ----
+function analysePeople(kept, img, w, h, t) {
+  const isImage = !!stillImage;
+  matchTracks(kept, t);
+  const calm = !crash && !resp && !(scen && scen.impacted);
+  // faces → eye state (blendshapes), matched to the nearest body
+  const fl = faces.map((f) => ({ x: f.lm[1].x * w, y: f.lm[1].y * h, blink: f.blink, used: false }));
+  const out = kept.map(({ lm, box, k }) => {
+    const geo = geometry(lm, w, h), [post, slumped] = posture(lm), sw = geo ? geo.sw : Math.max(20, box.w / 2);
+    updateMotion(k, lm, w, h, sw, t, isImage);
+    let face = null;
+    if (lm[0]) { let bd = 0.7 * sw; fl.forEach((f) => { const d = Math.hypot(f.x - lm[0].x * w, f.y - lm[0].y * h); if (!f.used && d < bd) { bd = d; face = f; } }); if (face) face.used = true; }
+    if (faceLm) updateEyes(k, face, t);
+    if (face) k.faceSeen = true;
+    const bleed = geo ? updateBlood(k, img, geo, t, calm, isImage) : { score: 0, sev: 0, area: 0, spreading: false, locs: [], regs: {}, suspect: false };
+    if (geo) {  // the strap is often hidden for a moment (hands, wheel): judge from the last 10 seconds
+      const s = beltScore(img, geo); k.belt.n++;
+      k.belt.h = (k.belt.h || []).concat([[t, s]]).filter((e) => isImage || t - e[0] < 10);
+      const v = k.belt.h.map((e) => e[1]).sort((a, b) => a - b); k.belt.ema = v[Math.floor(v.length * 0.7)] || 0;
+    }
+    const bst = !geo ? "unk" : k.belt.n < (isImage ? 1 : 20) ? "wait" : k.belt.ema >= 0.4 ? "on" : k.belt.ema < 0.2 ? "off" : "unk";
+    // what matters for the injury pattern is the belt at the moment of impact (blood or a slump can hide it later)
+    if (incidentOn() && !k.beltLock && (bst === "on" || bst === "off")) k.beltLock = bst;
+    const beltSt = k.beltLock || bst;
+    const cons = consciousness(k, slumped, t, isImage);
+    const violent = !isImage && k.violent && t - k.violent > 4;
+    return { k, id: k.id, box, lm, geo, post, slumped, still: k.still, motion: k.motion, blood: bleed.score, bleed, belt: { st: beltSt, score: k.belt.ema || 0 },
+      eyes: { ...k.eyes }, cons, breath: breathing(k, t), violent, phone: k.phoneSince != null && t - k.phoneSince > 2, area: box.w * box.h };
+  });
+  // the driver: the largest (closest) body facing the camera; the watch, glucose sensor and medical file belong to the account holder
+  const drv = out.filter((p) => !faceLm || p.k.faceSeen).reduce((a, b) => (!a || b.area > a.area ? b : a), null);
+  // the body detector sometimes "sees" a person in a seat, pillar or window: count a body only once a face was found on it
+  if (faceLm) for (let i = out.length - 1; i >= 0; i--) if (!out[i].k.faceSeen) out.splice(i, 1);
+  out.forEach((p) => { p.driver = p === drv; });
+  // an occupant the camera lost for a moment is still in the car: keep them, and keep timing their stillness while the picture is frozen
+  tracks.forEach((k) => {
+    if (!k.lastP || out.some((p) => p.k === k) || (faceLm && !k.faceSeen)) return;
+    if (staticSince != null && t - staticSince > 0.5) k.still = t - k.moveSince;
+    const p = { ...k.lastP, held: true, still: k.still };
+    p.cons = consciousness(k, p.slumped, t, isImage); p.breath = breathing(k, t);
+    out.push(p);
+  });
+  out.forEach((p) => {
+    const v = p.driver ? vitals() : null, prof = p.driver ? PROFILE : null;
+    p.vit = v; p.prof = prof;
+    p.tri = triage(p, v); p.level = TRI[p.tri.cat][1];
+    p.care = careAdvice(p, v, prof);
+    p.why = p.tri.reasons.length ? p.tri.reasons.map(T2) : [T2(CONS[p.cons.lvl])];
+    p.extraFaces = 0;
+    // remember the worst state seen since the incident, for the report
+    const w0 = worstById[p.id];
+    if (incidentOn() || hot) { if (!w0 || p.tri.cat >= w0.tri.cat) worstById[p.id] = { ...p, k: undefined, lm: undefined, geo: undefined, at: nowStr() }; }
+  });
+  people_faces_extra = Math.max(0, fl.filter((f) => !f.used).length);
+  out.forEach((p) => { if (!p.held) p.k.lastP = p; });
+  return out.sort((a, b) => a.id - b.id);
+}
+let people_faces_extra = 0;
+// after an incident, an occupant counts by the worst state recorded for them (someone who was bleeding stays injured)
+const occList = () => { const m = {}; people.forEach((p) => { m[p.id] = p; }); if (incidentOn() || hot) Object.values(worstById).forEach((w) => { if (!m[w.id] || w.tri.cat > m[w.id].tri.cat) m[w.id] = w; }); return Object.values(m); };
+// a face without a body is counted only if there are more faces than bodies (it can be the same person whose body was lost)
+const occupantCount = () => Math.max(occList().length, faces.length);
+const injuredCount = () => occList().filter((p) => p.tri && p.tri.injured).length;
+const criticalCount = () => occList().filter((p) => p.tri && p.tri.cat === 3).length;
+const roleName = (p, i) => (p.driver ? B(`السائق (راكب ${i + 1})`, `Driver (occupant ${i + 1})`) : B(`راكب ${i + 1}`, `Occupant ${i + 1}`));
+
+// ================= vehicle analysis: sensors, trends, crash damage, driving, insurance =================
+const vs = { coolant: 90, batt: 13.9, oil: 46, fuel: 64, tires: [35.2, 35.0, 33.6, 34.9], pad: 34, leakTire: 2, leakRate: 0.12, coolLeak: false, hist: [], oor: {},
+  harshBrake: 0, harshAccel: 0, dist: 0, maxSpeed: 0, spHist: [], airbag: false };
+const TIRE_KEYS = ["tire_fl", "tire_fr", "tire_rl", "tire_rr"];
+function vehicleSensors() {
+  const sp = gps.fix ? gps.fix.speed : 0, g = (m, s) => m + (Math.random() - 0.5) * 2 * s;
+  const coolT = vs.coolLeak ? 118 : 90 + (sp > 100 ? 4 : 0);
+  vs.coolant += (coolT - vs.coolant) * (vs.coolLeak ? 0.08 : 0.3) + g(0, 0.8);
+  vs.batt += (13.9 - vs.batt) * 0.3 + g(0, 0.08);
+  const rpm = Math.round(cabin.engine ? (crash ? 750 : 800 + sp * 22) + g(0, 120) : 0);
+  vs.oil += ((cabin.engine ? 38 + rpm / 220 : 0) - vs.oil) * 0.4 + g(0, 1.5);
+  vs.fuel = Math.max(3, vs.fuel - 0.04);
+  vs.tires = vs.tires.map((p, i) => Math.max(18, i === vs.leakTire && p > 26 ? p - vs.leakRate + g(0, 0.05) : p + (35 - p) * 0.1 + g(0, 0.15)));
+  return { coolant_temp: r1(vs.coolant), battery_voltage: Math.round(vs.batt * 100) / 100, rpm, oil_pressure: r1(Math.max(0, vs.oil)), fuel_level: Math.round(vs.fuel),
+    tire_fl: r1(vs.tires[0]), tire_fr: r1(vs.tires[1]), tire_rl: r1(vs.tires[2]), tire_rr: r1(vs.tires[3]), brake_pad_wear: vs.pad };
+}
+const slope = (arr) => { const n = arr.length; if (n < 4) return 0; const mx = (n - 1) / 2, my = arr.reduce((a, b) => a + b, 0) / n; let a = 0, b = 0; arr.forEach((y, i) => { a += (i - mx) * (y - my); b += (i - mx) ** 2; }); return a / b; };
+function vehicleInsights() {
+  const H = vs.hist.slice(-12), out = [], per = 12;  // samples every 5 s → slope × 12 = per minute
+  if (H.length >= 6) {
+    TIRE_KEYS.forEach((key) => {
+      const s = slope(H.map((r) => r[key])) * per, now = H[H.length - 1][key];
+      if (s < -0.4) out.push({ sev: now < 30 ? "عالٍ" : "متوسط", t: now < 30 ? B(`${RULES[key][3]} تحت الحد (${now} PSI) ويستمر في فقد الهواء`, `${tr(RULES[key][3])} is below the limit (${now} PSI) and still losing air`)
+        : B(`${RULES[key][3]} يفقد الهواء ببطء (${Math.abs(r1(s))} PSI/د) · يصل للحد خلال ~${Math.max(1, Math.round((now - 30) / -s))} د`, `${tr(RULES[key][3])} is slowly losing air (${Math.abs(r1(s))} PSI/min) · reaches the limit in ~${Math.max(1, Math.round((now - 30) / -s))} min`) });
+    });
+    const cs = slope(H.map((r) => r.coolant_temp)) * per, cn = H[H.length - 1].coolant_temp;
+    if (cs > 1 && cn > 95) out.push({ sev: cn > 105 ? "حرج" : "عالٍ", t: cn > 105 ? B(`حرارة المحرك ${cn}°م وترتفع: أوقف المحرك`, `Engine at ${cn}°C and rising: stop the engine`) : B(`حرارة المحرك ترتفع ${r1(cs)}°م/د · تصل 105° خلال ~${Math.max(1, Math.round((105 - cn) / cs))} د`, `Engine temperature rising ${r1(cs)}°C/min · reaches 105° in ~${Math.max(1, Math.round((105 - cn) / cs))} min`) });
+  }
+  const r = diag.readings || {};
+  if (r.battery_voltage < 13 && r.rpm > 1500) out.push({ sev: "عالٍ", t: B("الدينمو لا يشحن: الجهد منخفض والمحرك يعمل", "Alternator not charging: low voltage with the engine running") });
+  if (r.oil_pressure < 20 && r.rpm > 1500) out.push({ sev: "حرج", t: B("ضغط الزيت منخفض مع دوران عالٍ: أوقف المحرك", "Low oil pressure at high RPM: stop the engine") });
+  if (r.coolant_temp > 105 && (gps.fix ? gps.fix.speed : 0) < 20) out.push({ sev: "عالٍ", t: B("حرارة عالية والمركبة متوقفة: تسرب سائل التبريد أو عطل المروحة", "Hot while stopped: coolant leak or fan fault") });
+  if (vs.coolLeak) out.push({ sev: "عالٍ", t: B("بعد الصدمة: احتمال تلف الرديتر وتسرب سائل التبريد", "After the impact: likely radiator damage and coolant leak") });
+  out.push({ sev: "منخفض", t: B(`مدى الوقود التقريبي ${Math.round(vs.fuel * 6)} كم`, `Approx. fuel range ${Math.round(vs.fuel * 6)} km`) });
+  return out;
+}
+function driveStep() {
+  const v = gps.fix ? gps.fix.speed : 0;
+  vs.spHist.push(v); if (vs.spHist.length > 3) vs.spHist.shift();
+  vs.dist += v / 3.6; vs.maxSpeed = Math.max(vs.maxSpeed, v);
+  if (vs.spHist.length === 3 && !crash && !scen) {
+    const a = (vs.spHist[2] - vs.spHist[0]) / 2 / 3.6 / 9.81;
+    if (a < -0.4) { vs.harshBrake++; alertT(L2("فرملة مفاجئة", "Harsh braking")); }
+    if (a > 0.35) vs.harshAccel++;
+  }
+  cabinStep(); vitalsStep();
+}
+const drivingScore = () => Math.max(0, 100 - 6 * (speedState.history.length + (speedState.active ? 1 : 0)) - 3 * vs.harshBrake - 2 * vs.harshAccel);
+function damage() {
+  if (!crash) return null;
+  const t = crash.type, sev = crash.sev, Z = (a) => a.map(([ar, en]) => B(ar, en));
+  const zones = t === "rollover" ? Z([["السقف والأعمدة", "roof and pillars"], ["الزجاج الأمامي والجانبي", "windscreen and side glass"], ["الأبواب والرفارف", "doors and wings"], ["المرايا والإضاءة", "mirrors and lights"], ["الوسائد الستائرية", "curtain airbags"]])
+    : sev === "LOW" ? Z([["الصدام الأمامي", "front bumper"], ["الشبك والمصابيح الأمامية", "grille and headlights"]])
+    : sev === "MEDIUM" ? Z([["الصدام والشبك والمصابيح", "bumper, grille and lights"], ["الكبوت", "bonnet"], ["الرديتر ونظام التبريد", "radiator and cooling"], ["حساسات الأمان الأمامية", "front safety sensors"]])
+    : Z([["الهيكل الأمامي (الشاصي)", "front structure (chassis)"], ["المحرك وقواعده", "engine and mounts"], ["الرديتر ونظام التبريد", "radiator and cooling"], ["الكبوت والصدام والمصابيح", "bonnet, bumper and lights"], ["الوسائد الهوائية الأمامية وعجلة القيادة", "front airbags and steering wheel"], ["الزجاج الأمامي", "windscreen"]]);
+  const cls = sev === "LOW" ? B("أضرار خفيفة: إصلاح بسيط", "Light damage: minor repair") : sev === "MEDIUM" ? B("أضرار متوسطة: تحتاج ورشة هيكل", "Moderate damage: body shop needed") : B("أضرار جسيمة: احتمال خسارة كلية (يقررها المقيّم)", "Severe damage: possible total loss (the assessor decides)");
+  const airbags = t === "rollover" ? B("متوقع انتفاخ الوسائد الستائرية والجانبية", "Curtain and side airbags expected to deploy") : crash.g >= 20 ? B("متوقع انتفاخ الوسائد الأمامية", "Front airbags expected to deploy") : B("غير متوقع انتفاخ الوسائد", "Airbags not expected to deploy");
+  const risks = [];
+  if (sev !== "LOW") risks.push(B("أطفئ المحرك وافصل البطارية إن أمكن (خطر تماس كهربائي)", "Switch off the engine and disconnect the battery if possible (short-circuit risk)"));
+  if (sev === "HIGH" || t === "rollover") risks.push(B("خطر تسرب وقود أو حريق: أبعد الناس عن المركبة إن أمكن نقل المصابين بأمان", "Fuel leak or fire risk: keep people away if the injured can be moved safely"));
+  if (vs.coolLeak) risks.push(B("سائل التبريد يتسرب على الأرجح (الحرارة ترتفع بعد الصدمة)", "Coolant is probably leaking (temperature rising after impact)"));
+  risks.push(B("شغّل الإشارات التحذيرية وضع مثلث التحذير خلف المركبة", "Turn on hazard lights and place the warning triangle behind the car"));
+  const lim = LIMITS[crash.road] || null, over = lim ? r1(crash.before - lim) : null;
+  return { zones, cls, airbags, drivable: sev === "LOW" ? B("يمكن قيادتها بحذر بعد الفحص", "Can be driven with care after a check") : B("غير صالحة للقيادة: تحتاج سطحة", "Not drivable: needs a tow truck"), risks, lim, over };
+}
+let claim = null;
+const CLAIM_STEPS = [[0, B("جُهّزت المطالبة تلقائياً من بيانات الشريحة", "Claim prepared automatically from chip data")], [3, B("أُرسلت إلى شركة التأمين مع تقرير المركبة", "Sent to the insurer with the vehicle report")],
+  [8, B("استلمت الشركة البلاغ وفتحت ملفاً", "Insurer received the notice and opened a file")], [15, B("بانتظار معاينة المقيّم", "Waiting for the assessor's inspection")]];
+function buildClaim() {
+  if (!crash || claim) return;
+  const id = "YQ-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
+  claim = { id, t0: Date.now() };
+  logEvent(B(`التأمين: جُهّزت مطالبة تلقائية ${id} وأُرسلت مع تقرير المركبة (محاكاة)`, `Insurance: automatic claim ${id} prepared and sent with the vehicle report (simulated)`), "MEDIUM");
+}
+const claimStep = () => { if (!claim) return null; const s = (Date.now() - claim.t0) / 1000; let k = 0; CLAIM_STEPS.forEach(([at], i) => { if (s >= at) k = i; }); return k; };
+
+// ================= two reports: vehicle and injured people =================
+const REP_CSS = `body{font-family:'IBM Plex Sans Arabic',Alexandria,system-ui,sans-serif;margin:0;background:#fff;color:#1b1824}
+.rp{max-width:860px;margin:0 auto;padding:28px 30px;font-size:14px;line-height:1.65}
+.rp header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:3px solid #F0A42B;padding-bottom:12px;margin-bottom:14px}
+.rp h1{font-size:22px;margin:0}.rp h2{font-size:16px;margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid #e3dfd6}.rp h3{font-size:15px;margin:12px 0 6px}
+.rp .brand{font-weight:700;color:#b87400;font-size:20px}.rp .meta{color:#6b6478;font-size:12.5px}
+.rp table{width:100%;border-collapse:collapse;margin:4px 0}.rp td,.rp th{border:1px solid #e3dfd6;padding:6px 8px;text-align:start;vertical-align:top}.rp th{background:#f6f3ec;width:34%;font-weight:600}
+.rp .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:12.5px}.t3{background:#fde3dd;color:#a8240c}.t2{background:#fdf0d6;color:#8a5a00}.t1{background:#dcf3ec;color:#0d6b58}
+.rp .card{border:1px solid #e3dfd6;border-radius:12px;padding:12px 14px;margin:10px 0;break-inside:avoid}
+.rp ul{margin:4px 0;padding-inline-start:20px}.rp .note{background:#f6f3ec;border-radius:10px;padding:10px 12px;color:#4a4456;font-size:12.5px}
+.rp .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.rp .sum div{background:#f6f3ec;border-radius:10px;padding:8px 10px}.rp .sum b{display:block;font-size:22px}
+@media print{.rp{padding:0}}`;
+const row = (k, v) => `<tr><th>${esc(T2(k))}</th><td>${v}</td></tr>`;
+const tbl = (rows) => `<table>${rows.join("")}</table>`;
+const ul = (arr) => (arr.length ? `<ul>${arr.map((x) => `<li>${esc(T2(x))}</li>`).join("")}</ul>` : `<p class="meta">—</p>`);
+const tag = (cat) => `<span class="tag t${cat}">${esc(T2(TRI[cat][0]))}</span>`;
+function repHeader(title, sub) {
+  const f = gps.fix || {};
+  return `<header><div><div class="brand">${L2("يَقِظ", "YAQIZ")}</div><h1>${esc(title)}</h1><div class="meta">${esc(sub)}</div></div>
+  <div class="meta">${esc(new Date().toLocaleString(lang === "en" ? "en-GB" : "ar-SA-u-nu-latn"))}<br>${L2("المركبة", "Vehicle")}: ${esc(tr(VEHICLE.vehicle.type))} · ${esc(tr(VEHICLE.vehicle.plate))}<br>${L2("الموقع", "Location")}: ${f.lat != null ? `${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}` : "-"}</div></header>`;
+}
+function trackingSection() {
+  const f = gps.fix || {}, dist = f.lat != null ? Math.round(haversine(HOME[0], HOME[1], f.lat, f.lon)) : null;
+  return `<h2>${L2("تتبع المركبة والموقع", "Vehicle tracking and location")}</h2>` + tbl([
+    row(B("الإحداثيات الحالية", "Current coordinates"), f.lat != null ? `${f.lat.toFixed(6)}, ${f.lon.toFixed(6)} · <a href="https://maps.google.com/?q=${f.lat.toFixed(6)},${f.lon.toFixed(6)}">${L2("فتح في خرائط Google", "Open in Google Maps")}</a>` : "-"),
+    row(B("الطريق", "Road"), esc(tr(f.road || "-"))), row(B("مصدر الموقع", "Location source"), realGeo ? L2(`GPS الجهاز (دقة ${realGeo.acc} م)`, `Device GPS (accuracy ${realGeo.acc} m)`) : L2("مسار محاكاة في الرياض", "Simulated route in Riyadh")),
+    row(B("السرعة الآن", "Speed now"), `${Math.round(f.speed || 0)} ${L2("كم/س", "km/h")}`), row(B("نطاق الأمان", "Safe zone"), track.inside ? L2("داخل النطاق", "Inside") : L2(`خارج النطاق · ${dist} م`, `Outside · ${dist} m`)),
+    row(B("وضع المركبة المفقودة", "Lost-vehicle mode"), track.lost ? L2(`مفعّل منذ ${track.since} · ${track.points.length} نقطة مسار مسجلة`, `On since ${track.since} · ${track.points.length} track points`) : L2("غير مفعّل", "Off")),
+    row(B("آخر تنبيهات التتبع", "Latest tracking alerts"), track.alerts.length ? track.alerts.slice(0, 5).map((a) => esc(tr(a))).join("<br>") : "—"),
+  ]);
+}
+function timelineSection() {
+  return `<h2>${L2("تسلسل الأحداث كما سجلته الشريحة", "Timeline as recorded by the chip")}</h2>` + (events.length ? `<table>${events.slice().reverse().map((e) => `<tr><th style="width:90px">${esc(e.t)}</th><td>${esc(evText(e))}</td></tr>`).join("")}</table>` : `<p class="meta">—</p>`);
+}
+function patientReport() {
+  const list = occList().sort((a, b) => a.id - b.id).map((p, i) => ({ p, i })), drv = list.find((x) => x.p.driver);
+  let h = repHeader(L2("تقرير حالة المصابين", "Injured occupants report"), L2("تقييم المسعف الذكي من كاميرا المقصورة والساعة الذكية · دعم فرز أولي وليس تشخيصاً طبياً", "AI paramedic assessment from the cabin camera and smartwatch · triage support, not a medical diagnosis"));
+  h += `<div class="sum"><div>${L2("الأشخاص في المركبة", "People in the vehicle")}<b>${occupantCount()}</b></div><div>${L2("المصابون", "Injured")}<b>${injuredCount()}</b></div><div>${L2("حالات حرجة (أحمر)", "Critical (red)")}<b>${criticalCount()}</b></div><div>${L2("الإسعاف", "Ambulance")}<b style="font-size:15px">${resp ? esc(tr(resp.hosp.n)) + ` · ${resp.etaMin} ${L2("د", "min")}` : L2("لم يُطلب", "Not requested")}</b></div></div>`;
+  if (crash) h += `<h2>${L2("آلية الإصابة", "Mechanism of injury")}</h2>` + tbl([row(B("نوع الحادث", "Incident type"), esc(T2(CRASH_TYPE[crash.type]))), row(B("السرعة قبل الحادث", "Speed before"), `${crash.before} ${L2("كم/س", "km/h")}`), row(B("قوة الصدمة التقديرية", "Estimated impact"), `${crash.g} G · ${esc(T2(SEVB[crash.sev]))}`)]);
+  else if (resp && resp.kind === "medical") h += `<h2>${L2("نوع الحالة", "Type of event")}</h2><p>${hot ? L2("شخص داخل مركبة مطفأة ومقفلة مع ارتفاع الحرارة", "A person inside a parked, locked car with rising heat") : L2("حالة طبية طارئة بدون اصطدام", "Medical emergency without a crash")}</p>`;
+  if (!list.length) h += `<p class="note">${L2("لا يوجد أشخاص أمام الكاميرا الآن.", "No one is in front of the camera right now.")}</p>`;
+  list.forEach(({ p, i }) => {
+    h += `<div class="card"><h3>${esc(T2(roleName(p, i)))} ${tag(p.tri.cat)} ${p.tri.injured ? `<span class="tag t3">${L2("مصاب", "Injured")}</span>` : ""}</h3>`;
+    if (p.at) h += `<p class="meta">${L2("الحالة الأشد المسجلة منذ الحادث، الساعة", "Worst state recorded since the incident, at")} ${esc(p.at)}</p>`;
+    h += tbl([
+      row(B("أسباب الفرز", "Triage reasons"), esc(p.tri.reasons.map(T2).join(" · ") || "—")),
+      row(B("مستوى الوعي (تقدير)", "Consciousness (estimate)"), `${esc(T2(CONS[p.cons.lvl]))} · ${L2("مؤشر", "index")} ${p.cons.score}/100${p.cons.why.length ? "<br><span class=meta>" + esc(p.cons.why.map(T2).join(" · ")) + "</span>" : ""}`),
+      row(B("العينان", "Eyes"), esc(T2(eyesText(p.eyes)))), row(B("التنفس", "Breathing"), esc(T2(breathText(p.breath)))),
+      row(B("النزيف", "Bleeding"), `${esc(T2(BLEED[p.bleed.sev]))}${p.bleed.sev ? ` · ${esc(p.bleed.locs.map((r) => T2(REG[r])).join("، "))} · ${L2("المساحة", "area")} ${Math.round(p.bleed.area * 1000) / 10}%${p.bleed.spreading ? " · " + L2("يتسع", "spreading") : ""}` : p.bleed.suspect ? " · " + L2("بقع حمراء غير مؤكدة", "unconfirmed red patches") : ""}`),
+      row(B("الوضعية", "Posture"), esc(tr(p.post))), row(B("الحركة", "Movement"), p.still >= 3 ? L2(`بلا حركة منذ ${Math.round(p.still)} ث`, `No movement for ${Math.round(p.still)} s`) : L2("يتحرك", "Moving")),
+      row(B("حزام الأمان (كاميرا)", "Seatbelt (camera)"), esc(T2(BELT[p.belt.st]))),
+      ...(p.phone ? [row(B("ملاحظة", "Note"), L2("يد عند الأذن: احتمال استخدام الجوال", "Hand at the ear: possible phone use"))] : []),
+    ]);
+    h += `<h3>${L2("الإصابات المحتملة", "Possible injuries")}</h3>${ul(p.care.sus)}<h3>${L2("الإسعافات الأولية الموصى بها", "Recommended first aid")}</h3>${ul(p.care.aid)}`;
+    if (p.vit) {
+      const v = p.vit;
+      h += `<h3>${L2("العلامات الحيوية من الساعة الذكية ومستشعر السكر (محاكاة)", "Vital signs from the smartwatch and glucose sensor (simulated)")}</h3>` + tbl([
+        row(B("النبض", "Heart rate"), `${v.hr} ${L2("نبضة/د", "bpm")}`), row(B("ضغط الدم", "Blood pressure"), `${v.sys}/${v.dia} mmHg`), row(B("أكسجين الدم", "Blood oxygen (SpO₂)"), `${v.spo2}%`),
+        row(B("سكر الدم", "Blood glucose"), `${v.glu} ${L2("ملغ/دل", "mg/dL")}`), row(B("حرارة الجلد", "Skin temperature"), `${v.temp}°`), row(B("مؤشر الصدمة", "Shock index"), `${v.si} ${L2("(الطبيعي 0.5–0.7)", "(normal 0.5–0.7)")}`),
+        row(B("تنبيهات", "Flags"), esc(v.flags.map((f) => T2(f.t)).join(" · ") || L2("ضمن الطبيعي", "Within normal range"))),
+      ]);
+      const hv = vit.hist.slice(-8);
+      if (hv.length) h += `<table><tr><th>${L2("الوقت", "Time")}</th><th>${L2("النبض", "HR")}</th><th>${L2("الضغط", "BP")}</th><th>SpO₂</th><th>${L2("السكر", "Glucose")}</th></tr>${hv.map((x) => `<tr><td>${x.t}</td><td>${x.hr}</td><td>${x.bp}</td><td>${x.spo2}%</td><td>${x.glu}</td></tr>`).join("")}</table>`;
+    }
+    h += `</div>`;
+  });
+  if (drv) {
+    const P = PROFILE;
+    h += `<h2>${L2("الملف الطبي المسجل للسائق (بيانات تجريبية)", "Driver's registered medical file (sample data)")}</h2>` + tbl([
+      row(B("الاسم", "Name"), esc(T2(P.name))), row(B("العمر والجنس", "Age and sex"), `${P.age} · ${esc(T2(P.sex))}`), row(B("فصيلة الدم", "Blood type"), P.blood), row(B("الوزن", "Weight"), P.weight),
+      row(B("الأمراض المزمنة", "Chronic conditions"), esc(P.chronic.map(T2).join(" · "))), row(B("الأدوية", "Medicines"), esc(P.meds.map(T2).join(" · "))),
+      row(B("الحساسية", "Allergies"), esc(T2(P.allergy))), row(B("العمليات السابقة", "Past surgery"), esc(T2(P.surgery))), row(B("آخر تحليل سكر تراكمي", "Last HbA1c"), P.hba1c),
+      row(B("الأجهزة المرتبطة", "Linked devices"), esc(T2(P.devices))), row(B("جهة الاتصال للطوارئ", "Emergency contact"), esc(T2(P.contact))),
+    ]);
+  }
+  h += trackingSection() + timelineSection();
+  h += `<h2>${L2("مصادر البيانات وحدودها", "Data sources and limits")}</h2><p class="note">${L2(
+    "تحليل الكاميرا حقيقي ويعمل داخل المتصفح: كشف الأجسام والوجوه (MediaPipe)، وحالة العينين، والحركة، ووضعية الرأس، ولون وشكل بقع الدم، وخط حزام الأمان. الساعة الذكية ومستشعر السكر والملف الطبي وبيانات المركبة محاكاة لعرض الفكرة حتى ربط الأجهزة الفعلية. هذا التقرير دعم للفرز الأولي ولا يغني عن فحص المسعف أو الطبيب، ولم تُقَس دقته سريرياً بعد.",
+    "The camera analysis is real and runs in the browser: body and face detection (MediaPipe), eye state, movement, head position, colour and shape of blood, and the seatbelt line. The smartwatch, glucose sensor, medical file and vehicle data are simulated to show the idea until real devices are linked. This report supports first triage and does not replace a paramedic or doctor; its accuracy has not been clinically measured yet.")}</p>`;
+  return h;
+}
+const CRASH_TYPE = { frontal: B("اصطدام أمامي", "Frontal collision"), rollover: B("انقلاب", "Rollover"), detected: B("اصطدام (من التباطؤ واهتزاز الكاميرا)", "Collision (from deceleration and camera shake)") };
+const SEVB = { LOW: B("خفيف", "light"), MEDIUM: B("متوسط", "medium"), HIGH: B("شديد", "severe") };
+function vehicleReport() {
+  const D = damage(), f = gps.fix || {};
+  let h = repHeader(L2("تقرير المركبة والحادث", "Vehicle and accident report"), L2("للتأمين والجهات المختصة · يُرسل تلقائياً عند الحادث", "For the insurer and authorities · sent automatically after an accident"));
+  h += `<h2>${L2("بيانات المركبة والمالك", "Vehicle and owner")}</h2>` + tbl([row(B("المركبة", "Vehicle"), esc(tr(VEHICLE.vehicle.type))), row(B("اللوحة", "Plate"), esc(tr(VEHICLE.vehicle.plate))), row(B("التأمين", "Insurer"), esc(tr(VEHICLE.vehicle.insurance))), row(B("المالك", "Owner"), esc(tr(VEHICLE.owner.name)) + " · " + esc(tr(VEHICLE.owner.phone)))]);
+  h += `<h2>${L2("الحادث", "Accident")}</h2>`;
+  if (!crash) h += `<p class="note">${L2("لا يوجد حادث مسجل. هذا تقرير حالة المركبة فقط.", "No accident recorded. This is a vehicle condition report only.")}</p>`;
+  else {
+    h += tbl([row(B("الوقت", "Time"), esc(crash.time)), row(B("النوع", "Type"), esc(T2(CRASH_TYPE[crash.type]))), row(B("الشدة", "Severity"), esc(T2(SEVB[crash.sev]))),
+      row(B("الموقع", "Location"), `${esc(crash.where)} · ${esc(tr(crash.road || "-"))}`), row(B("السرعة قبل الحادث", "Speed before"), `${crash.before} ${L2("كم/س", "km/h")}`),
+      row(B("حد السرعة", "Speed limit"), D.lim ? `${D.lim} ${L2("كم/س", "km/h")}${D.over > 5 ? ` · <b>${L2("تجاوز", "over by")} ${D.over}</b>` : ` · ${L2("ضمن الحد", "within the limit")}`}` : "-"),
+      row(B("قوة الصدمة التقديرية", "Estimated impact"), `${crash.g} G · ${L2("تغيّر السرعة", "Δv")} ${crash.before} ${L2("كم/س", "km/h")}`), row(B("سبب الرصد", "Detected by"), esc(tr(crash.reason))),
+      row(B("الركاب", "Occupants"), L2(`${occupantCount()} شخص · المصابون ${injuredCount()}`, `${occupantCount()} people · injured ${injuredCount()}`)),
+      row(B("حزام الأمان (كاميرا)", "Seatbelts (camera)"), esc(people.map((p, i) => `${T2(roleName(p, i))}: ${T2(BELT[p.belt.st])}`).join(" · ") || "-"))]);
+    h += `<h2>${L2("تقدير الأضرار", "Damage estimate")}</h2>` + tbl([row(B("التصنيف", "Class"), `<b>${esc(T2(D.cls))}</b>`), row(B("المناطق المتضررة المتوقعة", "Expected damaged areas"), esc(D.zones.map(T2).join(" · "))),
+      row(B("الوسائد الهوائية", "Airbags"), esc(T2(D.airbags))), row(B("صلاحية القيادة", "Drivable"), esc(T2(D.drivable)))]);
+    h += `<h3>${L2("مخاطر ما بعد الحادث", "Post-crash risks")}</h3>${ul(D.risks)}`;
+    if (claim) { const k = claimStep(); h += `<h2>${L2("مطالبة التأمين التلقائية (محاكاة)", "Automatic insurance claim (simulated)")}</h2>` + tbl([row(B("رقم المطالبة", "Claim number"), claim.id), row(B("الحالة", "Status"), esc(T2(CLAIM_STEPS[k][1]))), row(B("المرفقات", "Attached"), L2("تقرير المركبة، تقرير المصابين، الموقع، بيانات الصدمة", "Vehicle report, injured report, location, impact data"))]); }
+  }
+  h += `<h2>${L2("صحة المركبة", "Vehicle health")}</h2>` + tbl([row(B("مؤشر الصحة", "Health score"), `${diag.score}/100`), row(B("الأنظمة", "Systems"), esc(Object.entries(diag.systems).map(([n, s]) => `${tr(n)}: ${tr(s)}`).join(" · ")))]);
+  h += `<h3>${L2("الأعطال", "Faults")}</h3>${ul(diag.faults.map((x) => B(`[${x.sev}] ${x.code} · ${x.desc}${x.value ? " · " + x.value : ""}`, `[${tr(x.sev)}] ${x.code} · ${tr(x.desc)}${x.value ? " · " + tr(x.value) : ""}`)))}`;
+  h += `<h3>${L2("التحليل والتنبؤ", "Analysis and prediction")}</h3>${ul(vehicleInsights().map((x) => x.t))}`;
+  h += `<h3>${L2("القراءات وقت التقرير", "Readings at report time")}</h3>` + tbl(Object.entries(diag.readings).map(([k, v]) => row(B(RULES[k][3], tr(RULES[k][3])), `${v} ${esc(tr(RULES[k][2]))}`)));
+  h += `<h2>${L2("سلوك القيادة", "Driving behaviour")}</h2>` + tbl([row(B("نقاط القيادة", "Driving score"), `${drivingScore()}/100`), row(B("مخالفات السرعة", "Speeding violations"), String(speedState.history.length + (speedState.active ? 1 : 0))),
+    row(B("فرملة مفاجئة / تسارع حاد", "Harsh braking / acceleration"), `${vs.harshBrake} / ${vs.harshAccel}`), row(B("أعلى سرعة", "Top speed"), `${Math.round(vs.maxSpeed)} ${L2("كم/س", "km/h")}`), row(B("المسافة منذ فتح الصفحة", "Distance since page opened"), `${r1(vs.dist / 1000)} ${L2("كم", "km")}`)]);
+  h += `<h2>${L2("المقصورة", "Cabin")}</h2>` + tbl([row(B("حرارة المقصورة", "Cabin temperature"), `${Math.round(cabin.temp)}°`), row(B("المحرك", "Engine"), cabin.engine ? L2("يعمل", "Running") : L2("مطفأ", "Off")), row(B("الأقفال", "Locks"), cabin.locked ? L2("مقفلة", "Locked") : L2("مفتوحة", "Unlocked"))]);
+  h += trackingSection() + timelineSection();
+  h += `<p class="note">${L2("تقدير الأضرار مبني على نوع الحادث وقوة الصدمة وبيانات الحساسات، وليس معاينة فعلية، والتقدير المالي يحدده مقيّم التأمين. بيانات OBD والمطالبة محاكاة حتى توصيل الشريحة بالمركبة وربطها بشركة تأمين.", "The damage estimate is based on the type of accident, impact force and sensor data, not an inspection; the cost is set by the insurer's assessor. OBD data and the claim are simulated until the chip is fitted to a car and linked to an insurer.")}</p>`;
+  return h;
+}
+let repKind = null;
+function openReport(kind) {
+  repKind = kind;
+  $("rep-title").textContent = kind === "veh" ? L2("تقرير المركبة والحادث", "Vehicle and accident report") : L2("تقرير حالة المصابين", "Injured occupants report");
+  const body = $("rep-body"); body.dir = lang === "en" ? "ltr" : "rtl";
+  body.innerHTML = `<div class="rp">${kind === "veh" ? vehicleReport() : patientReport()}</div>`;
+  $("rep-modal").hidden = false;
+}
+function reportFileHtml() {
+  return `<!DOCTYPE html><html lang="${lang}" dir="${lang === "en" ? "ltr" : "rtl"}"><head><meta charset="utf-8"><title>${esc($("rep-title").textContent)}</title><style>${REP_CSS}</style></head><body>${$("rep-body").innerHTML}</body></html>`;
+}
+
+function analyseFrame() {
+  const srcEl = stillImage || video;
+  const W = stillImage ? stillImage.naturalWidth : video.videoWidth, H = stillImage ? stillImage.naturalHeight : video.videoHeight;
+  if (!W || !H) return;
+  const scale = Math.min(1, 640 / W), w = Math.round(W * scale), h = Math.round(H * scale);
+  if (!stillImage && !scen && video.currentTime === lastVideoTime) return;
+  lastVideoTime = video.currentTime;
+  if (work.width !== w) { work.width = w; work.height = h; canvas.width = w; canvas.height = h; prevGray = null; }
+  scenarioTick();
+  drawSource(srcEl, w, h);
+  paintBlood(w, h);
+  const img = wctx.getImageData(0, 0, w, h);
+
+  // camera shock: share of pixels that changed strongly since last frame (coarse grid)
+  const gray = [];
+  for (let y = 0; y < h; y += 8) for (let x = 0; x < w; x += 8) { const i = (y * w + x) * 4; gray.push((img.data[i] + img.data[i + 1] + img.data[i + 2]) / 3); }
+  if (prevGray && prevGray.length === gray.length && !stillImage) {
+    let c = 0, md = 0; for (let i = 0; i < gray.length; i++) { const dd = Math.abs(gray[i] - prevGray[i]); md += dd; if (dd > 40) c++; }
+    crashSignals.shock = c / gray.length;
+    staticSince = md / gray.length < 0.4 ? staticSince ?? performance.now() / 1000 : null;
+    if (crashSignals.shock > 0.35) crashSignals.shockAt = Date.now();
+  }
+  prevGray = gray;
+
+  let poses = [];
+  if (landmarker) {
+    try {
+      poses = landmarker.detectForVideo(work, performance.now()).landmarks || [];
+    } catch (e) { console.warn(e); }
+  }
+  const t = performance.now() / 1000;
+  const boxOf = (lm) => {
+    const xs = lm.map((p) => p.x * w), ys = lm.map((p) => p.y * h);
+    const x0 = Math.max(0, Math.min(...xs) - 10), y0 = Math.max(0, Math.min(...ys) - 20);
+    return { x: x0, y: y0, w: Math.min(w, Math.max(...xs) + 10) - x0, h: Math.min(h, Math.max(...ys) + 10) - y0 };
+  };
+  const overlap = (a, b) => {  // share of the smaller box covered by the other
+    const ix = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)), iy = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    return (ix * iy) / Math.max(1, Math.min(a.w * a.h, b.w * b.h));
+  };
+  const kept = [];  // the detector can return the same person twice: keep one
+  poses.forEach((lm) => { const box = boxOf(lm); if (!kept.some((k) => overlap(k.box, box) > 0.5)) kept.push({ lm, box }); });
+  if (faceLm && (stillImage || ++faceTick % 2 === 0)) {
+    try {
+      const r = faceLm.detectForVideo(work, performance.now());
+      faces = (r.faceLandmarks || []).map((flm, i) => {
+        const cats = r.faceBlendshapes && r.faceBlendshapes[i] ? r.faceBlendshapes[i].categories : [];
+        const g = (n) => (cats.find((c) => c.categoryName === n) || { score: 0 }).score;
+        return { lm: flm, blink: (g("eyeBlinkLeft") + g("eyeBlinkRight")) / 2 };
+      });
+    } catch (e) { console.warn(e); }
+  }
+  people = analysePeople(kept, img, w, h, t);
+  watchFindings();
+  draw(w, h);
+}
+
+const COL = { LOW: "#1FA38A", MEDIUM: "#F0A42B", HIGH: "#E0553A" };
+function draw(w, h) {
+  ctx.drawImage(work, 0, 0);
+  ctx.direction = "ltr";
+  people.forEach((p, i) => {
+    const fs = Math.max(14, Math.round(w / 30));
+    ctx.strokeStyle = COL[p.level]; ctx.lineWidth = 3; ctx.strokeRect(p.box.x, p.box.y, p.box.w, p.box.h);
+    ctx.font = `700 ${fs}px Alexandria, sans-serif`;
+    const lab = `${p.driver ? "DRIVER" : "PERSON " + (i + 1)} · ${["", "GREEN", "YELLOW", "RED"][p.tri.cat]}`, lw = ctx.measureText(lab).width + 14, ly = Math.max(0, p.box.y - fs - 10);
+    ctx.fillStyle = COL[p.level]; ctx.fillRect(p.box.x, ly, lw, fs + 10);
+    ctx.fillStyle = "#14121C"; ctx.fillText(lab, p.box.x + 7, ly + fs + 2);
+    ctx.fillStyle = "#F4EFE6";
+    [0, 11, 12, 13, 14, 23, 24].forEach((k) => { const q = p.lm[k]; if (q) { ctx.beginPath(); ctx.arc(q.x * w, q.y * h, 3, 0, 7); ctx.fill(); } });
+    // small status tags under the label: eyes, seatbelt, consciousness
+    const tags = [p.eyes.visible ? (p.eyes.closed ? "EYES CLOSED" : "EYES OPEN") : null, p.belt.st === "on" ? "BELT ✓" : p.belt.st === "off" ? "NO BELT" : null,
+      p.cons.lvl >= 2 ? "UNRESPONSIVE?" : null, p.phone ? "PHONE" : null].filter(Boolean);
+    const tfs = Math.max(11, Math.round(w / 48)); ctx.font = `600 ${tfs}px Alexandria, sans-serif`;
+    let tx = p.box.x;
+    tags.forEach((tg) => { const tw = ctx.measureText(tg).width + 10, ty = Math.min(h - tfs - 8, p.box.y + p.box.h + 4); ctx.fillStyle = "rgba(20,18,28,.8)"; ctx.fillRect(tx, ty, tw, tfs + 6); ctx.fillStyle = tg.includes("NO") || tg.includes("UNRES") || tg.includes("CLOSED") ? "#FF8A6E" : "#3FD0B2"; ctx.fillText(tg, tx + 5, ty + tfs + 1); tx += tw + 4; });
+    Object.entries(p.bleed.regs).forEach(([name, r]) => {  // outline each body area where blood was confirmed
+      if (r.score < 0.45 || r.pts.length < 3) return;
+      const xs = r.pts.map((q) => q[0]), ys = r.pts.map((q) => q[1]);
+      const bx = Math.min(...xs) - 4, by = Math.min(...ys) - 4, bw = Math.max(...xs) - bx + 8, bh = Math.max(...ys) - by + 8;
+      ctx.setLineDash([8, 5]); ctx.strokeStyle = "#FF5A4A"; ctx.lineWidth = 3; ctx.strokeRect(bx, by, bw, bh); ctx.setLineDash([]);
+      const bl = `BLOOD · ${{ head: "HEAD", chest: "CHEST", armL: "L ARM", armR: "R ARM" }[name]} ${Math.round(r.score * 100)}%`, bfs = Math.max(12, Math.round(w / 38)); ctx.font = `700 ${bfs}px Alexandria, sans-serif`;
+      const blw = ctx.measureText(bl).width + 12; ctx.fillStyle = "#FF5A4A"; ctx.fillRect(bx, by + bh + 2, blw, bfs + 8);
+      ctx.fillStyle = "#14121C"; ctx.fillText(bl, bx + 6, by + bh + bfs + 4);
+    });
+  });
+  if (crash && !scen) { ctx.fillStyle = "#FF8A6E"; ctx.font = `700 ${Math.max(16, Math.round(w / 26))}px Alexandria, sans-serif`; ctx.fillText("CRASH DETECTED", 12, h - 14); }
+}
+
+function loop() {
+  if (source && (stillImage || (video.readyState >= 2 && !video.paused))) analyseFrame();
+  requestAnimationFrame(loop);
+}
+
+function stopStream() { if (video.srcObject) { video.srcObject.getTracks().forEach((t) => t.stop()); video.srcObject = null; } }
+function setSource(kind, label) {
+  if (kind !== "camera" && $("cam-note")) $("cam-note").hidden = true;
+  source = kind; $("src-pill").textContent = label; $("stage-msg").style.display = "none";
+  ["btn-cam", "btn-demo"].forEach((b) => $(b).classList.remove("on"));
+  stillness.length = 0; prevGray = null;
+}
+$("btn-cam").onclick = async () => {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+    stopStream(); stillImage = null; video.src = ""; video.srcObject = s; await video.play();
+    setSource("camera", "كاميرا مباشرة"); $("btn-cam").classList.add("on");
+    $("cam-note").hidden = true;
+  } catch (e) {
+    // inside the claude.ai viewer the camera is always blocked: say so under the video, never on top of it
+    $("cam-note").hidden = false;
+    $("cam-note").textContent = "الكاميرا المباشرة مقفلة داخل هذا الرابط. صوّر فيديو بجوالك وارفعه من «رفع صورة أو فيديو»، والتحليل يشتغل عليه بنفس الطريقة. وللكاميرا المباشرة شغّل نسخة الكمبيوتر.";
+    if (!source) { $("stage-msg").style.display = "flex"; $("stage-msg").textContent = "اختر الفيديو التجريبي أو ارفع فيديو"; }
+  }
+};
+$("btn-demo").onclick = async () => {
+  stopStream(); stillImage = null; video.srcObject = null; video.src = DEMO_VIDEO_URL;
+  try { await video.play(); setSource("demo", "فيديو تجريبي"); $("btn-demo").classList.add("on"); }
+  catch (e) { $("stage-msg").style.display = "flex"; $("stage-msg").textContent = "تعذر تشغيل الفيديو التجريبي"; }
+};
+$("file").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  stopStream(); const url = URL.createObjectURL(f);
+  if (f.type.startsWith("image/")) {
+    video.pause(); video.removeAttribute("src"); video.load();
+    const im = new Image(); im.onload = () => { stillImage = im; setSource("image", "صورة مرفوعة"); video.poster = url; analyseFrame(); }; im.src = url;
+  } else { stillImage = null; video.srcObject = null; video.src = url; await video.play(); setSource("file", "فيديو مرفوع"); }
+};
+
+// ================= map =================
+let map = null, car = null, line = null, centered = false;
+function initMap() {
+  if (typeof L === "undefined") { $("map").textContent = "تعذر تحميل الخريطة"; return; }
+  map = L.map("map").setView(HOME, 12);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+  safeCircle = L.circle(HOME, { radius: SAFE_R, color: "#1FA38A", weight: 1, fillOpacity: 0.08, dashArray: "4 6" }).addTo(map);
+  car = L.circleMarker(HOME, { radius: 9, color: "#14121C", weight: 3, fillColor: "#F0A42B", fillOpacity: 1 }).addTo(map);
+  // the road network the car drives on (shown even if map tiles cannot load)
+  L.polyline(ROUTE.map((r) => [r[0], r[1]]).concat([[ROUTE[0][0], ROUTE[0][1]]]), { color: "#3A3449", weight: 6 }).addTo(map);
+  ROUTE.forEach((r) => L.circleMarker([r[0], r[1]], { radius: 3, color: "#8E86A6", weight: 1, fillOpacity: 1 }).bindTooltip(r[2]).addTo(map));
+  line = L.polyline([], { color: "#F0A42B", weight: 3, dashArray: "4 6" }).addTo(map);
+}
+
+// ================= render =================
+function overall() {
+  const c = people.map((p) => p.level);
+  if (crash) c.push(crash.sev);
+  if (!c.length) return ["UNKNOWN", "لا يوجد أشخاص أو حادث"];
+  const lv = c.reduce((a, b) => (LEVELS.indexOf(b) > LEVELS.indexOf(a) ? b : a));
+  return [lv, crash ? "يشمل شدة الحادث" : "حسب حالة الركاب"];
+}
+function render() {
+  renderResponse();
+  $("clock").textContent = "آخر تحديث " + nowStr();
+  const [lv, why] = overall();
+  $("kpi-risk").className = "card kpi " + lv; $("risk").textContent = AR[lv]; $("risk-why").textContent = why;
+  const f = gps.fix;
+  if (f) {
+    const lim = LIMITS[f.road] || 80;
+    $("speed-now").textContent = Math.round(f.speed);
+    $("speed-limit").textContent = `الحد ${lim} كم/س` + (speedState.active ? " · تجاوز!" : "");
+    $("speed-limit").className = "small " + (speedState.active ? "sev-حرج" : "muted");
+    $("road").textContent = f.road;
+    $("coords").textContent = `${f.lat.toFixed(5)}, ${f.lon.toFixed(5)}`;
+    const dist = Math.round(haversine(HOME[0], HOME[1], f.lat, f.lon));
+    $("zone").textContent = track.inside ? "داخل النطاق" : `خارج النطاق · ${dist} م`;
+    $("maplink").href = `https://maps.google.com/?q=${f.lat.toFixed(6)},${f.lon.toFixed(6)}`;
+    if (map) { car.setLatLng([f.lat, f.lon]); line.setLatLngs(track.points); if (!centered) { map.setView([f.lat, f.lon], 13); centered = true; } }
+  }
+  $("pcount").textContent = occupantCount();
+  $("inj-count").textContent = L2(`المصابون: ${injuredCount()} · حرجة: ${criticalCount()}`, `Injured: ${injuredCount()} · critical: ${criticalCount()}`);
+  $("inj-count").className = "small " + (criticalCount() ? "sev-HIGH" : injuredCount() ? "sev-MEDIUM" : "muted");
+  $("health-score").textContent = diag.score;
+  $("vcount").textContent = speedState.history.length + (speedState.active ? 1 : 0);
+
+  $("crash-card").classList.toggle("on", !!crash);
+  if (crash) fill($("crash-body"), [el("div", "sev-" + crash.sev, `حادث ${AR[crash.sev]} · ${crash.time}`), el("div", "small", "السبب: " + crash.reason),
+    el("div", "small", `السرعة قبل الحادث ${crash.before} كم/س · قوة الصدمة التقديرية ${crash.g} G`)]);
+  else $("crash-body").textContent = "لا يوجد حادث. الشريحة تراقب التباطؤ المفاجئ واهتزاز الكاميرا.";
+  $("decel").textContent = r1(crashSignals.decel); $("shock").textContent = Math.round(crashSignals.shock * 100);
+
+  renderMedic(); renderVehicleAI();
+  $("lost-pill").textContent = track.lost ? "مفقودة · التتبع مفعّل" : "وضع طبيعي";
+  $("lost-pill").className = "pill" + (track.lost ? " warn" : "");
+  $("tpoints").textContent = track.points.length;
+  fill($("alerts"), track.alerts.map((a) => el("li", null, a)));
+
+  const vs = (speedState.active ? [speedState.active] : []).concat(speedState.history).slice(0, 20);
+  if (vs.length) fill($("vbody"), vs.map((v) => {
+    const tr = el("tr"), ex = r1(v.peak - v.limit);
+    [v.time, v.road, v.limit, v.peak, "+" + ex, ex <= 10 ? "بسيطة" : ex <= 30 ? "متوسطة" : "جسيمة"].forEach((x, i) => tr.append(el("td", i === 3 ? "saffron" : null, x)));
+    return tr;
+  }));
+
+  fill($("systems"), Object.entries(diag.systems).map(([n, s]) => { const b = el("div", "sys"); b.append(el("span", null, n), el("span", "small sev-" + s, s)); return b; }));
+  fill($("readings"), Object.entries(diag.readings).map(([k, v]) => { const r = el("div"); r.append(el("span", "muted", RULES[k][3]), el("b", null, `${v} ${RULES[k][2]}`)); return r; }));
+  if (diag.faults.length) fill($("faults"), diag.faults.map((x) => {
+    const it = el("div", "item"), hd = el("div", "head");
+    hd.append(el("b", null, x.desc), el("span", "small sev-" + x.sev, x.sev));
+    it.append(hd, el("span", "small muted", `${x.src} · ${x.code} · ${x.system}${x.value ? " · " + x.value : ""}`), el("span", "small", x.advice));
+    return it;
+  }));
+  else fill($("faults"), [el("p", "muted", "لا توجد أعطال.")]);
+}
+function renderMedic() {
+  const sum = el("div", "mini-grid three");
+  [[L2("الأشخاص في المركبة", "People in the vehicle"), occupantCount(), ""], [L2("المصابون", "Injured"), injuredCount(), injuredCount() ? "sev-MEDIUM" : ""], [L2("حالات حرجة", "Critical"), criticalCount(), criticalCount() ? "sev-HIGH" : ""]]
+    .forEach(([k, v, c]) => { const m = el("div", "mini"); m.append(el("span", "small muted", k), el("b", c, String(v))); sum.append(m); });
+  const kids = [sum];
+  if (!people.length) kids.push(el("p", "muted", source ? L2("لا يوجد أشخاص أمام الكاميرا.", "No one in front of the camera.") : L2("شغّل الكاميرا أو الفيديو التجريبي.", "Start the camera or the demo video.")));
+  people.forEach((p, i) => {
+    const it = el("div", "item tri" + p.tri.cat), hd = el("div", "head");
+    hd.append(el("b", null, T2(roleName(p, i))), el("span", "tri-tag t" + p.tri.cat, T2(TRI[p.tri.cat][0])));
+    it.append(hd);
+    const line = (k, v, cls) => { const d = el("div", "kv"); d.append(el("span", "muted", k), el("span", cls || null, v)); it.append(d); };
+    line(L2("الوعي", "Consciousness"), T2(CONS[p.cons.lvl]), p.cons.lvl >= 2 ? "sev-HIGH" : p.cons.lvl ? "sev-MEDIUM" : "sev-LOW");
+    line(L2("العينان", "Eyes"), T2(eyesText(p.eyes)));
+    line(L2("التنفس", "Breathing"), T2(breathText(p.breath)), p.breath.st === "none" ? "sev-HIGH" : null);
+    line(L2("النزيف", "Bleeding"), T2(BLEED[p.bleed.sev]) + (p.bleed.sev ? " · " + p.bleed.locs.map((r) => T2(REG[r])).join("، ") + (p.bleed.spreading ? " · " + L2("يتسع", "spreading") : "") : p.bleed.suspect ? " · " + L2("بقع حمراء غير مؤكدة", "unconfirmed red patches") : ""), p.bleed.sev >= 3 ? "sev-HIGH" : p.bleed.sev ? "sev-MEDIUM" : null);
+    line(L2("حزام الأمان", "Seatbelt"), T2(BELT[p.belt.st]), p.belt.st === "off" ? "sev-HIGH" : p.belt.st === "on" ? "sev-LOW" : null);
+    line(L2("الوضعية والحركة", "Posture and movement"), `${p.post} · ${p.still >= 3 ? L2(`بلا حركة ${Math.round(p.still)} ث`, `still ${Math.round(p.still)} s`) : L2("يتحرك", "moving")}${p.phone ? " · " + L2("يد عند الأذن", "hand at ear") : ""}`);
+    if (p.vit) { const v = p.vit; line(L2("الساعة (محاكاة)", "Watch (simulated)"), L2(`نبض ${v.hr} · ضغط ${v.sys}/${v.dia} · أكسجين ${v.spo2}% · سكر ${v.glu}`, `HR ${v.hr} · BP ${v.sys}/${v.dia} · SpO₂ ${v.spo2}% · glucose ${v.glu}`), v.flags.some((x) => x.lvl === 3) ? "sev-HIGH" : v.flags.length ? "sev-MEDIUM" : null);
+      line(L2("الملف الطبي", "Medical file"), L2(`${PROFILE.blood} · ${PROFILE.chronic[0][0]} · ${PROFILE.allergy[0]}`, `${PROFILE.blood} · ${PROFILE.chronic[0][1]} · ${PROFILE.allergy[1]}`)); }
+    if (p.care.sus.length) it.append(el("span", "small sev-MEDIUM", "⚠ " + p.care.sus.slice(0, 3).map(T2).join(" · ")));
+    kids.push(it);
+  });
+  kids.push(el("p", "small muted", L2("دعم فرز أولي للمسعفين وليس تشخيصاً طبياً. تحليل الكاميرا حقيقي، والساعة والملف الطبي بيانات تجريبية.", "Triage support for paramedics, not a medical diagnosis. The camera analysis is real; the watch and medical file are sample data.")));
+  fill($("people"), kids);
+}
+function renderVehicleAI() {
+  const ins = vehicleInsights();
+  fill($("veh-ai"), ins.map((x) => { const it = el("div", "item"); it.append(el("span", "small sev-" + x.sev, T2(x.t))); return it; }));
+  fill($("drive"), [[L2("نقاط القيادة", "Driving score"), drivingScore() + "/100"], [L2("فرملة مفاجئة", "Harsh braking"), vs.harshBrake], [L2("أعلى سرعة", "Top speed"), Math.round(vs.maxSpeed) + " " + L2("كم/س", "km/h")],
+    [L2("حرارة المقصورة", "Cabin temp"), Math.round(cabin.temp) + "°" + (cabin.engine ? "" : " · " + L2("المحرك مطفأ", "engine off"))]].map(([k, v]) => { const m = el("div", "mini"); m.append(el("span", "small muted", k), el("b", null, String(v))); return m; }));
+  const D = damage(), box = [];
+  if (!D) box.push(el("p", "muted", L2("لا يوجد حادث. عند الحادث يظهر هنا تقدير الأضرار وتُرسل مطالبة التأمين تلقائياً.", "No accident. After one, the damage estimate appears here and the insurance claim is sent automatically.")));
+  else {
+    const it = el("div", "item"); it.append(el("b", "sev-" + crash.sev, T2(D.cls)), el("span", "small", T2(CRASH_TYPE[crash.type]) + ` · ${crash.before} ${L2("كم/س", "km/h")} · ${crash.g} G` + (D.over > 5 ? " · " + L2(`تجاوز الحد بـ ${D.over}`, `${D.over} over the limit`) : "")),
+      el("span", "small muted", L2("المناطق المتضررة المتوقعة: ", "Expected damage: ") + D.zones.map(T2).join("، ")), el("span", "small", T2(D.airbags) + " · " + T2(D.drivable)));
+    box.push(it);
+    if (claim) { const k = claimStep(), c = el("div", "item claim"); c.append(el("b", null, L2(`مطالبة تأمين تلقائية ${claim.id}`, `Automatic insurance claim ${claim.id}`)));
+      CLAIM_STEPS.forEach(([, t], i) => c.append(el("span", "small " + (i <= k ? "sev-LOW" : "muted"), (i <= k ? "✓ " : "○ ") + T2(t)))); c.append(el("span", "small muted", L2("محاكاة: لا يوجد ربط فعلي بشركة تأمين بعد", "Simulated: not linked to a real insurer yet"))); box.push(c); }
+    else box.push(el("p", "small muted", L2("جارٍ تجهيز مطالبة التأمين…", "Preparing the insurance claim…")));
+  }
+  fill($("damage"), box);
+}
+function renderStatic() {
+  const dl = (o, names) => Object.entries(names).flatMap(([k, l]) => [el("dt", null, l), el("dd", null, o[k] || "-")]);
+  fill($("vinfo"), dl(VEHICLE.vehicle, { type: "النوع", plate: "اللوحة", registration: "الاستمارة", insurance: "التأمين" }));
+  fill($("oinfo"), dl(VEHICLE.owner, { name: "الاسم", id: "الهوية", phone: "الجوال" }));
+}
+
+// ================= reports =================
+$("btn-rep-veh").onclick = () => openReport("veh");
+$("btn-rep-pat").onclick = () => openReport("pat");
+$("rep-close").onclick = () => { $("rep-modal").hidden = true; };
+$("rep-modal").onclick = (e) => { if (e.target.id === "rep-modal") $("rep-modal").hidden = true; };
+$("rep-print").onclick = () => { openReport(repKind); window.print(); };
+$("rep-dl").onclick = async () => {
+  openReport(repKind);
+  const text = reportFileHtml(), filename = repKind === "veh" ? "yaqiz-vehicle-report.html" : "yaqiz-injured-report.html";
+  try { const dl = await claude.use("downloads"); if (dl) { await dl.save({ filename, data: text }); return; } } catch (e) { /* viewer declined */ }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/html" })); a.download = filename; a.click();
+};
+$("btn-crash").onclick = () => startScenario("frontal");
+$("btn-reset").onclick = () => { clearIncident(); if (ambMarker) { ambMarker.remove(); ambMarker = null; } resp = null; crash = null; scen = null; updateHud(0); events.length = 0; claim = null; worstById = {}; hot = null; vs.coolLeak = false; vs.airbag = false; vit.mode = null; cabin.temp = 26; codes = codes.filter((c) => c !== "P0217" && c !== "B0001"); logEvent("تمت إعادة الضبط"); stillness.length = 0; watchFindings.flags = {};
+  document.querySelectorAll(".scen").forEach((b) => b.classList.remove("on")); $("scen-status").textContent = "اختر سيناريو"; render(); };
+document.querySelectorAll(".scen").forEach((b) => { b.onclick = () => startScenario(b.dataset.s); });
+$("btn-geo").onclick = startGeo;
+$("btn-lost").onclick = () => { track.lost = true; track.since = nowStr(); track.points = []; alertT("تم تفعيل وضع المركبة المفقودة وبدأ تسجيل المسار"); render(); };
+$("btn-found").onclick = () => { track.lost = false; alertT("تم إيقاف وضع المركبة المفقودة"); render(); };
+$("btn-clear").onclick = () => { codes = []; diagStep(); render(); };
+
+
+// ================= Arabic / English =================
+// The page is written in Arabic. In English mode every Arabic text node is translated as it appears
+// (a MutationObserver), and the original Arabic is kept so switching back restores it exactly.
+const I18N = {"الجوال مربوط": "Phone linked", "الجوال غير مربوط": "Phone not linked", "الجوال…": "Phone…", "افتح نفس الرابط على جوالك وأضف #phone في آخره": "Open this same link on your phone and add #phone at the end", "طلب نجدة من جوال السائق (SOS)": "SOS from the driver's phone", "أُرسل الحادث إلى جوال السائق": "Incident sent to the driver's phone", "الكاميرا المباشرة مقفلة داخل هذا الرابط. صوّر فيديو بجوالك وارفعه من «رفع صورة أو فيديو»، والتحليل يشتغل عليه بنفس الطريقة. وللكاميرا المباشرة شغّل نسخة الكمبيوتر.": "The live camera is blocked inside this link. Record a video on your phone and upload it with \"Upload image or video\"; the same analysis runs on it. For a live camera, run the computer version.", "اختر الفيديو التجريبي أو ارفع فيديو": "Choose the demo video or upload a video", "السرعة الآن": "Speed now", "القيادة": "Driving", "الاصطدام": "Impact", "توقف مفاجئ": "sudden stop", "التحليل": "Analysis", "الكاميرا تفحص الركاب": "camera checks passengers", "الاستجابة": "Response", "الإسعاف في الطريق": "ambulance on the way", "الانقلاب": "Rollover", "اهتزاز وميلان": "shake and tilt", "فقدان الوعي": "Unconscious", "الرأس يتدلى": "head drops", "لا حركة": "no movement", "تباطؤ بسيط": "light deceleration", "السائق يتحرك": "driver moving", "الاطمئنان": "Check-in", "اتصال بالسائق": "calling the driver", "السائق يقود بشكل طبيعي والشريحة تراقب": "Normal driving; the chip is watching", "السائق فقد وعيه": "The driver lost consciousness", "المركبة تتباطأ والرأس يميل": "The vehicle slows and the head tilts", "لحظة الاصطدام": "Moment of impact", "حساس السرعة والكاميرا رصدا صدمة مفاجئة": "The speed sensor and camera caught a sudden shock", "الكاميرا تحلل حالة السائق": "The camera is analysing the driver", "تبحث عن نزيف وتقيس الحركة ووضعية الرأس": "Looking for bleeding, measuring movement and head posture", "تقيس الحركة ووضعية الرأس والجسم": "Measuring movement, head and body posture", "الإصابة بسيطة": "Minor injury", "الشريحة تتصل بالسائق للاطمئنان عليه": "The chip calls the driver to check they are OK", "تم طلب الإسعاف تلقائياً": "Ambulance requested automatically", "اتصال 911": "Calling 911", "اصطدام": "Impact", "المركبة تسير بسرعة": "The vehicle is travelling at", "°م": "°C", "منصة يَقِظ": "YAQIZ platform", "لم يُسمح بتحديد الموقع، لذلك المسار محاكاة. اسمح بالموقع من إعدادات المتصفح وحاول مرة ثانية.": "Location access was not allowed, so the route is simulated. Allow location in your browser settings and try again.", "تعذر تحديد موقعك الآن، لذلك المسار محاكاة.": "Your location could not be found right now, so the route is simulated.", "يُكشف كل شخص ووضعية رأسه وجسمه، ويُبحث عن الدم على جسمه فقط. كل التحليل يتم داخل متصفحك ولا تُرسل الصورة لأي مكان.": "Every person, their head and body posture are detected, and blood is searched for on their body only. All analysis runs inside your browser; the image is never sent anywhere.", "المسار الحالي محاكاة في الرياض. اضغط \"استخدام موقعي الحقيقي\" لعرض موقعك الفعلي من GPS جهازك.": "The current route is simulated in Riyadh. Press \"Use my real location\" to show your actual position from your device's GPS.", "المتصفح لم يسمح بالكاميرا هنا. جرّب الفيديو التجريبي أو ارفع فيديو من جهازك.": "The browser did not allow the camera here. Try the demo video or upload a video from your device.", "شغّل الكاميرا أو الفيديو التجريبي.": "Start the camera or the demo video.", "اصطدام خفيف: الشريحة تتصل بالسائق للتأكد من سلامته قبل طلب الإسعاف": "Minor collision: the chip calls the driver to confirm they are safe before requesting an ambulance", "يَقِظ · الموقع والسرعة وبيانات OBD محاكاة حتى توصيل الشريحة بالمركبة.": "YAQIZ · Location, speed and OBD data are simulated until the chip is connected to a vehicle.", "السائق فقد السيطرة: المركبة تتباطأ تدريجياً دون ضغط على الفرامل": "Driver lost control: the vehicle slows down gradually without braking", "أطفئ المحرك وشغّل الإشارات التحذيرية، وابتعد عن حركة السير.": "Turn off the engine, switch on the hazard lights and stay away from traffic.", "اضغط على مكان النزيف بقطعة قماش نظيفة ولا ترفعها حتى يتوقف.": "Press a clean cloth on the bleeding and keep it there until it stops.", "لا يوجد حادث. الشريحة تراقب التباطؤ المفاجئ واهتزاز الكاميرا.": "No crash. The chip watches for sudden deceleration and camera shock.", "عند رصد حادث أو حالة طبية تبدأ الشريحة الاستجابة تلقائياً.": "When a crash or a medical emergency is detected, the chip starts the response automatically.", "حد السرعة حسب الطريق، والتجاوز يُحسب بعد هامش 5 كم/س": "Speed limit per road; a violation counts after a 5 km/h margin", "تم تفعيل وضع المركبة المفقودة وبدأ تسجيل المسار": "Lost-vehicle mode on; route recording started", "ابقَ مع المصاب وتحدث معه بهدوء حتى يصل الإسعاف.": "Stay with the injured person and talk calmly until the ambulance arrives.", "لا تحرّك رقبة المصاب أو ظهره، وتأكد أنه يتنفس.": "Do not move the person's neck or back, and check they are breathing.", "اختر سيناريو وشغّل الكاميرا أو الفيديو التجريبي": "Pick a scenario and start the camera or the demo video", "انتهى السيناريو. النتائج باقية حتى إعادة الضبط.": "Scenario finished. Results stay until reset.", "مدينة الملك عبدالعزيز الطبية (الحرس الوطني)": "King Abdulaziz Medical City (National Guard)", "إرشادات للراكب أو المارة حتى وصول الإسعاف": "Guidance for occupants or bystanders until the ambulance arrives", "خلل في حساس سرعة العجلة الأمامية اليسرى": "Front-left wheel speed sensor fault", "المركبة توقفت تماماً على جانب الطريق": "The vehicle came to a full stop at the roadside", "الكاميرا: جسم السائق توقف عن الحركة": "Camera: the driver's body stopped moving", "خلل في دائرة الوسادة الهوائية للسائق": "Driver airbag circuit fault", "أوقف السيارة فوراً واترك المحرك يبرد": "Stop the car now and let the engine cool", "كاشف الأشخاص غير متاح في هذا المتصفح": "Person detector not available in this browser", "مفقودة · التتبع مفعّل": "Lost · tracking on", "يشمل شدة الحادث": "includes crash severity", "حسب حالة الركاب": "based on passengers", "القرار: حالة طبية طارئة بدون اصطدام": "Decision: medical emergency without a collision", "إرسال الموقع والتقرير الطبي المبدئي": "Send location and initial medical report", "نوبة صحية · توقف تدريجي ورأس متدلٍ": "Medical episode · gradual stop, head drops", "قراءة حساس تدفق الهواء خارج النطاق": "Mass air flow sensor reading out of range", "وضعية الرأس أو الجسم غير طبيعية": "Abnormal head or body posture", "موقعك الحقيقي من GPS الجهاز · دقة": "Your real location from device GPS · accuracy", "حساس الأكسجين يقرأ جهداً منخفضاً": "Oxygen sensor reading low voltage", "احتراق غير منتظم في عدة أسطوانات": "Random misfire in several cylinders", "هذا المتصفح لا يدعم تحديد الموقع.": "This browser does not support location.", "الإسعاف وصل": "Ambulance arrived", "الاستجابة جارية": "Response under way", "افحص المحول عند الصيانة القادمة": "Check the converter at the next service", "تم إيقاف وضع المركبة المفقودة": "Lost-vehicle mode off", "توقف مفاجئ مع اهتزاز الكاميرا": "Sudden stop with camera shock", "المركبة عادت إلى نطاق الأمان": "Vehicle returned to the safe zone", "رسالة نصية بالموقع والحالة إلى": "Text message with location and condition to", "المركبة خرجت من نطاق الأمان": "Vehicle left the safe zone", "نزيف محتمل على راكب": "possible bleeding on passenger", "افحص البواجي والكويلات قريباً": "Check spark plugs and coils soon", "إرشادات الإسعافات الأولية": "First-aid guidance", "ميلان الجسم وعدم حركة": "body tilted and motionless", "سيناريوهات الحوادث والإصابات": "Crash and injury scenarios", "قوة الصدمة التقديرية": "estimated impact force", "تعذر تشغيل الفيديو التجريبي": "Could not play the demo video", "جارٍ طلب الإذن بتحديد موقعك...": "Requesting permission for your location...", "اتصال تلقائي بالهلال الأحمر 911": "Automatic call to Red Crescent 911", "لا يوجد أشخاص أمام الكاميرا.": "No people in front of the camera.", "كفاءة المحول الحفاز منخفضة": "Catalytic converter efficiency low", "حساس السرعة: توقف مفاجئ من": "Speed sensor: sudden stop from", "وتعيين نطاق الأمان حوله": "and safe zone set around it", "سيارة الإسعاف": "Ambulance", "تم ربط موقعك الحقيقي": "Your real location is linked", "رصد الحادث وتقييم الخطورة": "Detect the incident and assess severity", "إبلاغ جهة الاتصال للطوارئ": "Notify the emergency contact", "مكالمة طوارئ آلية": "Automatic emergency call", "مستشفى الملك فيصل التخصصي": "King Faisal Specialist Hospital", "السائق واعٍ ويتحرك": "driver conscious and moving", "أقرب مستشفى يحدده الإسعاف 911": "Nearest hospital assigned by 911", "احتمال فقدان وعي": "possible loss of consciousness", "الإبلاغ عن فقدان المركبة": "Report vehicle lost", "لا توجد مخالفات حتى الآن.": "No violations yet.", "تظهر بالأسفل حسب الإصابة": "Shown below, based on the injuries", "مدينة الملك سعود الطبية": "King Saud Medical City", "فقدان وعي أثناء القيادة": "Loss of consciousness while driving", "تحليل الحادث لحظة بلحظة": "Incident analysis, moment by moment", "جارٍ تحميل كاشف الأشخاص": "Loading person detector", "افحص البطارية والدينمو": "Check the battery and alternator", "المركبة المفقودة تتحرك": "Lost vehicle is moving", "توجيه أقرب سيارة إسعاف": "Dispatch the nearest ambulance", "مدينة الملك فهد الطبية": "King Fahad Medical City", "افحص الحساس خلال أسبوع": "Check the sensor within a week", "نزيف محتمل على الجسم": "possible bleeding on the body", "نزيف وفقدان وعي": "bleeding and unconsciousness", "لا يوجد أشخاص أو حادث": "no people or crash", "بقع حمراء على الجسم": "red patches on the body", "بدء الاستجابة للطوارئ": "Emergency response started", "من الصورة تغيّر فجأة": "of the image changed suddenly", "الإطار الأمامي الأيسر": "Front-left tyre", "الإطار الأمامي الأيمن": "Front-right tyre", "استخدام موقعي الحقيقي": "Use my real location", "الكاميرا: اهتزاز عنيف": "Camera: violent shake", "السرعة من الجهاز": "speed from the device", "الإطار الخلفي الأيسر": "Rear-left tyre", "لم يبدأ أي تحليل بعد.": "No analysis yet.", "الإطار الخلفي الأيمن": "Rear-right tyre", "نقاط المسار المسجلة": "Recorded route points", "ارتفاع حرارة المحرك": "Engine overheating", "نظام ABS قد لا يعمل": "ABS may not work", "لوحة المراقبة الحية": "Live monitoring dashboard", "وقت الوصول المتوقع": "Estimated arrival", "المركبة تسير بسرعة": "vehicle travelling at", "الرأس متدلٍ للأمام": "head dropped forward", "حالة طبية": "medical emergency", "تعذر تحميل الخريطة": "Map could not load", "السرعة قبل الحادث": "Speed before crash", "حفظ التقرير الطبي": "Save medical report", "تمت إعادة الضبط": "Reset done", "تقرير يَقِظ الطبي": "YAQIZ medical report", "رفع صورة أو فيديو": "Upload image or video", "اصطدام أمامي شديد": "Severe frontal collision", "الاستجابة للطوارئ": "Emergency response", "الشخص واعٍ ويتحرك": "person conscious and moving", "نظّف أو افحص حساس MAF": "Clean or check the MAF sensor", "الوسائد الهوائية": "Airbags", "متوسطة": "moderate", "جسيمة": "severe", "جهد النظام منخفض": "System voltage low", "اختر مصدر الصورة": "Choose an image source", "طريق الملك سلمان": "King Salman Road", "وضعية غير طبيعية": "abnormal posture", "الركاب المرصودون": "Passengers detected", "الأعطال المكتشفة": "Detected faults", "لا توجد أعطال.": "No faults.", "في وضع الاستعداد": "Standing by", "تم العثور عليها": "Vehicle found", "كاميرا المقصورة": "Cabin camera", "المركبة والمالك": "Vehicle and owner", "الدائري الشمالي": "Northern Ring Road", "اهتزاز الكاميرا": "Camera shock", "حالة طبية طارئة": "Medical emergency", "كاميرا مباشرة": "Live camera", "الجسم مائل بشدة": "body leaning heavily", "احتمال الدم": "blood likelihood", "القراءات الحية": "Live readings", "الرأس غير ظاهر": "head not visible", "الكاميرا:": "Camera:", "بيانات المركبة": "Vehicle details", "انقلاب المركبة": "Vehicle rollover", "طريق الملك فهد": "King Fahd Road", "السرعة الحالية": "Current speed", "منذ فتح الصفحة": "since page opened", "مخالفات السرعة": "Speeding violations", "فيديو تجريبي": "Demo video", "تشغيل الكاميرا": "Start camera", "مستوى الخطورة": "Risk level", "صورة مرفوعة": "Uploaded image", "بدء السيناريو": "Scenario started", "بيانات المالك": "Owner details", "أنظمة المركبة": "Vehicle systems", "موقعك الحقيقي": "Your real location", "تسلسل التحليل": "Analysis sequence", "لا توجد أعطال": "No faults", "فيديو مرفوع": "Uploaded video", "افحصها فوراً": "Check it immediately", "اختر سيناريو": "Pick a scenario", "تتبع المركبة": "Vehicle tracking", "شارع التحلية": "Tahlia Street", "شركة التأمين": "insurance company", "مستوى الوقود": "Fuel level", "لا يوجد حادث": "No crash", "دوران المحرك": "Engine RPM", "حرارة المحرك": "Engine temperature", "بلا حركة منذ": "motionless for", "جهد البطارية": "Battery voltage", "حالة المركبة": "Vehicle health", "تآكل الفرامل": "Brake pad wear", "أقل": "lower", "أعلى": "higher", "محاكاة حادث": "Simulate crash", "تم رصد حادث": "Crash detected", "ناقل الحركة": "Transmission", "جلسة طبيعية": "normal seated posture", "السرعة قبله": "speed before", "حالة الركاب": "Passenger status", "الموقع الحي": "Live location", "إعادة الضبط": "Reset", "صحة المركبة": "Vehicle health", "اصطدام خفيف": "Minor collision", "خارج النطاق": "outside the zone", "داخل النطاق": "inside the zone", "لا حركة منذ": "no movement for", "حي الياسمين": "Al Yasmin district", "الطبيعي بين": "normal range", "نطاق الأمان": "Safe zone", "كشف الأشخاص": "Person detection", "مسح الأكواد": "Clear codes", "رقم اللوحة": "plate number", "من الطبيعي": "than normal", "اسم المالك": "owner name", "رقم الجوال": "mobile number", "قوة الصدمة": "impact force", "رقم الهوية": "ID number", "الإحداثيات": "Coordinates", "مؤشر الصحة": "Health score", "فتح الموقع": "Open location", "تقييم راكب": "Assessment, passenger", "الاستمارة": "Registration", "آخر تحديث": "Last update", "ضغط الزيت": "Oil pressure", "غير معروف": "unknown", "أعلى سرعة": "Peak speed", "يعمل الآن": "Running now", "وضع طبيعي": "Normal mode", "التنبيهات": "Alerts", "رقم قريب": "relative's number", "عدم حركة": "no movement", "المستشفى": "Hospital", "دون حركة": "still for", "الإطارات": "Tyres", "الكهرباء": "Electrical", "الوضعية": "Posture", "الفرامل": "Brakes", "التباطؤ": "Deceleration", "المسافة": "Distance", "التجاوز": "Over by", "التأمين": "Insurance", "التبريد": "Cooling", "العادم": "Exhaust", "دورة/د": "rpm", "الوقود": "Fuel", "اللوحة": "Plate", "الحادث": "Crash", "الدرجة": "Grade", "الهوية": "ID", "الموقع": "Location", "المحرك": "Engine", "الجوال": "Mobile", "الركاب": "passengers", "الطريق": "Road", "تجاوز!": "Speeding!", "الوقت": "Time", "منخفض": "Low", "الاسم": "Name", "متوسط": "Medium", "بسيطة": "minor", "يَقِظ": "YAQIZ", "خرائط Google": "Google Maps", "سارية": "Valid", "بسرعة": "at", "النوع": "Type", "السبب": "Cause", "ثانية": "s", "ثوانٍ": "s", "فولت": "V", "راكب": "Passenger", "نزيف": "bleeding", "الحد": "Limit", "كم/س": "km/h", "حساس": "Sensor", "سليم": "OK", "حادث": "Crash", "عالٍ": "High", "واعٍ": "conscious", "حرج": "Critical", "إلى": "to", "من": "of", "كم": "km", "م": "m", "د": "min", "ث": "s", "و": "and", "منذ": "since", "حتى": "until", "تباطؤ": "deceleration", "دقة": "accuracy", "الركاب:": "Passengers:", "المستشفى:": "Hospital:", "Toyota Camry 2021": "Toyota Camry 2021", "[اسم المالك]": "[Owner name]", "[رقم الهوية]": "[ID number]", "[رقم الجوال]": "[Mobile number]", "[رقم اللوحة]": "[Plate number]", "[شركة التأمين]": "[Insurance company]", "الحد 80 كم/س": "Limit 80 km/h"};
+Object.assign(I18N, {"تقرير المصابين": "Injured report", "تقرير المركبة": "Vehicle report", "الأشخاص في المركبة": "People in the vehicle", "شخص منسي في مركبة مقفلة": "Person left in a locked car", "المحرك مطفأ": "engine off", "حرارة المقصورة ترتفع": "cabin temperature rising", "المسعف الذكي: حالة الركاب": "AI paramedic: occupants", "يُكشف كل شخص ووجهه وعيناه ووضعية رأسه وجسمه وحزام الأمان، ويُبحث عن الدم في الرأس والصدر والذراعين. كل التحليل يتم داخل متصفحك ولا تُرسل الصورة لأي مكان.": "Each person, their face, eyes, head and body position and seatbelt are detected, and blood is searched for on the head, chest and arms. All analysis runs in your browser and the picture is never sent anywhere.", "تحليل المركبة الذكي": "Smart vehicle analysis", "القيادة والمقصورة": "Driving and cabin", "الحادث والأضرار والتأمين": "Accident, damage and insurance", "طباعة / PDF": "Print / PDF", "تنزيل": "Download", "إغلاق": "Close", "كشف الأشخاص والوجوه والعينين: MediaPipe": "People, face and eye detection: MediaPipe", "الركن": "Parked", "المحرك يعمل": "engine running", "إطفاء وقفل": "Off and locked", "المالك غادر": "owner left", "الرصد": "Detection", "شخص داخل المركبة": "person inside the car", "تنبيه وتبريد عن بُعد": "alert and remote cooling", "المحرك أُطفئ والمركبة قُفلت": "Engine off and car locked", "الكاميرا ما زالت ترى شخصاً بالداخل": "the camera still sees someone inside", "تنبيه المالك وتشغيل التكييف عن بُعد": "Owner alerted, AC started remotely", "الحرارة داخل المقصورة ترتفع بسرعة": "the cabin is heating up fast"});
+const AR_L = "ء-ي٠-٩ٱ-ۓ";
+const I18N_RE = new RegExp("(?<![" + AR_L + "])(" + Object.keys(I18N).sort((a, b) => b.length - a.length)
+  .map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![" + AR_L + "])", "g");
+let lang = "en";
+try { if (localStorage.getItem("yaqiz-lang") === "ar") lang = "ar"; } catch (e) { /* storage blocked */ }
+function tr(text) {
+  if (lang !== "en" || !text || !/[؀-ۿ]/.test(text)) return text;
+  const whole = I18N[text.trim()];
+  if (whole) return text.replace(text.trim(), whole);
+  return text.replace(I18N_RE, (m) => I18N[m]).replace(/،/g, ",").replace(/؛/g, ";").replace(/؟/g, "?");
+}
+const origText = new WeakMap(), shownText = new WeakMap();
+function trNode(n) {
+  if (n.nodeType === 3) {
+    if (shownText.get(n) !== n.data) origText.set(n, n.data);  // the page wrote new text here
+    const src = origText.get(n) ?? n.data, out = lang === "en" ? tr(src) : src;
+    shownText.set(n, out);
+    if (n.data !== out) n.data = out;
+  } else if (n.nodeType === 1 && n.tagName !== "SCRIPT" && n.tagName !== "STYLE") {
+    for (const a of ["placeholder", "title", "aria-label"]) {
+      if (!n.hasAttribute(a)) continue;
+      const key = "i18n" + a.replace("-", "");
+      if (n.dataset[key] === undefined) n.dataset[key] = n.getAttribute(a);
+      const want = lang === "en" ? tr(n.dataset[key]) : n.dataset[key];
+      if (n.getAttribute(a) !== want) n.setAttribute(a, want);
+    }
+    n.childNodes.forEach(trNode);
+  }
+}
+const i18nObs = new MutationObserver((muts) => {
+  for (const m of muts) {
+    if (m.type === "characterData") trNode(m.target);
+    else m.addedNodes.forEach(trNode);
+  }
+});
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+  document.title = lang === "en" ? "YAQIZ · Live monitoring" : "يَقِظ · لوحة المراقبة";
+  trNode(document.body);
+  $("btn-lang").textContent = lang === "en" ? "عربي" : "English";
+  if (map) setTimeout(() => map.invalidateSize(), 50);
+}
+$("btn-lang").onclick = () => {
+  lang = lang === "en" ? "ar" : "en";
+  try { localStorage.setItem("yaqiz-lang", lang); } catch (e) { /* storage blocked */ }
+  applyLang(); render(); renderTimeline(); if (!$("rep-modal").hidden) openReport(repKind);
+};
+i18nObs.observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ================= link to the phone app (shared live data) =================
+// The site writes the vehicle's live state and any incident to this artifact's shared store;
+// the phone app (this same link with #phone) listens and starts its own emergency screen.
+let sharedDb = null;
+async function initShared() {
+  try { sharedDb = await claude.use("db"); } catch (e) { sharedDb = null; }
+  const pill = $("phone-pill");
+  if (pill) { pill.textContent = sharedDb ? "الجوال مربوط" : "الجوال غير مربوط"; pill.className = "pill" + (sharedDb ? "" : " warn"); }
+  if (!sharedDb) return;
+  sharedDb.doc("live/sos").onSnapshot((snap) => {
+    const d = snap.exists ? snap.data() : null;
+    if (!d || !d.t || Date.now() - d.t > 120000 || d.t === initShared.lastSos) return;
+    initShared.lastSos = d.t;
+    logEvent("طلب نجدة من جوال السائق (SOS)", "HIGH"); startResponse("medical"); render();
+  }, () => {});
+}
+async function pushIncident() {
+  if (!sharedDb || !resp) return;
+  const f = gps.fix || {};
+  const doc = {
+    id: String(resp.t0), t: resp.t0, status: "active", kind: resp.kind,
+    scenario: scen ? scen.name : (crash ? crash.reason : "حالة طبية"),
+    severity: crash ? crash.sev : "HIGH", g: crash ? crash.g : null, speedBefore: crash ? crash.before : null,
+    lat: resp.at[0], lon: resp.at[1], road: f.road || "", hospital: resp.hosp.n, roadKm: resp.roadKm, etaMin: resp.etaMin,
+    passengers: people.map((p) => ({ level: p.level, blood: Math.round(p.blood * 100), posture: p.post, still: Math.round(p.still || 0), triage: p.tri.cat, injured: p.tri.injured,
+      conscious: p.cons.lvl, belt: p.belt.st, driver: !!p.driver, vitals: p.vit ? { hr: p.vit.hr, bp: `${p.vit.sys}/${p.vit.dia}`, spo2: p.vit.spo2, glu: p.vit.glu } : null })),
+    occupants: occupantCount(), injured: injuredCount(), critical: criticalCount(), claim: claim ? claim.id : null,
+  };
+  try { await sharedDb.doc("live/incident").set(doc); logEvent("أُرسل الحادث إلى جوال السائق"); } catch (e) { console.warn("incident not shared", e); }
+  try {
+    const lg = await sharedDb.doc("live/log").get();
+    const items = (lg.exists && Array.isArray(lg.data().items) ? lg.data().items : []).filter((x) => x.id !== doc.id);
+    items.unshift(doc);
+    await sharedDb.doc("live/log").set({ items: items.slice(0, 50) });
+  } catch (e) { console.warn("log not saved", e); }
+}
+let lastVehicleKey = "";
+async function pushVehicle() {
+  if (!sharedDb || !gps.fix) return;
+  const f = gps.fix, v = { t: Date.now(), speed: Math.round(f.speed || 0), lat: +f.lat.toFixed(5), lon: +f.lon.toFixed(5), road: f.road || "", health: diag.score, real: !!realGeo };
+  const key = [v.speed, v.lat, v.lon, v.health].join("|");
+  if (key === lastVehicleKey) return;
+  lastVehicleKey = key;
+  try { await sharedDb.doc("live/vehicle").set(v); } catch (e) { /* offline: next tick retries */ }
+}
+const _startResponse = startResponse;
+startResponse = function (kind) { const had = !!resp; _startResponse(kind); if (!had && resp) setTimeout(pushIncident, 6000); };
+async function clearIncident() { if (sharedDb) { try { await sharedDb.doc("live/incident").set({ status: "cleared", t: Date.now() }); } catch (e) {} } }
+
+// ================= start =================
+if (window.PHONE || window.OPS) {
+  const fr = document.createElement("iframe"); fr.id = "phone-frame"; fr.src = window.OPS ? "ops.html" : "app.html"; fr.title = window.OPS ? "غرفة عمليات يَقِظ" : "تطبيق يَقِظ"; document.body.append(fr);
+} else {
+  renderStatic(); initMap(); gpsStep(); diagStep(); render(); applyLang();
+  startGeo();
+  setInterval(() => { gpsStep(); driveStep(); checkCrash(); render(); }, 1000);
+  setInterval(diagStep, 5000);
+  setInterval(pushVehicle, 5000);
+  initShared();
+  loadDetector();
+  loop();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ink:#14121C;--ink2:#1D1A28;--saffron:#F0A42B;--jade:#1FA38A;--ember:#E0553A;--dune:#8E86A6;--sand:#F4EFE6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ink);color:var(--sand);font-family:"IBM Plex Sans Arabic",sans-serif}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(1200px 700px at 70% 30%,#221E30 0%,var(--ink) 60%)}
+.scene{position:absolute;inset:0;opacity:0}
+.h{font-family:Alexandria;font-weight:800;font-size:92px;line-height:1.15;letter-spacing:-1px}
+.en{font-family:Alexandria;font-weight:400;color:var(--dune);font-size:38px;direction:ltr;letter-spacing:.5px}
+.tag{font-family:Alexandria;font-weight:600;font-size:28px;color:var(--saffron)}
+.abs{position:absolute}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px}
+.card{background:var(--ink2);border:1px solid #2E2A3C;border-radius:28px}
+.pill{display:inline-block;padding:10px 22px;border-radius:999px;font-family:Alexandria;font-weight:600;font-size:26px}
+.step{display:flex;align-items:center;gap:22px;font-size:34px;font-family:Alexandria;font-weight:600;opacity:0}
+.step .d{width:52px;height:52px;border-radius:50%;background:var(--jade);color:var(--ink);display:grid;place-items:center;font-size:28px;flex:none}
+.step small{display:block;font-family:Alexandria;font-weight:400;font-size:22px;color:var(--dune);direction:ltr;text-align:right}
+.feat{position:absolute;top:430px;width:500px;height:440px;padding:44px;opacity:0}
+.feat .ic{width:96px;height:96px;border-radius:26px;display:grid;place-items:center;margin-bottom:34px}
+.feat h3{font-family:Alexandria;font-weight:800;font-size:46px;margin-bottom:10px}
+.feat p{font-size:28px;color:#CFC8DA;line-height:1.5}
+.feat .en{font-size:24px;margin-top:14px}
+svg{direction:ltr}
+#bar{position:absolute;left:0;bottom:0;height:6px;background:var(--saffron)}
+</style></head>
+<body><div id="stage">
+<div class="grid" id="grid"></div>
+
+<!-- S1 logo -->
+<div class="scene" id="s1">
+  <svg class="abs" id="logo1" style="left:760px;top:190px" width="400" height="400" viewBox="0 0 64 64">
+    <g fill="none" stroke="#F0A42B" stroke-width="2.6" stroke-linecap="round">
+      <rect id="l-rect" x="13" y="13" width="38" height="38" rx="11" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <path id="l-pins" d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5" opacity="0"/>
+      <path id="l-eye" d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/>
+    </g>
+    <circle id="l-pupil" cx="32" cy="32" r="0" fill="#1FA38A"/>
+  </svg>
+  <div class="abs h" id="t1" style="width:100%;top:620px;text-align:center;font-size:150px">يَقِظ</div>
+  <div class="abs en" id="t1e" style="width:100%;top:820px;text-align:center"></div>
+  <div class="abs" id="t1a" style="width:100%;top:880px;text-align:center;font-family:Alexandria;font-size:40px;color:var(--sand)">عين لا تنام على الطريق</div>
+</div>
+
+<!-- S2 problem -->
+<div class="scene" id="s2">
+  <div class="abs tag" style="right:160px;top:220px">الدقائق الذهبية</div>
+  <div class="abs h" style="right:160px;top:290px;width:1100px">بعد الحادث،<br>كل دقيقة تصنع الفرق</div>
+  <div class="abs en" style="right:160px;top:560px"></div>
+  <div class="abs" style="right:160px;top:650px;font-size:36px;color:#CFC8DA;width:1000px;line-height:1.6">قد يكون السائق فاقداً للوعي، ولا أحد يعرف مكانه.</div>
+  <div class="abs en" style="right:160px;top:720px;font-size:28px"></div>
+  <div class="abs" id="clock2" style="left:170px;top:760px;font-family:Alexandria;font-weight:800;font-size:200px;color:var(--ember);direction:ltr">00:00</div>
+  <svg class="abs" style="left:170px;top:1010px" width="520" height="20"><rect width="520" height="8" y="6" rx="4" fill="#2E2A3C"/><rect id="clockbar" width="0" height="8" y="6" rx="4" fill="#E0553A"/></svg>
+</div>
+
+<!-- S3 chip and sensors -->
+<div class="scene" id="s3">
+  <div class="abs tag" style="right:160px;top:200px">شريحة واحدة · أربع حواس</div>
+  <div class="abs h" style="right:160px;top:260px;font-size:80px">شريحة ذكية واحدة<br>داخل مركبتك</div>
+  <div class="abs en" style="right:160px;top:470px"></div>
+  <svg class="abs" style="left:120px;top:140px" width="820" height="820" viewBox="0 0 820 820">
+    <g id="rings" fill="none" stroke="#F0A42B">
+      <circle cx="410" cy="410" r="120" stroke-opacity=".5" id="r1"/><circle cx="410" cy="410" r="120" stroke-opacity=".5" id="r2"/>
+    </g>
+    <g transform="translate(410 410)">
+      <rect x="-110" y="-110" width="220" height="220" rx="56" fill="#1D1A28" stroke="#F0A42B" stroke-width="10"/>
+      <path d="M-58 0 Q0 -62 58 0 Q0 62 -58 0Z" fill="none" stroke="#F0A42B" stroke-width="10"/>
+      <circle r="22" fill="#1FA38A" id="chip-pupil"/>
+      <g stroke="#F0A42B" stroke-width="10" stroke-linecap="round"><path d="M-55 -150v28M0 -150v28M55 -150v28M-55 122v28M0 122v28M55 122v28M-150 -55h28M-150 0h28M-150 55h28M122 -55h28M122 0h28M122 55h28"/></g>
+    </g>
+    <g font-family="Alexandria" font-size="30" font-weight="600" text-anchor="middle">
+      <g id="sn0" opacity="0"><line x1="410" y1="250" x2="410" y2="120" stroke="#2E2A3C" stroke-width="4"/><circle cx="410" cy="80" r="44" fill="#1FA38A"/><text x="410" y="92" fill="#14121C" font-size="34">◉</text><text x="410" y="30" fill="#F4EFE6">كاميرا</text></g>
+      <g id="sn1" opacity="0"><line x1="570" y1="410" x2="700" y2="410" stroke="#2E2A3C" stroke-width="4"/><circle cx="740" cy="410" r="44" fill="#F0A42B"/><text x="740" y="422" fill="#14121C" font-size="34">◎</text><text x="740" y="500" fill="#F4EFE6">الموقع</text></g>
+      <g id="sn2" opacity="0"><line x1="410" y1="570" x2="410" y2="700" stroke="#2E2A3C" stroke-width="4"/><circle cx="410" cy="740" r="44" fill="#8E86A6"/><text x="410" y="752" fill="#14121C" font-size="34">⚙</text><text x="410" y="815" fill="#F4EFE6">أعطال المركبة</text></g>
+      <g id="sn3" opacity="0"><line x1="250" y1="410" x2="120" y2="410" stroke="#2E2A3C" stroke-width="4"/><circle cx="80" cy="410" r="44" fill="#E0553A"/><text x="80" y="422" fill="#14121C" font-size="34">!</text><text x="80" y="500" fill="#F4EFE6">الصدمة</text></g>
+    </g>
+  </svg>
+  <div class="abs" id="s3list" style="right:160px;top:580px;font-size:34px;line-height:1.9;color:#CFC8DA">
+    <div class="li" style="opacity:0">• ترى الركاب وحالتهم <span class="en" style="font-size:24px"></span></div>
+    <div class="li" style="opacity:0">• تعرف الموقع والسرعة <span class="en" style="font-size:24px"></span></div>
+    <div class="li" style="opacity:0">• تقرأ أعطال المحرك <span class="en" style="font-size:24px"></span></div>
+    <div class="li" style="opacity:0">• تحس بالاصطدام <span class="en" style="font-size:24px"></span></div>
+  </div>
+</div>
+
+<!-- S4 crash detection -->
+<div class="scene" id="s4">
+  <div class="abs tag" style="right:160px;top:180px">رصد الحوادث</div>
+  <div class="abs h" style="right:160px;top:240px;font-size:80px">ترصد الحادث<br>في أقل من ثانية</div>
+  <div class="abs en" style="right:160px;top:450px"></div>
+  <div class="abs card" style="left:140px;top:180px;width:860px;height:560px;padding:40px">
+    <div style="display:flex;justify-content:space-between;font-family:Alexandria;font-size:28px;color:var(--dune)"><span>السرعة</span><span style="direction:rtl" id="spd">130 كم/س</span></div>
+    <svg width="780" height="420" style="margin-top:20px"><g stroke="#2E2A3C"><line x1="0" y1="100" x2="780" y2="100"/><line x1="0" y1="220" x2="780" y2="220"/><line x1="0" y1="340" x2="780" y2="340"/></g>
+      <polyline id="spline" fill="none" stroke="#F0A42B" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" points=""/>
+      <circle id="spdot" r="12" fill="#F0A42B"/></svg>
+  </div>
+  <div class="abs" id="flash4" style="inset:0;background:#E0553A;opacity:0"></div>
+  <div class="abs" id="crash4" style="right:160px;top:560px;opacity:0">
+    <div class="pill" style="background:var(--ember);color:var(--ink);font-size:40px;padding:16px 34px">تم رصد حادث</div>
+    <div style="display:flex;gap:26px;margin-top:30px">
+      <div class="card" style="padding:24px 34px"><div style="color:var(--dune);font-size:24px">قوة الصدمة (ضعف الجاذبية)</div><div style="font-family:Alexandria;font-weight:800;font-size:64px;direction:ltr">36.8</div></div>
+      <div class="card" style="padding:24px 34px"><div style="color:var(--dune);font-size:24px">التباطؤ (ضعف الجاذبية)</div><div style="font-family:Alexandria;font-weight:800;font-size:64px;direction:ltr">7.4</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 camera analysis -->
+<div class="scene" id="s5">
+  <div class="abs tag" style="right:160px;top:180px">كاميرا المقصورة · ذكاء اصطناعي</div>
+  <div class="abs h" style="right:160px;top:240px;font-size:76px">الكاميرا تفهم<br>حالة الركاب</div>
+  <div class="abs en" style="right:160px;top:440px;font-size:28px"></div>
+  <div class="abs" id="s5checks" style="right:160px;top:540px;font-size:34px;line-height:2;font-family:Alexandria;font-weight:600">
+    <div class="c" style="opacity:0"><span style="color:var(--jade)">✓</span> كشف الشخص ووضعيته <span class="en" style="font-size:24px"></span></div>
+    <div class="c" style="opacity:0"><span style="color:var(--jade)">✓</span> الرأس متدلٍ، لا حركة <span class="en" style="font-size:24px"></span></div>
+    <div class="c" style="opacity:0"><span style="color:var(--ember)">●</span> نزيف محتمل 67% <span class="en" style="font-size:24px"></span></div>
+    <div class="c" style="opacity:0"><span class="pill" style="background:var(--ember);color:var(--ink)">الخطورة: عالية</span></div>
+  </div>
+  <div class="abs card" style="left:140px;top:170px;width:880px;height:740px;overflow:hidden;background:#0E0C14">
+    <svg width="880" height="740" viewBox="0 0 880 740">
+      <defs><radialGradient id="wound" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#5A0A0A"/><stop offset=".6" stop-color="#8A1212"/><stop offset="1" stop-color="#8A1212" stop-opacity="0"/></radialGradient>
+        <linearGradient id="seat" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2A2535"/><stop offset="1" stop-color="#1A1722"/></linearGradient></defs>
+      <rect x="230" y="120" width="420" height="640" rx="90" fill="url(#seat)"/>
+      <g id="body5">
+        <path d="M250 740 Q260 470 440 450 Q620 470 630 740Z" fill="#3B4D6B"/>
+        <rect x="405" y="380" width="70" height="90" rx="20" fill="#C08A6A"/>
+        <g id="head5"><ellipse cx="440" cy="320" rx="92" ry="112" fill="#C99572"/><path d="M350 300 Q360 190 440 196 Q530 192 532 300 Q520 236 440 236 Q370 236 350 300Z" fill="#2A1C16"/>
+          <g id="blood5" opacity="0"><ellipse cx="410" cy="262" rx="34" ry="24" fill="url(#wound)"/><path d="M404 270 Q400 320 406 350 Q412 356 414 344 Q414 310 418 272Z" fill="#7A0E0E" opacity=".9"/><path d="M428 272 Q430 300 432 314 Q437 318 438 308 Q437 290 434 272Z" fill="#7A0E0E" opacity=".85"/></g>
+        </g>
+        <path id="stain5" d="M330 520 q30 -24 64 -6 q26 18 6 46 q-30 24 -62 6 q-26 -20 -8 -46Z" fill="#6E0F12" opacity="0"/>
+      </g>
+      <g id="skel5" stroke="#1FA38A" stroke-width="5" fill="#1FA38A" opacity="0">
+        <line x1="440" y1="330" x2="440" y2="470" id="neck5"/><line x1="320" y1="500" x2="560" y2="500"/><line x1="320" y1="500" x2="290" y2="690"/><line x1="560" y1="500" x2="590" y2="690"/>
+        <circle cx="440" cy="330" r="9" id="nose5"/><circle cx="320" cy="500" r="9"/><circle cx="560" cy="500" r="9"/><circle cx="290" cy="690" r="9"/><circle cx="590" cy="690" r="9"/>
+      </g>
+      <rect id="box5" x="230" y="170" width="420" height="560" rx="8" fill="none" stroke="#F0A42B" stroke-width="5" opacity="0"/>
+      <g id="bbox5" opacity="0"><rect x="360" y="226" width="110" height="140" fill="none" stroke="#E0553A" stroke-width="4" stroke-dasharray="12 8"/><rect x="360" y="190" width="200" height="34" fill="#E0553A"/><text x="370" y="216" font-family="Alexandria" font-size="22" font-weight="600" fill="#14121C">نزيف 67%</text></g>
+      <g id="lbl5" opacity="0"><rect x="230" y="128" width="260" height="40" fill="#F0A42B"/><text x="242" y="157" font-family="Alexandria" font-size="24" font-weight="600" fill="#14121C">راكب 1 · خطورة عالية</text></g>
+      <rect id="scan5" x="0" y="0" width="880" height="4" fill="#1FA38A" opacity=".6"/>
+    </svg>
+  </div>
+</div>
+
+<!-- S6 response -->
+<div class="scene" id="s6">
+  <div class="abs tag" style="right:160px;top:150px">الاستجابة للطوارئ</div>
+  <div class="abs h" style="right:160px;top:210px;font-size:64px">تتصل بالإسعاف وحدها</div>
+  <div class="abs en" style="right:160px;top:320px"></div>
+  <div class="abs" style="right:160px;top:410px;display:flex;flex-direction:column;gap:26px;width:820px" id="steps6">
+    <div class="step"><span class="d">✓</span><div>اتصال تلقائي بالهلال الأحمر 911</div></div>
+    <div class="step"><span class="d">✓</span><div>إرسال الموقع والتقرير الطبي</div></div>
+    <div class="step"><span class="d">✓</span><div>توجيه أقرب سيارة إسعاف</div></div>
+    <div class="step"><span class="d">✓</span><div>إبلاغ أهل السائق</div></div>
+  </div>
+  <div class="abs card" style="left:120px;top:150px;width:800px;height:780px;overflow:hidden;background:#191623">
+    <svg width="860" height="780">
+      <g stroke="#2A2638" stroke-width="18" fill="none" stroke-linecap="round"><path d="M-20 200 H900"/><path d="M-20 520 H900"/><path d="M180 -20 V800"/><path d="M620 -20 V800"/><path d="M-20 760 L900 40"/></g>
+      <g stroke="#221F2E" stroke-width="8" fill="none"><path d="M-20 360 H900"/><path d="M400 -20 V800"/><path d="M-20 650 H900"/><path d="M60 -20 V800"/><path d="M760 -20 V800"/></g>
+      <path id="route6" d="M620 120 V200 H400 V520 H180 V600" fill="none" stroke="#1FA38A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <g transform="translate(620 110)"><rect x="-34" y="-34" width="68" height="68" rx="16" fill="#1FA38A"/><path d="M-6 -20h12v14h14v12h-14v14h-12v-14h-14v-12h14z" fill="#14121C"/></g>
+      <g transform="translate(180 610)"><circle id="pulse6" r="40" fill="#E0553A" opacity=".3"/><circle r="22" fill="#E0553A" stroke="#14121C" stroke-width="6"/></g>
+      <g id="amb6"><rect x="-30" y="-22" width="60" height="44" rx="10" fill="#F4EFE6" stroke="#14121C" stroke-width="4"/><path d="M-5 -14h10v9h9v10h-9v9h-10v-9h-9v-10h9z" fill="#E0553A"/></g>
+    </svg>
+    <div class="abs card" style="left:30px;bottom:30px;padding:22px 30px;background:#14121Cee"><div style="color:var(--dune);font-size:22px">وصول الإسعاف</div><div id="eta6" style="font-family:Alexandria;font-weight:800;font-size:56px;direction:rtl">9 د</div></div>
+    <div class="abs pill" id="arr6" style="right:30px;bottom:44px;background:var(--jade);color:var(--ink);opacity:0">وصل الإسعاف</div>
+  </div>
+</div>
+
+<!-- S7 features -->
+<div class="scene" id="s7">
+  <div class="abs tag" style="width:100%;text-align:center;top:170px">أكثر من السلامة</div>
+  <div class="abs h" style="width:100%;text-align:center;top:220px;font-size:80px">وتحمي مركبتك كل يوم</div>
+  <div class="abs en" style="width:100%;text-align:center;top:330px"></div>
+  <div class="feat card" style="right:150px"><div class="ic" style="background:#3A2A14"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#F0A42B" stroke-width="2.2" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l5-5"/></svg></div><h3>مخالفات السرعة</h3><p>تنبيه فوري وسجل لكل تجاوز حسب حد الطريق.</p><div class="en"></div></div>
+  <div class="feat card" style="right:710px"><div class="ic" style="background:#16332C"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1FA38A" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>تتبع المفقودة</h3><p>موقع حي ومسار مسجل ونطاق أمان للمركبة.</p><div class="en"></div></div>
+  <div class="feat card" style="right:1270px"><div class="ic" style="background:#2A2638"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#C9C2DA" stroke-width="2.2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>تشخيص الأعطال</h3><p>تقرأ أكواد أعطال المحرك وتشرح العطل ودرجة خطورته.</p><div class="en"></div></div>
+</div>
+
+<!-- S8 end card -->
+<div class="scene" id="s8">
+  <svg class="abs" style="left:860px;top:250px" width="200" height="200" viewBox="0 0 64 64"><g fill="none" stroke="#F0A42B" stroke-width="3" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+  <div class="abs h" style="width:100%;text-align:center;top:480px;font-size:130px">يَقِظ</div>
+  <div class="abs" style="width:100%;text-align:center;top:670px;font-family:Alexandria;font-size:44px">شريحة ذكية لطرق أكثر أماناً</div>
+  <div class="abs en" style="width:100%;text-align:center;top:740px"></div>
+</div>
+
+<div id="bar"></div>
+</div>
+<script>
+const DUR = 46;
+const S = [["s1",0,5.5],["s2",5.5,11],["s3",11,18],["s4",18,24.5],["s5",24.5,31.5],["s6",31.5,39],["s7",39,43],["s8",43,46]];
+const $ = (id) => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = (x) => { x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const out = (x) => 1 - Math.pow(1 - cl(x), 3);
+const lp = (t, a, b) => cl((t - a) / (b - a));
+function sceneOpacity(t, a, b) { return Math.min(lp(t, a, a + .6), 1 - lp(t, b - .5, b)); }
+function setT(t) {
+  for (const [id, a, b] of S) {
+    const o = id === "s8" ? lp(t, a, a + .6) : sceneOpacity(t, a, b);
+    const e = $(id); e.style.opacity = o; e.style.visibility = o > 0 ? "visible" : "hidden";
+    e.style.transform = `translateY(${(1 - out(lp(t, a, a + .9))) * 30}px)`;
+  }
+  $("grid").style.transform = `translate(${-t * 6 % 80}px, ${-t * 3 % 80}px)`;
+  $("bar").style.width = (t / DUR * 1920) + "px";
+  // S1
+  $("l-rect").style.strokeDashoffset = 1 - ease(lp(t, .2, 1.6));
+  $("l-pins").setAttribute("opacity", lp(t, 1.2, 1.8));
+  const open = ease(lp(t, 1.6, 2.4));
+  $("l-eye").setAttribute("transform", `translate(0 ${32 * (1 - Math.max(.04, open))}) scale(1 ${Math.max(.04, open)})`);
+  $("l-pupil").setAttribute("r", 4.5 * out(lp(t, 2.2, 2.8)));
+  $("t1").style.opacity = lp(t, 2.6, 3.3); $("t1e").style.opacity = lp(t, 3.2, 3.9); $("t1a").style.opacity = lp(t, 3.5, 4.2);
+  // S2 clock
+  const secs = Math.floor(lp(t, 6, 10.5) * 600);
+  $("clock2").textContent = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0");
+  $("clockbar").setAttribute("width", lp(t, 6, 10.5) * 520);
+  // S3
+  for (let i = 0; i < 4; i++) {
+    $("sn" + i).setAttribute("opacity", out(lp(t, 12.2 + i * .7, 12.8 + i * .7)));
+    document.querySelectorAll("#s3list .li")[i].style.opacity = out(lp(t, 12.4 + i * .7, 13 + i * .7));
+  }
+  [0, 1].forEach((k) => { const p = ((t - 11) * .5 + k * .5) % 1; const c = $("r" + (k + 1)); c.setAttribute("r", 120 + p * 260); c.setAttribute("stroke-opacity", .6 * (1 - p)); });
+  $("chip-pupil").setAttribute("r", 22 + Math.sin(t * 4) * 3);
+  // S4 speed line: steady 130 then crash at 21.6
+  const pts = [], tc = 21.6; let curV = 130;
+  for (let x = 0; x <= 780; x += 6) {
+    const tt = 18.6 + x / 780 * 4.6; if (tt > t) break;
+    let v = tt < tc ? 130 + Math.sin(tt * 3) * 4 : Math.max(0, 130 - (tt - tc) * 900);
+    curV = v; pts.push(`${x},${380 - v * 2.6}`);
+  }
+  $("spline").setAttribute("points", pts.join(" "));
+  const last = pts[pts.length - 1]; if (last) { const [x, y] = last.split(","); $("spdot").setAttribute("cx", x); $("spdot").setAttribute("cy", y); }
+  $("spd").textContent = Math.round(curV) + " كم/س";
+  $("flash4").style.opacity = t > tc ? .45 * (1 - lp(t, tc, tc + .5)) : 0;
+  const sh = t > tc && t < tc + .5 ? (1 - lp(t, tc, tc + .5)) * 18 : 0;
+  $("s4").style.transform += ` translate(${Math.sin(t * 90) * sh}px, ${Math.cos(t * 70) * sh}px)`;
+  $("crash4").style.opacity = out(lp(t, tc + .2, tc + .7));
+  // S5 camera
+  $("scan5").setAttribute("y", ((t - 24.5) * 300) % 740);
+  $("box5").setAttribute("opacity", lp(t, 25.4, 25.8)); $("lbl5").setAttribute("opacity", lp(t, 25.6, 26));
+  $("skel5").setAttribute("opacity", lp(t, 25.6, 26.1));
+  const drop = ease(lp(t, 26.2, 27.4));
+  $("head5").setAttribute("transform", `translate(${-drop * 28} ${drop * 60}) rotate(${-drop * 16} 440 320)`);
+  $("nose5").setAttribute("cx", 440 - drop * 40); $("nose5").setAttribute("cy", 330 + drop * 70);
+  $("neck5").setAttribute("x1", 440 - drop * 40); $("neck5").setAttribute("y1", 330 + drop * 70);
+  $("blood5").setAttribute("opacity", lp(t, 26.6, 27.6)); $("stain5").setAttribute("opacity", .85 * lp(t, 27, 28));
+  $("bbox5").setAttribute("opacity", lp(t, 27.8, 28.2));
+  document.querySelectorAll("#s5checks .c").forEach((c, i) => c.style.opacity = out(lp(t, 25.8 + i * 1.1, 26.3 + i * 1.1)));
+  // S6 response
+  document.querySelectorAll("#steps6 .step").forEach((s, i) => { const o = out(lp(t, 32.4 + i * .9, 32.9 + i * .9)); s.style.opacity = o; s.style.transform = `translateX(${(1 - o) * -40}px)`; });
+  const rp = ease(lp(t, 33.6, 38)); $("route6").style.strokeDashoffset = 1 - Math.min(1, lp(t, 33.2, 34));
+  const path = $("route6"), L = path.getTotalLength(), p = path.getPointAtLength(L * rp);
+  $("amb6").setAttribute("transform", `translate(${p.x} ${p.y})`);
+  $("eta6").textContent = Math.max(0, Math.ceil(9 * (1 - rp))) + " د";
+  $("pulse6").setAttribute("r", 30 + ((t * 1.5) % 1) * 40); $("pulse6").setAttribute("opacity", .4 * (1 - (t * 1.5) % 1));
+  $("arr6").style.opacity = lp(t, 38, 38.3);
+  // S7
+  document.querySelectorAll(".feat").forEach((f, i) => { const o = out(lp(t, 39.5 + i * .4, 40.1 + i * .4)); f.style.opacity = o; f.style.transform = `translateY(${(1 - o) * 60}px)`; });
+}
+window.setT = setT; window.DUR = DUR;
+setT(0);
+</script>
+</body></html>

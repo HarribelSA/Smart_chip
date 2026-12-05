@@ -1,0 +1,20 @@
+# Core
+numpy
+opencv-python<5          # OpenCV 5 removed the face detector used as a fallback
+pillow
+tensorflow               # injury model (MobileNetV2)
+fastapi
+uvicorn[standard]
+python-multipart         # file upload on the dashboard
+
+# Person + posture detection (YOLOv8-pose). Optional: without it the
+# camera falls back to OpenCV face detection (no posture analysis).
+ultralytics
+
+# Real hardware (optional)
+# pyserial
+# pynmea2                # GPS module
+# obd                    # OBD-II adapter (ELM327)
+
+# Tests
+pytest

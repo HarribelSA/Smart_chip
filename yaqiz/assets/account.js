@@ -73,8 +73,8 @@
     $("#dName").textContent = biz && u.company ? u.company : u.name.split(" ")[0];
     var dt = new Date(u.created);
     T($("#dSince"), "Member since " + dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), "عضو منذ " + dt.toLocaleDateString("ar-SA-u-nu-latn", { day: "numeric", month: "long", year: "numeric" }));
-    var o = $("#dOpen"); o.href = biz ? "../../dashboard/" : "../../app/"; T(o, biz ? "Open fleet dashboard →" : "Open driver app →", biz ? "افتح لوحة الأسطول ←" : "افتح تطبيق السائق ←");
-    T($("#pName"), biz ? "Fleet plan" : "Family plan", biz ? "اشتراك الأساطيل" : "اشتراك الأسرة");
+    var o = $("#dOpen"); o.href = biz ? "../../dashboard/" : "../../app/"; T(o, biz ? "Open fleet dashboard →" : "Open driver app →", biz ? "افتح لوحة الشركة ←" : "افتح تطبيق السائق ←");
+    T($("#pName"), biz ? "Fleet plan" : "Family plan", biz ? "اشتراك الشركات" : "اشتراك الأسرة");
     $("#pAmt").textContent = Y.num(biz ? FLEET * n : FAM);
     T($("#pPer"), biz ? "SAR / month for " + n + " vehicles" : "SAR / month", biz ? "ريال / شهرياً لـ " + n + " مركبة" : "ريال / شهرياً");
     $("#bizRow").style.display = biz ? "" : "none"; $("#dFleet").value = n;

@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YAQIZ · The smart car chip that never sleeps</title>
+<meta name="title-en" content="YAQIZ · The smart car chip that never sleeps">
+<meta name="title-ar" content="يَقِظ · الشريحة الذكية التي لا تنام">
+<meta name="description" content="YAQIZ is a smart in-car chip that detects crashes and injuries, calls 911 on its own, alerts on speeding, tracks a stolen car and explains faults.">
+<meta name="theme-color" content="#14121C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314121C'/%3E%3Cg fill='none' stroke='%23F0A42B' stroke-width='3.6' stroke-linecap='round'%3E%3Crect x='13' y='13' width='38' height='38' rx='11'/%3E%3Cpath d='M20 32 Q32 20 44 32 Q32 44 20 32 Z'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%231FA38A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<script>try{if(localStorage.getItem("yaqiz-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+<link rel="stylesheet" href="assets/yaqiz.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite">
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11" pathLength="1"/><path class="pins" pathLength="1" d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path class="eye" d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+  <div class="word" id="sp-word">YAQIZ</div>
+  <div class="tag" id="sp-tag"></div>
+  <div class="track"><i></i></div>
+</div>
+<div id="progress"></div>
+<a class="sr" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="" aria-label="YAQIZ"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#about" data-en="About" data-ar="من نحن">About</a>
+      <a href="#features" data-en="Features" data-ar="المزايا">Features</a>
+      <a href="#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+      <a href="#chip" data-en="The chip" data-ar="الشريحة">The chip</a>
+      <a href="#plans" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+      <a href="#business" data-en="Business" data-ar="للأعمال">Business</a>
+      <a href="#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="chip-btn lang-toggle" aria-label="Language">عربي</button>
+      <a class="chip-btn hide-m" href="account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+      <a class="btn pri hide-m" href="account/?signup=1" style="padding:9px 18px;font-size:14px" data-en="Get YAQIZ" data-ar="اشترك الآن">Get YAQIZ</a>
+      <button type="button" id="menuBtn" aria-expanded="false" data-al-en="Menu" data-al-ar="القائمة" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" aria-label="Menu">
+  <a href="#about" data-en="About" data-ar="من نحن">About</a>
+      <a href="#features" data-en="Features" data-ar="المزايا">Features</a>
+  <a href="#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+  <a href="#chip" data-en="The chip" data-ar="الشريحة">The chip</a>
+  <a href="#plans" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+  <a href="#business" data-en="Business" data-ar="للأعمال">Business</a>
+  <a href="#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+  <a href="account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+</div>
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="live rv"><i class="dot"></i><span data-en="Prototype live · pilot of 500 vehicles planned" data-ar="النموذج الأولي يعمل · تجربة على 500 مركبة قادمة">Prototype live · pilot of 500 vehicles planned</span></span>
+      <h1 class="rv d1"><span data-en="An eye that" data-ar="عينٌ لا تنام">An eye that</span> <span class="hl" data-en="never sleeps" data-ar="على الطريق">never sleeps</span> <span data-en="on the road" data-ar=""> on the road</span></h1>
+      <p class="lede rv d2" data-en="YAQIZ is a smart chip for your car. It detects a crash, reads the condition of everyone inside with its camera, and calls 911 with your location on its own. Every day it warns on speeding, tracks a stolen car and explains faults before they become accidents." data-ar="يَقِظ شريحة ذكية لسيارتك. تكشف الحادث، وتقرأ حالة كل من في السيارة بالكاميرا، وتتصل بالإسعاف 911 مع موقعك تلقائياً. وكل يوم تنبّهك على السرعة، وتتبع السيارة لو انسرقت، وتشرح الأعطال قبل ما تصير حادث.">YAQIZ is a smart chip for your car.</p>
+      <div class="cta rv d3">
+        <a class="btn pri" href="#plans"><span data-en="See plans" data-ar="شوف الاشتراكات">See plans</span><span class="arr">→</span></a>
+        <a class="btn ghost" href="#how"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-en="Watch a crash response" data-ar="شاهد الاستجابة للحادث">Watch a crash response</span></a>
+      </div>
+      <div class="trust rv d4">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span data-en="Plugs into the OBD port" data-ar="تركيب في منفذ OBD">Plugs into the OBD port</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span data-en="AI runs on the chip" data-ar="الذكاء يعمل داخل الشريحة">AI runs on the chip</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span data-en="Arabic first" data-ar="عربي أولاً">Arabic first</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg><span data-en="Made to order" data-ar="يُصنع حسب الطلب">Made to order</span></span>
+      </div>
+    </div>
+    <div class="stage rv d2" id="stage">
+      <div class="frame" id="frame">
+        <video id="v" src="../intro-en.mp4" poster="../intro-poster-en.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <button type="button" id="snd">Sound on</button>
+      </div>
+      <div class="float f1"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><span><b data-en="Crash detected" data-ar="تم رصد حادث">Crash detected</b><small data-en="Impact force over limit" data-ar="قوة صدمة فوق الحد">Impact force over limit</small></span></div>
+      <div class="float f2"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></span><span><b data-en="Calling 911" data-ar="جارٍ الاتصال بـ 911">Calling 911</b><small data-en="Location + severity sent" data-ar="أُرسل الموقع ودرجة الخطورة">Location + severity sent</small></span></div>
+      <div class="float f3"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><b data-en="Family notified" data-ar="تم إشعار الأسرة">Family notified</b><small data-en="Live location shared" data-ar="مشاركة الموقع المباشر">Live location shared</small></span></div>
+    </div>
+  </div>
+  <a href="#problem" class="scroll-hint" aria-label="Scroll"></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="Why YAQIZ" data-ar="ليش يَقِظ">Why YAQIZ</span>
+    <h2 class="h2 rv d1" data-en="Close to 12 lives are lost on our roads every day. Minutes decide the rest." data-ar="قرابة 12 روحاً تُفقد على طرقنا كل يوم، والدقائق الأولى تحسم الباقي.">Close to 12 lives are lost on our roads every day.</h2>
+    <div class="stats">
+      <div class="card stat rv"><div class="n em" data-count="4448">0</div><p data-en="road deaths in 2025, up from 4,113 in 2024" data-ar="وفاة بسبب الحوادث في 2025، ارتفاعاً من 4,113 في 2024">road deaths in 2025</p></div>
+      <div class="card stat rv d1"><div class="n" data-count="24290">0</div><p data-en="people injured in road crashes in 2025" data-ar="مصاباً في حوادث الطرق عام 2025">people injured in road crashes in 2025</p></div>
+      <div class="card stat rv d2"><div class="n" data-count="17805">0</div><p data-en="serious crashes reported, 37.5% outside cities" data-ar="حادثاً بليغاً، منها 37.5% خارج المدن">serious crashes reported</p></div>
+      <div class="card stat rv d3"><div class="n"><span data-count="16.7">0</span><span data-en="M" data-ar=" مليون">M</span></div><p data-en="registered vehicles on Saudi roads" data-ar="مركبة مسجلة وصالحة للسير">registered vehicles on Saudi roads</p></div>
+    </div>
+    <p class="src rv" data-en="Source: General Authority for Statistics (GASTAT), Land Transport Statistics 2025." data-ar="المصدر: الهيئة العامة للإحصاء، إحصاءات النقل البري 2025.">Source: GASTAT, Land Transport Statistics 2025.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-top">
+      <div>
+        <span class="eyebrow rv" data-en="About YAQIZ" data-ar="عن يَقِظ">About YAQIZ</span>
+        <h2 class="h2 rv d1" data-en="Born from one question: who calls for help when the driver can't?" data-ar="بدأت من سؤال واحد: مين يطلب المساعدة لو السائق ما يقدر؟">Born from one question</h2>
+      </div>
+      <div class="rv d2">
+        <p class="lede" style="margin-top:0" data-en="YAQIZ (Arabic for “vigilant”) is a Saudi smart chip that turns any car into one that can see, understand and ask for help. It joins crash sensors, a cabin camera with on-device AI, GPS and the car's own computer in one small device, so that in the first minutes after a crash help is already on its way, with the right information." data-ar="يَقِظ شريحة ذكية سعودية تحوّل أي سيارة إلى سيارة تشوف وتفهم وتطلب المساعدة. تجمع حساسات الحادث وكاميرا المقصورة بذكاء اصطناعي داخل الجهاز وGPS وكمبيوتر السيارة في جهاز صغير واحد، عشان في الدقائق الأولى بعد الحادث تكون المساعدة في الطريق ومعها المعلومة الصحيحة.">YAQIZ is a Saudi smart chip.</p>
+        <p class="lede" data-en="Every day it also does the quiet work: warning on speeding, guarding the car against theft and explaining faults before they turn into accidents." data-ar="وكل يوم يسوي الشغل الهادي: ينبّه على السرعة، ويحرس السيارة من السرقة، ويشرح الأعطال قبل ما تصير حوادث.">Every day it also does the quiet work.</p>
+      </div>
+    </div>
+    <div class="vm">
+      <article class="card vm-card rv">
+        <div class="vm-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <span class="vm-k" data-en="Our vision" data-ar="رؤيتنا">Our vision</span>
+        <p class="vm-t" data-en="Roads where no one is left alone after a crash: every car in the Kingdom with an eye that never sleeps." data-ar="طرق ما يُترك فيها أحد وحيداً بعد الحادث: كل سيارة في المملكة معها عين لا تنام.">Roads where no one is left alone after a crash.</p>
+      </article>
+      <article class="card vm-card rv d1">
+        <div class="vm-ic" style="color:var(--jade)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div>
+        <span class="vm-k" data-en="Our mission" data-ar="رسالتنا">Our mission</span>
+        <p class="vm-t" data-en="To shorten the time between a crash and help, by building an affordable Arabic-first chip that detects, understands and calls for help on its own, while respecting the privacy of everyone in the car." data-ar="نقصّر الوقت بين الحادث والمساعدة، ببناء شريحة عربية أولاً وبسعر في المتناول، تكشف وتفهم وتطلب المساعدة بنفسها، مع احترام خصوصية كل من في السيارة.">To shorten the time between a crash and help.</p>
+      </article>
+    </div>
+    <h3 class="rv" style="font-size:22px;font-weight:500;margin:56px 0 0" data-en="Our values" data-ar="قيمنا">Our values</h3>
+    <div class="values">
+      <div class="val rv"><b data-en="Vigilance" data-ar="اليقظة">Vigilance</b><span data-en="Always watching, so you don't have to." data-ar="نراقب دائماً، عشان ما تحتاج أنت.">Always watching.</span></div>
+      <div class="val rv d1"><b data-en="Speed" data-ar="السرعة">Speed</b><span data-en="Seconds matter more than anything else." data-ar="الثواني أهم من أي شي.">Seconds matter.</span></div>
+      <div class="val rv d2"><b data-en="Privacy" data-ar="الخصوصية">Privacy</b><span data-en="Analysed in the car, shared only when needed." data-ar="تحليل داخل السيارة، ومشاركة عند الحاجة فقط.">Analysed in the car.</span></div>
+      <div class="val rv d3"><b data-en="Honesty" data-ar="الصدق">Honesty</b><span data-en="Real numbers, clear prices, no exaggeration." data-ar="أرقام حقيقية، أسعار واضحة، بدون مبالغة.">Real numbers.</span></div>
+      <div class="val rv d4"><b data-en="Made here" data-ar="صُنع هنا">Made here</b><span data-en="Built in Saudi Arabia, in Arabic, for our roads." data-ar="مبني في السعودية، بالعربي، لطرقنا.">Built in Saudi Arabia.</span></div>
+    </div>
+    <div class="timeline rv">
+      <div class="tl done"><i></i><b data-en="Prototype" data-ar="النموذج الأولي">Prototype</b><span data-en="Working today: crash simulation, cabin AI, app and dashboard" data-ar="يعمل اليوم: محاكاة الحادث، ذكاء المقصورة، التطبيق ولوحة التحكم">Working today</span></div>
+      <div class="tl now"><i></i><b data-en="Integrated device" data-ar="الجهاز المتكامل">Integrated device</b><span data-en="From prototype to one finished chip" data-ar="من النموذج الأولي إلى شريحة واحدة مكتملة">From prototype to one chip</span></div>
+      <div class="tl"><i></i><b data-en="Pilot · 500 vehicles" data-ar="التجربة · 500 مركبة">Pilot · 500 vehicles</b><span data-en="With a fleet partner, measuring real accuracy" data-ar="مع شريك أسطول، وقياس الدقة الحقيقية">With a fleet partner</span></div>
+      <div class="tl"><i></i><b data-en="Launch" data-ar="الإطلاق">Launch</b><span data-en="Families, fleets and insurers" data-ar="للأسر والأساطيل وشركات التأمين">Families, fleets, insurers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="Features" data-ar="المزايا">Features</span>
+    <h2 class="h2 rv d1" data-en="One chip that watches, understands and acts" data-ar="شريحة وحدة تراقب، تفهم، وتتصرف">One chip that watches, understands and acts</h2>
+    <div class="feats">
+      <article class="card feat big rv">
+        <div>
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+          <h3 data-en="Instant crash detection" data-ar="كشف الحادث لحظياً">Instant crash detection</h3>
+          <p data-en="An accelerometer and gyroscope tell a real impact or rollover apart from a speed bump. The moment it happens, an incident file opens with time, force and location." data-ar="حساس تسارع وجيروسكوب يميّز الصدمة الحقيقية أو الانقلاب عن المطبات. لحظة وقوعه يُفتح ملف الحادث بالوقت والقوة والموقع.">An accelerometer and gyroscope tell a real impact apart from a speed bump.</p>
+          <span class="k" data-en="Works without coverage: stores and sends once the network is back" data-ar="يعمل بدون تغطية: يخزّن ويرسل فور عودة الشبكة">Works without coverage</span>
+        </div>
+        <div class="radar" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="#F0A42B" stroke-width="3" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><i style="top:22%;left:68%"></i><i style="top:70%;left:24%;animation-delay:1.2s"></i><i style="top:76%;left:72%;animation-delay:2.3s"></i></div>
+      </article>
+      <article class="card feat rv d1">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3 data-en="Injury assessment by camera" data-ar="تقييم الإصابة بالكاميرا">Injury assessment by camera</h3>
+        <p data-en="Cabin AI counts passengers and reads movement, consciousness and signs of bleeding, then sorts each person by urgency for the paramedics." data-ar="ذكاء المقصورة يعد الركاب ويقرأ الحركة والوعي وعلامات النزيف، ويرتّب كل شخص حسب الأولوية للمسعفين.">Cabin AI counts passengers and reads movement, consciousness and bleeding.</p>
+      </article>
+      <article class="card feat rv d2">
+        <div class="ico" style="color:var(--ember)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></div>
+        <h3 data-en="Calls 911 on its own" data-ar="يتصل بـ 911 تلقائياً">Calls 911 on its own</h3>
+        <p data-en="If the driver does not answer “Are you OK?”, YAQIZ calls 911 and sends the exact location, number of people and severity." data-ar="لو ما ردّ السائق على «هل أنت بخير؟» يتصل يَقِظ بـ 911 ويرسل الموقع الدقيق وعدد الركاب ودرجة الخطورة.">If the driver does not answer, YAQIZ calls 911.</p>
+      </article>
+      <article class="card feat rv d1">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1117.4 0"/></svg></div>
+        <h3 data-en="Speeding alerts" data-ar="تنبيه مخالفات السرعة">Speeding alerts</h3>
+        <p data-en="An instant alert to the driver, and a documented log for families and fleets." data-ar="تنبيه فوري للسائق، وسجل موثّق للأسر والأساطيل.">An instant alert to the driver, and a documented log.</p>
+      </article>
+      <article class="card feat rv d2">
+        <div class="ico" style="color:var(--jade)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3 data-en="Stolen car tracking" data-ar="تتبع السيارة المفقودة">Stolen car tracking</h3>
+        <p data-en="Live location, a geofence, and an alert the moment the car moves without you." data-ar="موقع مباشر، ونطاق جغرافي، وتنبيه لحظة تحرك السيارة بدونك.">Live location, a geofence, and an alert.</p>
+      </article>
+      <article class="card feat rv d3">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3 data-en="Fault diagnosis in plain Arabic" data-ar="تشخيص الأعطال بالعربي">Fault diagnosis in plain Arabic</h3>
+        <p data-en="Reads OBD-II codes from the car computer and explains them clearly, before a fault turns into a crash." data-ar="يقرأ رموز OBD-II من كمبيوتر السيارة ويشرحها بوضوح، قبل ما يتحول العطل لحادث.">Reads OBD-II codes and explains them clearly.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="How it works" data-ar="كيف تعمل">How it works</span>
+    <h2 class="h2 rv d1" data-en="From impact to ambulance, without anyone lifting a finger" data-ar="من الصدمة إلى الإسعاف، بدون ما يتدخل أحد">From impact to ambulance</h2>
+    <p class="lede rv d2" data-en="Press the button to play a crash and watch what YAQIZ does, step by step." data-ar="اضغط الزر لتشغيل حادث تجريبي وشوف وش يسوي يَقِظ خطوة بخطوة.">Press the button to play a crash.</p>
+    <div class="sim">
+      <div class="road rv" id="road">
+        <div class="edge" style="top:40%"></div><div class="edge" style="top:76%"></div>
+        <div class="lane"></div>
+        <div class="flash"></div>
+        <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
+        <svg class="car" viewBox="0 0 150 60" aria-hidden="true"><path d="M8 40 L14 26 Q18 20 28 19 L52 18 Q60 8 78 7 L100 7 Q114 8 122 18 L136 22 Q144 24 144 32 L144 40 Z" fill="#F4EFE6"/><path d="M58 18 Q64 11 78 10 L88 10 L88 18 Z M92 10 L100 10 Q110 11 116 18 L92 18 Z" fill="#14121C" opacity=".85"/><rect x="66" y="26" width="18" height="12" rx="3" fill="none" stroke="#F0A42B" stroke-width="2"/><circle cx="75" cy="32" r="2" fill="#1FA38A"/><circle cx="36" cy="42" r="10" fill="#14121C" stroke="#8E86A6" stroke-width="3"/><circle cx="118" cy="42" r="10" fill="#14121C" stroke="#8E86A6" stroke-width="3"/></svg>
+        <svg class="amb" viewBox="0 0 120 56" aria-hidden="true"><rect x="6" y="10" width="76" height="34" rx="5" fill="#F4EFE6"/><path d="M82 18 L104 18 L114 32 L114 44 L82 44 Z" fill="#F4EFE6"/><path d="M88 22 L102 22 L109 32 L88 32Z" fill="#14121C" opacity=".8"/><path d="M38 20v16M30 28h16" stroke="#E0553A" stroke-width="5"/><rect class="siren" x="40" y="4" width="12" height="6" rx="2" fill="#E0553A"/><circle cx="26" cy="46" r="8" fill="#14121C" stroke="#8E86A6" stroke-width="3"/><circle cx="96" cy="46" r="8" fill="#14121C" stroke="#8E86A6" stroke-width="3"/></svg>
+        <div class="hud"><div><span data-en="Speed" data-ar="السرعة">Speed</span><b id="hSpeed">92</b></div><div><span data-en="Impact force" data-ar="قوة الصدمة">Impact force</span><b id="hG">0.2 g</b></div><div><span data-en="Status" data-ar="الحالة">Status</span><b id="hSt" style="color:var(--jade)" data-en="Normal" data-ar="طبيعي">Normal</b></div></div>
+        <div class="bar">
+          <button type="button" class="btn pri" id="simBtn"><span data-en="Simulate a crash" data-ar="محاكاة حادث">Simulate a crash</span></button>
+          <div class="okq" id="okq"><span data-en="Are you OK?" data-ar="هل أنت بخير؟">Are you OK?</span> <b id="okN">10</b> <button type="button" class="chip-btn" id="okBtn" data-en="I'm OK, cancel" data-ar="أنا بخير، إلغاء">I'm OK, cancel</button></div>
+        </div>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step"><span class="no">1</span><div><b data-en="Impact" data-ar="الصدمة">Impact</b><span data-en="A force above the normal limit is detected and the incident file opens." data-ar="قوة تتجاوز الحد المعتاد تُرصد ويُفتح ملف الحادث.">A force above the normal limit is detected.</span></div></div>
+        <div class="step"><span class="no">2</span><div><b data-en="Camera reading" data-ar="قراءة الكاميرا">Camera reading</b><span data-en="Number of passengers, movement, consciousness, possible bleeding." data-ar="عدد الركاب، الحركة، الوعي، احتمال النزيف.">Number of passengers, movement, consciousness.</span></div></div>
+        <div class="step"><span class="no">3</span><div><b data-en="“Are you OK?”" data-ar="«هل أنت بخير؟»">“Are you OK?”</b><span data-en="A voice prompt to the driver, who can cancel with one tap." data-ar="تنبيه صوتي للسائق، ويقدر يلغي البلاغ بلمسة.">A voice prompt to the driver.</span></div></div>
+        <div class="step"><span class="no">4</span><div><b data-en="Call 911" data-ar="الاتصال بـ 911">Call 911</b><span data-en="Exact location and severity reach the ambulance." data-ar="الموقع الدقيق ومستوى الخطورة يوصلون للإسعاف.">Exact location and severity reach the ambulance.</span></div></div>
+        <div class="step"><span class="no">5</span><div><b data-en="Notify everyone" data-ar="إشعار الجميع">Notify everyone</b><span data-en="Family, insurer and fleet on the app and the dashboard." data-ar="الأسرة والتأمين والأسطول على التطبيق ولوحة التحكم.">Family, insurer and fleet.</span></div></div>
+      </div>
+    </div>
+    <div class="layers">
+      <div class="card layer rv"><div class="num">01</div><h4 data-en="Sensors" data-ar="الحساسات">Sensors</h4><p data-en="Accelerometer, gyroscope, cabin camera, GPS and the car computer via OBD." data-ar="تسارع وجيروسكوب وكاميرا داخلية وGPS وقراءة كمبيوتر السيارة عبر OBD.">Accelerometer, gyroscope, camera, GPS, OBD.</p></div>
+      <div class="card layer rv d1"><div class="num">02</div><h4 data-en="AI on the chip" data-ar="ذكاء على الشريحة">AI on the chip</h4><p data-en="Light models analyse the impact and each passenger on the device, without waiting for the internet." data-ar="نماذج خفيفة تحلل الصدمة وحالة الراكب داخل الجهاز دون انتظار الإنترنت.">Light models run on the device.</p></div>
+      <div class="card layer rv d2"><div class="num">03</div><h4 data-en="Cloud" data-ar="السحابة">Cloud</h4><p data-en="A 4G link sends the location, the report and a camera frame, only when a crash happens." data-ar="اتصال 4G يرسل الموقع والتقرير ولقطة من الكاميرا عند وقوع الحادث فقط.">4G sends the report only on a crash.</p></div>
+      <div class="card layer rv d3"><div class="num">04</div><h4 data-en="Response" data-ar="الاستجابة">Response</h4><p data-en="911, the family, the insurer and the fleet dashboard, at the same moment." data-ar="الإسعاف 911 والأسرة وشركة التأمين ولوحة الأسطول في نفس اللحظة.">911, family, insurer, fleet.</p></div>
+    </div>
+    <div class="privacy rv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-en="Privacy first: images are analysed inside the device and are only sent when a crash happens." data-ar="الخصوصية أولاً: الصور تُحلَّل داخل الجهاز ولا تُرسل إلا عند الحادث.">Privacy first.</span></div>
+  </div>
+</section>
+
+<!-- CHIP -->
+<section id="chip">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="The chip" data-ar="الشريحة">The chip</span>
+    <h2 class="h2 rv d1" data-en="What is inside YAQIZ" data-ar="وش داخل يَقِظ">What is inside YAQIZ</h2>
+    <p class="lede rv d2" data-en="Tap a part to see what it does. It installs in any car through the OBD port, in minutes." data-ar="اضغط على أي قطعة تشوف وش دورها. تُركّب في أي سيارة عبر منفذ OBD خلال دقائق.">Tap a part to see what it does.</p>
+    <div class="chipzone">
+      <div class="chipviz rv" id="chipviz">
+        <svg class="board" viewBox="0 0 400 400" aria-hidden="true">
+          <g id="pins"></g>
+          <rect x="60" y="60" width="280" height="280" rx="70" fill="#17141F" stroke="#F0A42B" stroke-width="5"/>
+          <path class="trace" d="M120 130 H200 V200 M280 130 H200 M120 270 H200 V200 M280 270 H200"/>
+          <path class="pulse" d="M120 130 H200 V200 H280 V270 H120 Z"/>
+          <g class="comp" data-k="ai" transform="translate(150 165)"><rect width="100" height="70" rx="14"/><path d="M30 35 Q50 15 70 35 Q50 55 30 35Z" fill="none" stroke="#F0A42B" stroke-width="3"/><circle id="eye" cx="50" cy="35" r="7" fill="#1FA38A"/></g>
+          <g class="comp" data-k="lte" transform="translate(85 95)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">4G</text></g>
+          <g class="comp" data-k="obd" transform="translate(241 95)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">OBD</text></g>
+          <g class="comp" data-k="gps" transform="translate(85 257)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">GPS</text></g>
+          <g class="comp" data-k="imu" transform="translate(241 257)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">IMU</text></g>
+          <g class="comp" data-k="cam" transform="translate(170 250)"><rect width="60" height="40" rx="20"/><circle cx="30" cy="20" r="9" fill="none" stroke="#8E86A6" stroke-width="2.5"/></g>
+          <g class="comp" data-k="sim" transform="translate(178 104)"><rect width="44" height="34" rx="6"/><text x="22" y="22" text-anchor="middle">SIM</text></g>
+        </svg>
+      </div>
+      <div class="speclist rv d1" id="specs"></div>
+    </div>
+
+    <div class="mto card rv">
+      <div class="mto-head"><span class="mto-badge" data-en="Made to order" data-ar="يُصنع حسب الطلب">Made to order</span><h3 data-en="Every YAQIZ device is built for you after you order it" data-ar="كل جهاز يَقِظ يُصنع لك بعد ما تطلبه">Every YAQIZ device is built for you after you order it</h3><p data-en="We don't keep stock. Each chip is assembled, set up for your car and tested once your order is confirmed, so you get a device made for your vehicle, not one from a shelf." data-ar="ما عندنا مخزون جاهز. كل شريحة تُجمَّع وتُضبط على سيارتك وتُختبر بعد تأكيد طلبك، فيوصلك جهاز مصنوع لمركبتك، مو من الرف.">We don't keep stock.</p></div>
+      <ol class="mto-steps">
+        <li><i>1</i><b data-en="You order" data-ar="تطلب">You order</b><span data-en="Choose your plan and reserve your device" data-ar="تختار اشتراكك وتحجز جهازك">Choose your plan and reserve</span></li>
+        <li><i>2</i><b data-en="We build it" data-ar="نصنعه">We build it</b><span data-en="Assembled for your order" data-ar="يُجمَّع خصيصاً لطلبك">Assembled for your order</span></li>
+        <li><i>3</i><b data-en="Set up & tested" data-ar="ضبط واختبار">Set up & tested</b><span data-en="Configured for your car and checked" data-ar="يُضبط على سيارتك ويُفحص">Configured and checked</span></li>
+        <li><i>4</i><b data-en="Installed" data-ar="التركيب">Installed</b><span data-en="In minutes, through the OBD port" data-ar="خلال دقائق عبر منفذ OBD">In minutes via OBD</span></li>
+      </ol>
+    </div>
+
+    <h3 class="h2 rv" style="font-size:clamp(24px,3vw,34px);margin-top:80px" data-en="Chip editions" data-ar="أنواع الشريحة">Chip editions</h3>
+    <div class="models">
+      <article class="card model featured rv">
+        <span class="badge" data-en="Made to order" data-ar="تُصنع حسب الطلب">Made to order</span>
+        <h3 data-en="YAQIZ Family" data-ar="يَقِظ للأفراد">YAQIZ Family</h3>
+        <div class="price">499 <small data-en="SAR device, once" data-ar="ريال للجهاز، مرة واحدة">SAR device, once</small></div>
+        <ul>
+          <li data-en="Full chip: camera, crash sensors, GPS, 4G, OBD" data-ar="الشريحة كاملة: كاميرا، حساسات الحادث، GPS، 4G، OBD">Full chip</li>
+          <li data-en="Driver and family app" data-ar="تطبيق السائق والأسرة">Driver and family app</li>
+          <li data-en="Works with the 30 SAR/month family plan" data-ar="مع اشتراك الأسرة 30 ريال شهرياً">Works with the family plan</li>
+        </ul>
+      </article>
+      <article class="card model rv d1">
+        <span class="badge" data-en="Made to order · for companies" data-ar="تُصنع حسب الطلب · للشركات">Made to order · for companies</span>
+        <h3 data-en="YAQIZ Fleet" data-ar="يَقِظ للأساطيل">YAQIZ Fleet</h3>
+        <div class="price">499 <small data-en="SAR per vehicle, once" data-ar="ريال لكل مركبة، مرة واحدة">SAR per vehicle, once</small></div>
+        <ul>
+          <li data-en="Same chip in every vehicle, built for your fleet order" data-ar="نفس الشريحة في كل مركبة، تُصنع حسب طلب أسطولك">Same chip in every vehicle</li>
+          <li data-en="Fleet dashboard, incidents, claims and violations" data-ar="لوحة الأسطول: الحوادث والمطالبات والمخالفات">Fleet dashboard</li>
+          <li data-en="Works with the 120 SAR/vehicle/month fleet plan" data-ar="مع اشتراك الأساطيل 120 ريال للمركبة شهرياً">Works with the fleet plan</li>
+        </ul>
+      </article>
+      <article class="card model rv d2">
+        <span class="badge plan" data-en="Planned · not priced yet" data-ar="مخطط لها · السعر لم يحدد">Planned · not priced yet</span>
+        <h3 data-en="YAQIZ Lite" data-ar="يَقِظ لايت">YAQIZ Lite</h3>
+        <div class="price" style="font-size:22px;color:var(--muted)" data-en="Coming later" data-ar="لاحقاً">Coming later</div>
+        <ul>
+          <li data-en="Crash detection, GPS tracking, OBD faults" data-ar="كشف الحادث، تتبع GPS، أعطال OBD">Crash detection, GPS, OBD</li>
+          <li class="no" data-en="No cabin camera or injury assessment" data-ar="بدون كاميرا المقصورة أو تقييم الإصابة">No cabin camera</li>
+          <li data-en="A roadmap idea, shown here for transparency" data-ar="فكرة ضمن خطة التطوير، معروضة هنا للشفافية">A roadmap idea</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section id="plans">
+  <div class="wrap center">
+    <span class="eyebrow rv" data-en="Plans" data-ar="الاشتراكات">Plans</span>
+    <h2 class="h2 rv d1" data-en="Simple pricing, for you or your whole fleet" data-ar="أسعار واضحة، لك أو لأسطولك كامل">Simple pricing</h2>
+    <p class="lede rv d2" data-en="One device price, and one monthly subscription. Priced at the level of tracking services Saudi customers already pay for, with crash and injury response on top." data-ar="سعر جهاز واحد واشتراك شهري واحد. بنفس مستوى خدمات التتبع اللي يدفعها العميل السعودي اليوم، ومعها كشف الحادث والإصابة والاستجابة.">One device price, one subscription.</p>
+    <div class="seg rv d3" id="seg" role="tablist"><span class="pill"></span><button type="button" role="tab" class="on" data-p="ind" data-en="Individuals" data-ar="أفراد">Individuals</button><button type="button" role="tab" data-p="biz" data-en="Business" data-ar="أعمال">Business</button></div>
+    <div class="panes">
+      <div class="pane on" data-p="ind">
+        <div class="pricing">
+          <article class="card price-card">
+            <h3 data-en="YAQIZ device" data-ar="جهاز يَقِظ">YAQIZ device</h3>
+            <div class="amt">499 <small data-en="SAR" data-ar="ريال">SAR</small></div>
+            <div class="per" data-en="one-time, per car · made to order" data-ar="مرة واحدة لكل سيارة · يُصنع حسب الطلب">one-time, per car · made to order</div>
+            <ul><li data-en="The full chip with camera" data-ar="الشريحة كاملة مع الكاميرا">The full chip with camera</li><li data-en="Plugs into the OBD port" data-ar="تركيب في منفذ OBD">Plugs into the OBD port</li><li data-en="10-year connectivity SIM inside" data-ar="شريحة اتصال لعشر سنوات بالداخل">10-year connectivity SIM inside</li></ul>
+            <a class="btn" href="account/?signup=1&plan=family" data-en="Order your device" data-ar="اطلب جهازك">Order your device</a>
+          </article>
+          <article class="card price-card pop">
+            <span class="ribbon" data-en="Most chosen" data-ar="الأنسب">Most chosen</span>
+            <h3 data-en="Family plan" data-ar="اشتراك الأسرة">Family plan</h3>
+            <div class="amt">30 <small data-en="SAR / month" data-ar="ريال / شهرياً">SAR / month</small></div>
+            <div class="per" data-en="360 SAR a year" data-ar="360 ريال في السنة">360 SAR a year</div>
+            <ul><li data-en="Automatic 911 call with location" data-ar="اتصال تلقائي بـ 911 مع الموقع">Automatic 911 call</li><li data-en="Injury assessment by camera" data-ar="تقييم الإصابة بالكاميرا">Injury assessment</li><li data-en="Family alerts and live location" data-ar="تنبيهات الأسرة والموقع المباشر">Family alerts</li><li data-en="Speeding alerts and trip log" data-ar="تنبيه السرعة وسجل الرحلات">Speeding alerts</li><li data-en="Stolen car tracking and geofence" data-ar="تتبع السيارة والنطاق الجغرافي">Stolen car tracking</li><li data-en="Faults explained in Arabic" data-ar="شرح الأعطال بالعربي">Faults explained</li></ul>
+            <a class="btn pri" href="account/?signup=1&plan=family"><span data-en="Start the family plan" data-ar="ابدأ اشتراك الأسرة">Start the family plan</span><span class="arr">→</span></a>
+          </article>
+          <article class="card price-card">
+            <h3 data-en="Insurance discount" data-ar="خصم التأمين">Insurance discount</h3>
+            <div class="amt" style="font-size:30px" data-en="Coming" data-ar="قريباً">Coming</div>
+            <div class="per" data-en="with partner insurers" data-ar="مع شركات التأمين الشريكة">with partner insurers</div>
+            <ul><li data-en="Documented safe driving can lower your premium" data-ar="القيادة الموثّقة ممكن تخفض قسط تأمينك">Safe driving can lower your premium</li><li data-en="Claim file built automatically after a crash" data-ar="ملف المطالبة يُبنى تلقائياً بعد الحادث">Claim file built automatically</li><li data-en="Terms by negotiation with each insurer" data-ar="الشروط بالتفاوض مع كل شركة">Terms by negotiation</li></ul>
+            <a class="btn ghost" href="#contact" data-en="Tell me when it's ready" data-ar="بلغني لما يجهز">Tell me when it's ready</a>
+          </article>
+        </div>
+      </div>
+      <div class="pane" data-p="biz">
+        <div class="pricing">
+          <article class="card price-card pop">
+            <span class="ribbon" data-en="For fleets" data-ar="للأساطيل">For fleets</span>
+            <h3 data-en="Fleet plan" data-ar="اشتراك الأساطيل">Fleet plan</h3>
+            <div class="amt">120 <small data-en="SAR / vehicle / month" data-ar="ريال / مركبة / شهرياً">SAR / vehicle / month</small></div>
+            <div class="per" data-en="1,440 SAR per vehicle a year" data-ar="1,440 ريال للمركبة في السنة">1,440 SAR per vehicle a year</div>
+            <ul><li data-en="Devices made to order for your fleet size" data-ar="الأجهزة تُصنع حسب الطلب بعدد مركبات أسطولك">Devices made to order</li><li data-en="Everything in the family plan, per vehicle" data-ar="كل مزايا اشتراك الأسرة لكل مركبة">Everything in the family plan</li><li data-en="Fleet dashboard and operations room" data-ar="لوحة الأسطول وغرفة العمليات">Fleet dashboard</li><li data-en="Incidents, claims and violations reports" data-ar="تقارير الحوادث والمطالبات والمخالفات">Reports</li><li data-en="Driver behaviour and speeding log" data-ar="سلوك السائقين وسجل السرعة">Driver behaviour</li><li data-en="Predictive fault alerts" data-ar="تنبيهات الأعطال المبكرة">Predictive fault alerts</li></ul>
+            <a class="btn pri" href="account/?signup=1&type=business&plan=fleet"><span data-en="Create a business account" data-ar="أنشئ حساب أعمال">Create a business account</span><span class="arr">→</span></a>
+          </article>
+          <article class="card price-card" style="grid-column:span 2">
+            <h3 data-en="Fleet cost calculator" data-ar="حاسبة تكلفة الأسطول">Fleet cost calculator</h3>
+            <div class="calc">
+              <div>
+                <label for="fleetN" style="color:var(--muted);font-size:14px" data-en="Number of vehicles" data-ar="عدد المركبات">Number of vehicles</label>
+                <div class="vn" id="fleetV">25</div>
+                <input type="range" id="fleetN" min="1" max="500" value="25">
+              </div>
+              <div class="out">
+                <div><b id="cDev">0</b><span data-en="SAR devices, once" data-ar="ريال أجهزة، مرة واحدة">SAR devices, once</span></div>
+                <div><b id="cMon">0</b><span data-en="SAR per month" data-ar="ريال شهرياً">SAR per month</span></div>
+                <div><b id="cYr">0</b><span data-en="SAR first year" data-ar="ريال السنة الأولى">SAR first year</span></div>
+              </div>
+            </div>
+            <p style="color:var(--muted);font-size:13px;margin:14px 0 0" data-en="Straight arithmetic: vehicles × 499 SAR device, plus vehicles × 120 SAR each month. Larger fleets and insurers: terms by negotiation." data-ar="حساب مباشر: عدد المركبات × 499 ريال للجهاز، وعدد المركبات × 120 ريال شهرياً. الأساطيل الكبيرة وشركات التأمين: بالتفاوض.">Straight arithmetic.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+    <p class="fine" data-en="Proposed prices, in Saudi riyals, to be tested with our first customers. No payment is taken on this site yet." data-ar="الأسعار مقترحة بالريال السعودي وتُختبر مع أول العملاء. لا يتم أي دفع في الموقع حالياً.">Proposed prices.</p>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section id="business">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="For business" data-ar="للأعمال">For business</span>
+    <h2 class="h2 rv d1" data-en="Built for fleets and insurers, not only for drivers" data-ar="مصمم للأساطيل وشركات التأمين، مو بس للسائقين">Built for fleets and insurers</h2>
+    <p class="lede rv d2" data-en="One contract covers hundreds of vehicles. Every incident, claim and violation lands in one dashboard." data-ar="عقد واحد يغطي مئات المركبات، وكل حادث ومطالبة ومخالفة توصل للوحة وحدة.">One contract covers hundreds of vehicles.</p>
+    <div class="aud">
+      <article class="card rv">
+        <div class="mini" aria-hidden="true"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:92%"></i><i style="--h:74%"></i></div>
+        <h3 data-en="Fleets & logistics" data-ar="الأساطيل والنقل">Fleets & logistics</h3>
+        <p data-en="Live map of every vehicle, incident alerts, driver behaviour and fault prediction, in one place." data-ar="خريطة مباشرة لكل مركبة، تنبيهات الحوادث، سلوك السائقين، وتوقع الأعطال في مكان واحد.">Live map, incident alerts, driver behaviour.</p>
+        <a href="../dashboard/"><span data-en="Open the fleet dashboard" data-ar="افتح لوحة الأسطول">Open the fleet dashboard</span> →</a>
+      </article>
+      <article class="card rv d1">
+        <div class="mini doc" aria-hidden="true"><i class="k" style="--w:40%"></i><i style="--w:90%"></i><i style="--w:75%"></i><i style="--w:85%"></i><i class="k" style="--w:30%"></i></div>
+        <h3 data-en="Insurers" data-ar="شركات التأمين">Insurers</h3>
+        <p data-en="A claim file built at the moment of the crash: force, location, damage estimate and a camera frame." data-ar="ملف مطالبة يُبنى لحظة الحادث: القوة، الموقع، تقدير الضرر، ولقطة من الكاميرا.">A claim file built at the moment of the crash.</p>
+        <a href="../site/"><span data-en="See a live incident report" data-ar="شوف تقرير حادث مباشر">See a live incident report</span> →</a>
+      </article>
+      <article class="card rv d2">
+        <div class="mini map" aria-hidden="true"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 90 H300 M0 40 H300 M60 0 V120 M180 0 V120" stroke="#2E2A3A" stroke-width="6"/><path class="path" d="M20 90 H60 V40 H180 V90 H270"/><circle cx="270" cy="90" r="6" fill="#1FA38A"/></svg></div>
+        <h3 data-en="Rental & leasing" data-ar="التأجير">Rental & leasing</h3>
+        <p data-en="Know where every car is, get an alert if one leaves its zone, and keep a documented record of each rental." data-ar="اعرف وين كل سيارة، وتنبيه لو طلعت من نطاقها، وسجل موثّق لكل تأجير.">Know where every car is.</p>
+        <a href="account/?signup=1&type=business&plan=fleet"><span data-en="Talk to us" data-ar="تواصل معنا">Talk to us</span> →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DEMOS -->
+<section id="demos">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="Try it now" data-ar="جرّبها الحين">Try it now</span>
+    <h2 class="h2 rv d1" data-en="The working prototype, in your browser" data-ar="النموذج الأولي يعمل، في متصفحك">The working prototype, in your browser</h2>
+    <div class="demos">
+      <a class="card demo rv" href="../site/"><span class="ic" style="color:var(--saffron)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><b data-en="Live demo" data-ar="العرض المباشر">Live demo</b><span data-en="AI cabin camera and crash scenarios" data-ar="كاميرا المقصورة بالذكاء الاصطناعي وسيناريوهات الحوادث">AI cabin camera and crash scenarios</span><span class="go" data-en="Open →" data-ar="افتح ←">Open →</span></a>
+      <a class="card demo rv d1" href="../app/"><span class="ic" style="color:var(--saffron)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><b data-en="Driver app" data-ar="تطبيق السائق">Driver app</b><span data-en="Car health, trips, safety, insurance" data-ar="صحة المركبة، الرحلات، السلامة، التأمين">Car health, trips, safety, insurance</span><span class="go" data-en="Open →" data-ar="افتح ←">Open →</span></a>
+      <a class="card demo rv d2" href="../dashboard/"><span class="ic" style="color:var(--jade)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><b data-en="Company dashboard" data-ar="داشبورد الشركات">Company dashboard</b><span data-en="Fleet incidents, claims and violations" data-ar="حوادث الأسطول والمطالبات والمخالفات">Fleet incidents, claims and violations</span><span class="go" data-en="Open →" data-ar="افتح ←">Open →</span></a>
+      <a class="card demo rv d3" href="../site/#ops"><span class="ic" style="color:var(--ember)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><b data-en="Operations room" data-ar="غرفة العمليات">Operations room</b><span data-en="Live incident log from the chip" data-ar="سجل الحوادث المباشر من الشريحة">Live incident log from the chip</span><span class="go" data-en="Open →" data-ar="افتح ←">Open →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow rv" data-en="Questions" data-ar="أسئلة">Questions</span><h2 class="h2 rv d1" data-en="Frequently asked" data-ar="الأسئلة الشائعة">Frequently asked</h2></div>
+    <div class="faq rv d2">
+      <details><summary data-en="Does it work in any car?" data-ar="هل تشتغل في أي سيارة؟">Does it work in any car?</summary><p data-en="YAQIZ plugs into the OBD-II port, which is standard in modern cars. Installation takes minutes." data-ar="يَقِظ يتركّب في منفذ OBD-II الموجود في السيارات الحديثة، والتركيب ياخذ دقائق.">Plugs into OBD-II.</p></details>
+      <details><summary data-en="Is the camera recording me all the time?" data-ar="هل الكاميرا تسجّل علي طول الوقت؟">Is the camera recording me all the time?</summary><p data-en="No. Images are analysed inside the device and nothing leaves the car unless a crash happens." data-ar="لا. الصور تُحلَّل داخل الجهاز، وما يطلع شي من السيارة إلا عند وقوع حادث.">No.</p></details>
+      <details><summary data-en="What if there is no network coverage?" data-ar="وش يصير لو ما فيه تغطية؟">What if there is no network coverage?</summary><p data-en="The chip keeps detecting and stores the incident, then sends it the moment the network returns." data-ar="الشريحة تستمر بالرصد وتخزّن الحادث، وترسله أول ما ترجع الشبكة.">Stores and sends later.</p></details>
+      <details><summary data-en="Can I cancel a false alarm?" data-ar="أقدر ألغي بلاغ بالغلط؟">Can I cancel a false alarm?</summary><p data-en="Yes. After an impact YAQIZ asks “Are you OK?” and you can cancel with one tap before it calls 911." data-ar="أكيد. بعد الصدمة يسألك يَقِظ «هل أنت بخير؟» وتقدر تلغي بلمسة قبل ما يتصل بـ 911.">Yes.</p></details>
+      <details><summary data-en="Why is the device made to order?" data-ar="ليش الجهاز يُصنع حسب الطلب؟">Why is the device made to order?</summary><p data-en="Each YAQIZ device is assembled, configured for your car and tested after your order is confirmed. There is no ready stock, so every chip that ships was built for a specific customer." data-ar="كل جهاز يَقِظ يُجمَّع ويُضبط على سيارتك ويُختبر بعد تأكيد طلبك. ما فيه مخزون جاهز، فكل شريحة تطلع مصنوعة لعميل محدد.">Built after your order.</p></details>
+      <details><summary data-en="Can I buy it today?" data-ar="أقدر أشتريها اليوم؟">Can I buy it today?</summary><p data-en="YAQIZ is at the prototype stage, with a pilot on 500 vehicles planned. Devices are made to order: you can create an account and reserve yours now; no payment is taken on this site." data-ar="يَقِظ في مرحلة النموذج الأولي، وفيه تجربة قادمة على 500 مركبة. والأجهزة تُصنع حسب الطلب: تقدر تسوي حساب وتحجز جهازك الحين، وما يتم أي دفع في الموقع.">Prototype stage.</p></details>
+      <details><summary data-en="Is my account real?" data-ar="هل حسابي حقيقي؟">Is my account real?</summary><p data-en="Not yet. This site has no server, so sign-up and sign-in are a demo saved only in your own browser. A real account system will come with the product launch." data-ar="مو للحين. الموقع ما عنده خادم، فالتسجيل والدخول تجريبي ومحفوظ في متصفحك فقط. نظام الحسابات الحقيقي يجي مع إطلاق المنتج.">Not yet.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="ctaband rv">
+      <div>
+        <h2 data-en="Be one of the first on the road with YAQIZ" data-ar="كن من أوائل من يمشي مع يَقِظ">Be one of the first on the road with YAQIZ</h2>
+        <p class="lede" data-en="Leave your details and we will reach out when the pilot opens. Families, fleets and insurers welcome." data-ar="اترك بياناتك ونتواصل معك أول ما تفتح التجربة. الأسر والأساطيل وشركات التأمين حيّاكم.">Leave your details.</p>
+      </div>
+      <form id="lead" novalidate>
+        <div class="field"><label for="lName" data-en="Name" data-ar="الاسم">Name</label><input id="lName" required autocomplete="name"></div>
+        <div class="field"><label for="lPhone" data-en="Mobile or email" data-ar="الجوال أو الإيميل">Mobile or email</label><input id="lPhone" required></div>
+        <div class="field"><label for="lType" data-en="I am" data-ar="أنا">I am</label><select id="lType"><option value="ind" data-en="An individual or family" data-ar="فرد أو أسرة">An individual or family</option><option value="fleet" data-en="A fleet or company" data-ar="أسطول أو شركة">A fleet or company</option><option value="ins" data-en="An insurer" data-ar="شركة تأمين">An insurer</option></select></div>
+        <button class="btn pri" type="submit"><span data-en="Join the waiting list" data-ar="سجّلني في قائمة الانتظار">Join the waiting list</span><span class="arr">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href=""><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+        <p style="max-width:340px;margin:14px 0 0" data-en="An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia." data-ar="عينٌ لا تنام على الطريق. شريحة ذكية للسيارة من السعودية.">An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia.</p>
+      </div>
+      <div><h4 data-en="Product" data-ar="المنتج">Product</h4><a href="#about" data-en="About us" data-ar="من نحن">About us</a><a href="#features" data-en="Features" data-ar="المزايا">Features</a><a href="#chip" data-en="The chip" data-ar="الشريحة">The chip</a><a href="#plans" data-en="Plans" data-ar="الاشتراكات">Plans</a><a href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a></div>
+      <div><h4 data-en="Try it" data-ar="جرّبها">Try it</h4><a href="../site/" data-en="Live demo" data-ar="العرض المباشر">Live demo</a><a href="../app/" data-en="Driver app" data-ar="تطبيق السائق">Driver app</a><a href="../dashboard/" data-en="Company dashboard" data-ar="داشبورد الشركات">Company dashboard</a><a href="../site/#ops" data-en="Operations room" data-ar="غرفة العمليات">Operations room</a></div>
+      <div><h4 data-en="Account" data-ar="الحساب">Account</h4><a href="account/" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a><a href="account/?signup=1" data-en="Create account" data-ar="إنشاء حساب">Create account</a><a href="https://github.com/HarribelSA/Smart_chip" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="legal">
+      <span data-en="© 2026 YAQIZ. Student project, prototype stage." data-ar="© 2026 يَقِظ. مشروع طلابي في مرحلة النموذج الأولي.">© 2026 YAQIZ. Student project, prototype stage.</span>
+      <span data-en="Prices are proposed and will be tested with first customers. In an emergency always call 911." data-ar="الأسعار مقترحة وتُختبر مع أول العملاء. في الطوارئ اتصل دائماً بـ 911.">Prices are proposed and will be tested with first customers. In an emergency always call 911.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/yaqiz.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

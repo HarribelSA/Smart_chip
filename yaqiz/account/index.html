@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YAQIZ · Account</title>
+<meta name="title-en" content="YAQIZ · Account">
+<meta name="title-ar" content="يَقِظ · حسابي">
+<meta name="description" content="YAQIZ is a smart in-car chip that detects crashes and injuries, calls 911 on its own, alerts on speeding, tracks a stolen car and explains faults.">
+<meta name="theme-color" content="#14121C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314121C'/%3E%3Cg fill='none' stroke='%23F0A42B' stroke-width='3.6' stroke-linecap='round'%3E%3Crect x='13' y='13' width='38' height='38' rx='11'/%3E%3Cpath d='M20 32 Q32 20 44 32 Q32 44 20 32 Z'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%231FA38A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<script>try{if(localStorage.getItem("yaqiz-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/yaqiz.css">
+<link rel="stylesheet" href="../assets/account.css">
+</head>
+<body>
+<div id="progress"></div>
+<a class="sr" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="YAQIZ"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../#about" data-en="About" data-ar="من نحن">About</a>
+      <a href="../#features" data-en="Features" data-ar="المزايا">Features</a>
+      <a href="../#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+      <a href="../#chip" data-en="The chip" data-ar="الشريحة">The chip</a>
+      <a href="../#plans" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+      <a href="../#business" data-en="Business" data-ar="للأعمال">Business</a>
+      <a href="../#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="chip-btn lang-toggle" aria-label="Language">عربي</button>
+      <a class="chip-btn hide-m" href="../account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+      <a class="btn pri hide-m" href="../account/?signup=1" style="padding:9px 18px;font-size:14px" data-en="Get YAQIZ" data-ar="اشترك الآن">Get YAQIZ</a>
+      <button type="button" id="menuBtn" aria-expanded="false" data-al-en="Menu" data-al-ar="القائمة" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" aria-label="Menu">
+  <a href="../#about" data-en="About" data-ar="من نحن">About</a>
+      <a href="../#features" data-en="Features" data-ar="المزايا">Features</a>
+  <a href="../#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+  <a href="../#chip" data-en="The chip" data-ar="الشريحة">The chip</a>
+  <a href="../#plans" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+  <a href="../#business" data-en="Business" data-ar="للأعمال">Business</a>
+  <a href="../#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+  <a href="../account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+</div>
+<main id="main" class="acc">
+  <div class="wrap">
+    <div class="demo-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span data-en="Demo: this site has no server yet. Accounts are saved only in this browser, and no payment is taken." data-ar="نسخة تجريبية: الموقع ما عنده خادم للحين. الحسابات تنحفظ في هذا المتصفح فقط، وما يتم أي دفع.">Demo: accounts are saved only in this browser.</span></div>
+
+    <!-- AUTH -->
+    <div id="authView" class="auth" hidden>
+      <aside class="auth-side">
+        <svg class="big-mark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="2.4" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg>
+        <h1 id="sideTitle" data-en="Welcome back" data-ar="حيّاك من جديد">Welcome back</h1>
+        <p data-en="Your car, your family and your fleet, in one place." data-ar="سيارتك وأسرتك وأسطولك في مكان واحد.">Your car, your family and your fleet, in one place.</p>
+        <ul class="perks">
+          <li data-en="Order a device made for your car" data-ar="اطلب جهاز يُصنع لسيارتك">Order a device made for your car</li>
+          <li data-en="Manage vehicles and your plan" data-ar="أدِر مركباتك واشتراكك">Manage vehicles and your plan</li>
+          <li data-en="Open the driver app or the fleet dashboard" data-ar="افتح تطبيق السائق أو لوحة الأسطول">Open the driver app or the fleet dashboard</li>
+        </ul>
+      </aside>
+      <div class="auth-card card">
+        <div class="tabs" role="tablist"><button type="button" role="tab" class="on" data-t="in" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</button><button type="button" role="tab" data-t="up" data-en="Create account" data-ar="إنشاء حساب">Create account</button><span class="tab-pill"></span></div>
+
+        <form id="inForm" class="fpane on" novalidate>
+          <div class="field"><label for="inEmail" data-en="Email" data-ar="البريد الإلكتروني">Email</label><input id="inEmail" type="email" autocomplete="email" required><span class="err"></span></div>
+          <div class="field"><label for="inPass" data-en="Password" data-ar="كلمة المرور">Password</label><div class="pw"><input id="inPass" type="password" autocomplete="current-password" required><button type="button" class="eye-btn" data-al-en="Show password" data-al-ar="إظهار كلمة المرور" aria-label="Show password"></button></div><span class="err"></span></div>
+          <div class="row-between"><label class="check"><input type="checkbox" checked> <span data-en="Remember me" data-ar="تذكرني">Remember me</span></label><a href="#" id="forgot" data-en="Forgot password?" data-ar="نسيت كلمة المرور؟">Forgot password?</a></div>
+          <button class="btn pri wide" type="submit"><span data-en="Sign in" data-ar="دخول">Sign in</span><span class="arr">→</span></button>
+          <div class="or"><span data-en="or" data-ar="أو">or</span></div>
+          <button class="btn ghost wide" type="button" id="nafath"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-en="National single sign-on (coming soon)" data-ar="الدخول الوطني الموحد (قريباً)">National single sign-on (coming soon)</span></button>
+        </form>
+
+        <form id="upForm" class="fpane" novalidate>
+          <div class="types" role="radiogroup">
+            <label class="type"><input type="radio" name="atype" value="individual" checked><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg><b data-en="Individual" data-ar="فرد / أسرة">Individual</b><small data-en="Family plan · 30 SAR/mo" data-ar="اشتراك الأسرة · 30 ريال/شهر">Family plan · 30 SAR/mo</small></span></label>
+            <label class="type"><input type="radio" name="atype" value="business"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></svg><b data-en="Business" data-ar="أعمال">Business</b><small data-en="Fleet plan · 120 SAR/vehicle/mo" data-ar="اشتراك الأساطيل · 120 ريال/مركبة/شهر">Fleet plan · 120 SAR/vehicle/mo</small></span></label>
+          </div>
+          <div class="field"><label for="upName" data-en="Full name" data-ar="الاسم الكامل">Full name</label><input id="upName" autocomplete="name" required><span class="err"></span></div>
+          <div class="biz-only">
+            <div class="grid2">
+              <div class="field"><label for="upCo" data-en="Company name" data-ar="اسم الشركة">Company name</label><input id="upCo" autocomplete="organization"><span class="err"></span></div>
+              <div class="field"><label for="upFleet" data-en="Number of vehicles" data-ar="عدد المركبات">Number of vehicles</label><input id="upFleet" type="number" min="1" value="10" inputmode="numeric"><span class="err"></span></div>
+            </div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="upEmail" data-en="Email" data-ar="البريد الإلكتروني">Email</label><input id="upEmail" type="email" autocomplete="email" required><span class="err"></span></div>
+            <div class="field"><label for="upPhone" data-en="Mobile" data-ar="الجوال">Mobile</label><input id="upPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05XXXXXXXX" required><span class="err"></span></div>
+          </div>
+          <div class="field"><label for="upPass" data-en="Password" data-ar="كلمة المرور">Password</label><div class="pw"><input id="upPass" type="password" autocomplete="new-password" required><button type="button" class="eye-btn" data-al-en="Show password" data-al-ar="إظهار كلمة المرور" aria-label="Show password"></button></div><div class="meter"><i></i></div><span class="err"></span></div>
+          <label class="check" style="margin:4px 0 16px"><input type="checkbox" id="upTerms"> <span data-en="I understand this is a demo and agree to the terms" data-ar="أفهم إنها نسخة تجريبية وأوافق على الشروط">I understand this is a demo and agree to the terms</span></label>
+          <button class="btn pri wide" type="submit"><span data-en="Create my account" data-ar="أنشئ حسابي">Create my account</span><span class="arr">→</span></button>
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashView" hidden>
+      <div class="dash-head">
+        <div>
+          <span class="eyebrow" id="dType">Individual</span>
+          <h1 class="hello"><span data-en="Hello," data-ar="هلا،">Hello,</span> <span id="dName"></span></h1>
+          <p class="muted" id="dSince"></p>
+        </div>
+        <div class="dash-actions"><a class="btn" id="dOpen" href="../../app/"></a><button class="btn ghost" id="signOut" type="button" data-en="Sign out" data-ar="تسجيل الخروج">Sign out</button></div>
+      </div>
+
+      <div class="dgrid">
+        <article class="card sub">
+          <div class="sub-top"><span class="muted" data-en="Your plan" data-ar="اشتراكك">Your plan</span><span class="pill-s" data-en="Pre-registered" data-ar="مسجّل مسبقاً">Pre-registered</span></div>
+          <h2 id="pName"></h2>
+          <div class="sub-amt"><b id="pAmt"></b> <span id="pPer" class="muted"></span></div>
+          <div class="sub-line"><span data-en="Starts when your device is installed" data-ar="يبدأ لما يتركّب جهازك">Starts when your device is installed</span></div>
+          <div class="biz-row" id="bizRow">
+            <label for="dFleet" class="muted" data-en="Vehicles" data-ar="المركبات">Vehicles</label>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="-">−</button><input id="dFleet" type="number" min="1" inputmode="numeric"><button type="button" data-d="1" aria-label="+">+</button></div>
+          </div>
+        </article>
+
+        <article class="card order">
+          <h3 data-en="Device order · made to order" data-ar="طلب الجهاز · يُصنع حسب الطلب">Device order · made to order</h3>
+          <div id="orderBox"></div>
+        </article>
+
+        <article class="card cars">
+          <div class="sub-top"><h3 data-en="My vehicles" data-ar="مركباتي">My vehicles</h3><button class="chip-btn" type="button" id="addCarBtn" data-en="+ Add" data-ar="+ إضافة">+ Add</button></div>
+          <form id="carForm" class="car-form" hidden novalidate>
+            <div class="grid2"><div class="field"><label for="cPlate" data-en="Plate" data-ar="اللوحة">Plate</label><input id="cPlate" placeholder="ABC 1234"></div><div class="field"><label for="cModel" data-en="Make and model" data-ar="النوع والموديل">Make and model</label><input id="cModel" placeholder="Toyota Camry 2022"></div></div>
+            <button class="btn jade" type="submit" data-en="Save vehicle" data-ar="حفظ المركبة">Save vehicle</button>
+          </form>
+          <ul class="car-list" id="carList"></ul>
+        </article>
+
+        <article class="card prof">
+          <h3 data-en="Profile" data-ar="الملف الشخصي">Profile</h3>
+          <dl id="profDl"></dl>
+          <div class="prof-actions"><button class="chip-btn lang-toggle" type="button">عربي</button><button class="chip-btn danger" type="button" id="delAcc" data-en="Delete account" data-ar="حذف الحساب">Delete account</button></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+        <p style="max-width:340px;margin:14px 0 0" data-en="An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia." data-ar="عينٌ لا تنام على الطريق. شريحة ذكية للسيارة من السعودية.">An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia.</p>
+      </div>
+      <div><h4 data-en="Product" data-ar="المنتج">Product</h4><a href="../#about" data-en="About us" data-ar="من نحن">About us</a><a href="../#features" data-en="Features" data-ar="المزايا">Features</a><a href="../#chip" data-en="The chip" data-ar="الشريحة">The chip</a><a href="../#plans" data-en="Plans" data-ar="الاشتراكات">Plans</a><a href="../#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a></div>
+      <div><h4 data-en="Try it" data-ar="جرّبها">Try it</h4><a href="../../site/" data-en="Live demo" data-ar="العرض المباشر">Live demo</a><a href="../../app/" data-en="Driver app" data-ar="تطبيق السائق">Driver app</a><a href="../../dashboard/" data-en="Company dashboard" data-ar="داشبورد الشركات">Company dashboard</a><a href="../../site/#ops" data-en="Operations room" data-ar="غرفة العمليات">Operations room</a></div>
+      <div><h4 data-en="Account" data-ar="الحساب">Account</h4><a href="../account/" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a><a href="../account/?signup=1" data-en="Create account" data-ar="إنشاء حساب">Create account</a><a href="https://github.com/HarribelSA/Smart_chip" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="legal">
+      <span data-en="© 2026 YAQIZ. Student project, prototype stage." data-ar="© 2026 يَقِظ. مشروع طلابي في مرحلة النموذج الأولي.">© 2026 YAQIZ. Student project, prototype stage.</span>
+      <span data-en="Prices are proposed and will be tested with first customers. In an emergency always call 911." data-ar="الأسعار مقترحة وتُختبر مع أول العملاء. في الطوارئ اتصل دائماً بـ 911.">Prices are proposed and will be tested with first customers. In an emergency always call 911.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/yaqiz.js"></script>
+<script src="../assets/account.js"></script>
+</body>
+</html>

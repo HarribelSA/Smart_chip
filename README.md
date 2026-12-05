@@ -6,9 +6,9 @@
 
 A smart in-car chip that detects a crash, reads the condition of everyone inside with an AI camera, and calls **911** with the location on its own. Every day it also warns on speeding, tracks a stolen car and explains car faults.
 
-**[🌐 Official website](https://harribelsa.github.io/Smart_chip/yaqiz/)** · **[▶️ Live demo](https://harribelsa.github.io/Smart_chip/site/)** · **[📱 Driver app](https://harribelsa.github.io/Smart_chip/app/)** · **[📊 Company dashboard](https://harribelsa.github.io/Smart_chip/dashboard/)** · **[🚨 Operations room](https://harribelsa.github.io/Smart_chip/site/#ops)**
+**[Official website](https://harribelsa.github.io/Smart_chip/yaqiz/)** · **[Live demo](https://harribelsa.github.io/Smart_chip/site/)** · **[Driver app](https://harribelsa.github.io/Smart_chip/app/)** · **[Company dashboard](https://harribelsa.github.io/Smart_chip/dashboard/)** · **[Operations room](https://harribelsa.github.io/Smart_chip/site/#ops)**
 
-[العربية ⬇](#-بالعربي)
+[العربية](#بالعربي)
 
 </div>
 
@@ -168,7 +168,7 @@ The live demo's camera needs `http://localhost` or `https`.
 
 ## Roadmap
 
-1. **Prototype** ✅ working today
+1. **Prototype** working today
 2. **Integrated device**: from prototype to one finished chip
 3. **Pilot on 500 vehicles** with a company partner, measuring real accuracy and false alarms
 4. **Launch** for families, companies and insurers
@@ -184,7 +184,7 @@ The live demo's camera needs `http://localhost` or `https`.
 
 ---
 
-## 🇸🇦 بالعربي
+## بالعربي
 
 **يَقِظ** شريحة ذكية للسيارة: تكشف الحادث، وتقرأ حالة كل من في السيارة بالكاميرا والذكاء الاصطناعي، وتتصل بالإسعاف **911** مع الموقع تلقائياً. وكل يوم تنبّه على السرعة، وتتبع السيارة لو انسرقت، وتشرح الأعطال قبل ما تصير حادث.
 

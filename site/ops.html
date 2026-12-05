@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -30,12 +30,13 @@ th{color:var(--muted);font-weight:500;text-align:start;padding:8px;border-bottom
 td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
 .empty{color:var(--muted);padding:18px 0}
 </style>
+<script src="../shared/i18n.js"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="head">
     <div><h1>غرفة عمليات يَقِظ</h1><p class="muted small" style="margin:4px 0 0">بيانات مباشرة من شريحة المركبة. تتحدث لحظياً عند كل حادث.</p></div>
-    <span class="pill" id="conn"><span class="d"></span>جارٍ الاتصال…</span>
+    <span style="display:flex;gap:10px;align-items:center"><span id="lang-slot"></span><span class="pill" id="conn"><span class="d"></span>جارٍ الاتصال…</span></span>
   </div>
   <section class="card alert" id="active" hidden>
     <h2>حادث نشط الآن</h2>

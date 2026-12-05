@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>تطبيق يَقِظ</title>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>تطبيق يَقِظ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
@@ -123,8 +123,8 @@ h2{font-size:16px;font-weight:500}
 // the chip, OBD readings, trips, insurance and claims are sample data.
 // ===================================================================
 const $ = (s, r = document) => r.querySelector(s);
-let lang = "ar";
-try { if (localStorage.getItem("yaqiz-app-lang") === "en") lang = "en"; } catch (e) {}
+let lang = "en";
+try { if (localStorage.getItem("yaqiz-lang") === "ar") lang = "ar"; } catch (e) {}
 const L = (ar, en) => (lang === "en" ? en : ar);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n, d = 0) => Number(n).toLocaleString(lang === "en" ? "en-US" : "ar-SA-u-nu-latn", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -601,7 +601,7 @@ function bind() {
   document.querySelectorAll("[data-set]").forEach((b) => { b.onclick = () => { SETTINGS[b.dataset.set] = !SETTINGS[b.dataset.set]; b.setAttribute("aria-checked", SETTINGS[b.dataset.set]); }; });
   document.querySelectorAll("[data-lang]").forEach((b) => { b.onclick = () => setLang(b.dataset.lang); });
 }
-function setLang(l) { lang = l; try { localStorage.setItem("yaqiz-app-lang", l); } catch (e) {} render(); }
+function setLang(l) { lang = l; try { localStorage.setItem("yaqiz-lang", l); } catch (e) {} render(); }
 function liveUpdate() {  // light updates every second without re-rendering the view
   const set = (id, v) => { const x = $(id); if (x) x.textContent = v; };
   set("#live-speed", Math.round(sim.speed)); set("#live-today", fmt(sim.todayKm, 1));

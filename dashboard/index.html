@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,6 +16,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .dash-skeleton:empty::before{content:"…"}
 </style>
 <script src="d3.min.js"></script>
+<script src="../shared/i18n.js"></script>
 <script>
 // Minimal stand-in for the hosted dashboard runtime: loads the sample CSVs and runs the same page code.
 (function () {
@@ -29,7 +30,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
   function run() { hooks.forEach((f) => f()); draws.forEach(([n, fn]) => document.querySelectorAll(`[data-draw="${n}"]`).forEach((el) => fn(el))); }
   window.dash = {
     data: get, calc: (id, c) => { calcs[id] = c; }, loader: () => {}, onData: (f) => { hooks.push(f); f(); },
-    draw: (n, fn) => { if (typeof fn === "function") draws.push([n, fn]); else if (!fn) run(); },
+    draw: (n, fn) => { if (typeof fn === "function") draws.push([n, fn]); else run(); },
     colors: ["#F0A42B", "#1FA38A", "#8E86A6", "#E0553A"], params: () => ({}), setParams: () => {}, resetParams: () => {}, setLink: () => {}, refresh: () => {},
   };
   window.addEventListener("DOMContentLoaded", async () => {
@@ -74,8 +75,9 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(-
 .yq details{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
 </style>
 
-<div class="yq" dir="rtl" lang="ar" data-read>
-  <header id="top">
+<div class="yq" dir="rtl" lang="ar" data-yq-dir data-read>
+  <header id="top" style="position:relative">
+    <div id="lang-slot" style="float:inline-end;margin-inline-start:12px"></div>
     <h1>لوحة يَقِظ للعمليات والتأمين</h1>
     <p class="lead">في آخر 90 يوماً رصدت شرائح يَقِظ <b data-draw="t-inc" data-source="kpis" data-field="incidents" data-row="0" class="dash-skeleton"></b> حادثاً، منها <b data-draw="t-high" data-source="kpis" data-field="high" data-row="0" class="dash-skeleton"></b> عالية الخطورة، ووصل الإسعاف بمتوسط <b data-draw="t-amb" data-source="kpis" data-field="avg_ambulance_min" data-row="0" class="dash-skeleton"></b> دقيقة من لحظة الرصد.</p>
     <span class="sim">بيانات تجريبية مولّدة للعرض، وليست عملاء حقيقيين</span> <a href="../site/#ops" style="color:var(--color-warn);font-size:12px;margin-inline-start:10px">غرفة العمليات المباشرة</a>
@@ -234,15 +236,15 @@ function hbars(el, rows, label, value, fmtV, color, extra) {
   const W = el.clientWidth || 400, rowH = 30, H = rows.length * rowH + 8;
   const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("role", "img").attr("aria-label", rows.map((r) => `${r[label]}: ${fmtV(r[value])}`).join("، "));
   const probe = svg.append("text").attr("x", -999).attr("y", -999);
-  const lw = Math.min(W * 0.42, Math.max(60, ...rows.map((r) => { probe.text(r[label]); return probe.node().getComputedTextLength(); })) + 12);
+  const lw = Math.min(W * 0.42, Math.max(60, ...rows.map((r) => { probe.text(window.yqT ? yqT(String(r[label])) : r[label]); return probe.node().getComputedTextLength(); })) + 12);
   probe.remove();
-  const vw = 70, x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[value]) || 1]).range([0, W - lw - vw]);
+  const vw = 110, x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[value]) || 1]).range([0, W - lw - vw]);
   const t = tip(el);
   rows.forEach((r, i) => {
     const y = i * rowH + 4, g = svg.append("g");
     g.append("text").attr("x", W).attr("y", y + 15).attr("text-anchor", "start").attr("direction", "rtl").text(r[label]);
     g.append("rect").attr("x", W - lw - x(r[value])).attr("y", y + 2).attr("width", Math.max(2, x(r[value]))).attr("height", rowH - 12).attr("rx", 4).style("fill", color(r, i));
-    g.append("text").attr("x", W - lw - x(r[value]) - 6).attr("y", y + 15).attr("text-anchor", "start").text(fmtV(r[value]) + (extra ? extra(r) : ""));
+    g.append("text").attr("x", W - lw - x(r[value]) - 6).attr("y", y + 15).attr("text-anchor", window.yqLang && yqLang() === "en" ? "end" : "start").text(fmtV(r[value]) + (extra ? extra(r) : ""));
     g.on("pointermove", (ev) => showTip(el, t, ev, `${r[label]}: ${fmtV(r[value])}${extra ? extra(r) : ""}`)).on("pointerleave", () => { t.hidden = true; });
   });
   el.append(t);

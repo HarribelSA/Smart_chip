@@ -134,7 +134,7 @@ const daysFrom = (n) => { const d = new Date(today); d.setDate(d.getDate() + n);
 const tstr = (d) => d.toLocaleTimeString(lang === "en" ? "en-GB" : "ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit" });
 
 // ---------------- sample data ----------------
-const USER = { name: ["خالد الشمري", "Khalid Alshammari"], id: "1•••••••42", phone: "05• ••• 4417", email: "khalid@example.com", city: ["الرياض", "Riyadh"], blood: "O+", allergy: ["حساسية من البنسلين", "Penicillin allergy"], chronic: ["لا يوجد", "None"],
+const USER = { name: ["خالد الشمري", "Khalid Alshammari"], id: "1•••••••42", phone: "05• ••• 4417", email: "khalid@example.com", city: ["الرياض", "Riyadh"], blood: "O+", allergy: ["حساسية من البنسلين", "Penicillin allergy"], chronic: ["السكري من النوع الثاني", "Type 2 diabetes"],
   license: { no: "•••• 8821", cls: ["خاص", "Private"], exp: daysFrom(412) } };
 const CAR = { make: "Toyota Camry", year: 2021, color: ["أبيض لؤلؤي", "Pearl white"], plate: ["أ ب ج 1234", "ABJ 1234"], vin: "4T1B11HK•••••8213", reg: daysFrom(198), km0: 48213, chip: "YQ-CHIP-0A7F-2291", fw: "2.4.1" };
 const CONTACTS = [{ n: ["أم خالد", "Um Khalid"], r: ["الوالدة", "Mother"], p: "05• ••• 1180" }, { n: ["فهد الشمري", "Fahad Alshammari"], r: ["أخ", "Brother"], p: "05• ••• 7302" }];

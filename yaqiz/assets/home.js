@@ -19,6 +19,7 @@
     addEventListener("load", hide); setTimeout(hide, 5000); sp.addEventListener("click", function () { t0 = 0; hide(); });
   })();
 
+  if (document.querySelector("#v")) (function () {
   // ---- hero video (Arabic / English cut) ----
   var v = $("#v"), snd = $("#snd");
   function sndLabel() { snd.textContent = v.muted ? Y.t("Sound on", "تشغيل الصوت") : Y.t("Mute", "كتم الصوت"); }
@@ -37,6 +38,8 @@
     stage.addEventListener("pointerleave", function () { frame.style.removeProperty("--ry"); frame.style.removeProperty("--rx"); });
   }
 
+  })();
+  if (document.querySelector("#mq")) (function () {
   // ---- marquee ----
   Y.onLang(function () {
     var w = Y.lang === "ar" ? ["كشف الحادث", "تقييم الإصابة", "اتصال تلقائي بـ 911", "تنبيه السرعة", "تتبع السيارة", "تشخيص الأعطال", "إشعار الأسرة", "ملف التأمين", "يُصنع حسب الطلب"]
@@ -44,6 +47,8 @@
     var h = w.map(function (x) { return "<span>" + x + "</span>"; }).join(""); $("#mq").innerHTML = h + h;
   });
 
+  })();
+  if (document.querySelector("#road")) (function () {
   // ---- crash simulator ----
   var road = $("#road"), steps = document.querySelectorAll("#steps .step"), btn = $("#simBtn"), okq = $("#okq"), okN = $("#okN");
   var hS = $("#hSpeed"), hG = $("#hG"), hSt = $("#hSt"), timers = [], running = false, cancelled = false;
@@ -75,6 +80,8 @@
   btn.addEventListener("click", run);
   $("#okBtn").addEventListener("click", function () { cancelled = true; okq.classList.remove("show"); setStep(-1); steps[0].classList.add("done"); steps[1].classList.add("done"); steps[2].classList.add("done"); status("Cancelled by driver", "ألغاه السائق", "var(--jade)"); Y.toast("Alert cancelled. Drive safe.", "تم إلغاء البلاغ. الله يحفظك."); });
 
+  })();
+  if (document.querySelector("#specs")) (function () {
   // ---- chip explorer ----
   var PARTS = [
     { k: "ai", en: ["AI processor", "Rockchip RV1106 vision chip (Luckfox Pico Max)", "Runs the crash and passenger models inside the car, with no internet needed."], ar: ["معالج الذكاء الاصطناعي", "شريحة رؤية Rockchip RV1106 (Luckfox Pico Max)", "تشغّل نماذج الحادث والركاب داخل السيارة بدون إنترنت."], ic: '<path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/><rect x="6" y="6" width="12" height="12" rx="3"/>' },
@@ -103,6 +110,8 @@
   var eye = $("#eye");
   addEventListener("pointermove", function (e) { var r = eye.ownerSVGElement.getBoundingClientRect(); if (!r.width) return; var cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1, m = Math.min(9, d / 40); eye.setAttribute("cx", 50 + dx / d * m); eye.setAttribute("cy", 35 + dy / d * m * .5); }, { passive: true });
 
+  })();
+  if (document.querySelector("#seg")) (function () {
   // ---- plans toggle ----
   var seg = $("#seg"), pill = seg.querySelector(".pill");
   function movePill() { var b = seg.querySelector("button.on"); pill.style.left = b.offsetLeft + "px"; pill.style.width = b.offsetWidth + "px"; }
@@ -110,14 +119,19 @@
   seg.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setPane(b.dataset.p); });
   Y.onLang(function () { requestAnimationFrame(movePill); }); addEventListener("resize", movePill);
   if (document.fonts) document.fonts.ready.then(movePill);
+  if (/[?&]tab=biz/.test(location.search) || location.hash === "#business") setPane("biz");
   document.querySelectorAll('a[href="#business"]').forEach(function (a) { a.addEventListener("click", function () { setPane("biz"); }); });
 
+  })();
+  if (document.querySelector("#fleetN")) (function () {
   // ---- fleet calculator ----
   var fN = $("#fleetN");
   function anim(el, to) { var from = parseFloat(el.dataset.v || 0), t0 = performance.now(); el.dataset.v = to; (function f(t) { var k = Math.min(1, (t - t0) / 400), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); el.textContent = Y.num(Math.round(v)); if (k < 1) requestAnimationFrame(f); })(t0); }
   function calc() { var n = +fN.value; $("#fleetV").textContent = n; anim($("#cDev"), n * 499); anim($("#cMon"), n * 120); anim($("#cYr"), n * 499 + n * 120 * 12); fN.style.background = ""; }
   fN.addEventListener("input", calc); calc();
 
+  })();
+  if (document.querySelector("#lead")) (function () {
   // ---- lead form (stored on this device only) ----
   $("#lead").addEventListener("submit", function (e) {
     e.preventDefault(); var ok = true;
@@ -128,4 +142,5 @@
     try { localStorage.setItem("yaqiz-leads", JSON.stringify(L)); } catch (x) {}
     e.target.reset(); Y.toast("You're on the list. Demo: saved in this browser only.", "تم تسجيلك. نسخة تجريبية: محفوظ في متصفحك فقط.");
   });
+  })();
 })();

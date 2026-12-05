@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YAQIZ · Features</title>
+<meta name="title-en" content="YAQIZ · Features">
+<meta name="title-ar" content="يَقِظ · المزايا">
+<meta name="description" content="YAQIZ is a smart in-car chip that detects crashes and injuries, calls 911 on its own, alerts on speeding, tracks a stolen car and explains faults.">
+<meta name="theme-color" content="#14121C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314121C'/%3E%3Cg fill='none' stroke='%23F0A42B' stroke-width='3.6' stroke-linecap='round'%3E%3Crect x='13' y='13' width='38' height='38' rx='11'/%3E%3Cpath d='M20 32 Q32 20 44 32 Q32 44 20 32 Z'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%231FA38A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<script>try{if(localStorage.getItem("yaqiz-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/yaqiz.css">
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+<body class="sub">
+<div id="progress"></div>
+<a class="sr" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="YAQIZ"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../about/" data-en="About" data-ar="من نحن">About</a>
+      <a href="../features/" aria-current="page" class="on" data-en="Features" data-ar="المزايا">Features</a>
+      <a href="../features/#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+      <a href="../chip/" data-en="The chip" data-ar="الشريحة">The chip</a>
+      <a href="../plans/" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+      <a href="../business/" data-en="Business" data-ar="للأعمال">Business</a>
+      <a href="../#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="chip-btn lang-toggle" aria-label="Language">عربي</button>
+      <a class="chip-btn hide-m" href="../account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+      <a class="btn pri hide-m" href="../account/?signup=1" style="padding:9px 18px;font-size:14px" data-en="Get YAQIZ" data-ar="اشترك الآن">Get YAQIZ</a>
+      <button type="button" id="menuBtn" aria-expanded="false" data-al-en="Menu" data-al-ar="القائمة" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" aria-label="Menu">
+  <a href="../about/" data-en="About" data-ar="من نحن">About</a>
+      <a href="../features/" aria-current="page" class="on" data-en="Features" data-ar="المزايا">Features</a>
+  <a href="../features/#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+  <a href="../chip/" data-en="The chip" data-ar="الشريحة">The chip</a>
+  <a href="../plans/" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+  <a href="../business/" data-en="Business" data-ar="للأعمال">Business</a>
+  <a href="../#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+  <a href="../account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+</div>
+<main id="main">
+<section class="first" id="features">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="Features" data-ar="المزايا">Features</span>
+    <h2 class="h2 rv d1" data-en="One chip that watches, understands and acts" data-ar="شريحة وحدة تراقب، تفهم، وتتصرف">One chip that watches, understands and acts</h2>
+    <div class="feats">
+      <article class="card feat big rv">
+        <div>
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+          <h3 data-en="Instant crash detection" data-ar="كشف الحادث لحظياً">Instant crash detection</h3>
+          <p data-en="An accelerometer and gyroscope tell a real impact or rollover apart from a speed bump. The moment it happens, an incident file opens with time, force and location." data-ar="حساس تسارع وجيروسكوب يميّز الصدمة الحقيقية أو الانقلاب عن المطبات. لحظة وقوعه يُفتح ملف الحادث بالوقت والقوة والموقع.">An accelerometer and gyroscope tell a real impact apart from a speed bump.</p>
+          <span class="k" data-en="Works without coverage: stores and sends once the network is back" data-ar="يعمل بدون تغطية: يخزّن ويرسل فور عودة الشبكة">Works without coverage</span>
+        </div>
+        <div class="radar" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="none" stroke="#F0A42B" stroke-width="3" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><i style="top:22%;left:68%"></i><i style="top:70%;left:24%;animation-delay:1.2s"></i><i style="top:76%;left:72%;animation-delay:2.3s"></i></div>
+      </article>
+      <article class="card feat rv d1">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3 data-en="Injury assessment by camera" data-ar="تقييم الإصابة بالكاميرا">Injury assessment by camera</h3>
+        <p data-en="Cabin AI counts passengers and reads movement, consciousness and signs of bleeding, then sorts each person by urgency for the paramedics." data-ar="ذكاء المقصورة يعد الركاب ويقرأ الحركة والوعي وعلامات النزيف، ويرتّب كل شخص حسب الأولوية للمسعفين.">Cabin AI counts passengers and reads movement, consciousness and bleeding.</p>
+      </article>
+      <article class="card feat rv d2">
+        <div class="ico" style="color:var(--ember)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></div>
+        <h3 data-en="Calls 911 on its own" data-ar="يتصل بـ 911 تلقائياً">Calls 911 on its own</h3>
+        <p data-en="If the driver does not answer “Are you OK?”, YAQIZ calls 911 and sends the exact location, number of people and severity." data-ar="لو ما ردّ السائق على «هل أنت بخير؟» يتصل يَقِظ بـ 911 ويرسل الموقع الدقيق وعدد الركاب ودرجة الخطورة.">If the driver does not answer, YAQIZ calls 911.</p>
+      </article>
+      <article class="card feat rv d1">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1117.4 0"/></svg></div>
+        <h3 data-en="Speeding alerts" data-ar="تنبيه مخالفات السرعة">Speeding alerts</h3>
+        <p data-en="An instant alert to the driver, and a documented log for families and fleets." data-ar="تنبيه فوري للسائق، وسجل موثّق للأسر والأساطيل.">An instant alert to the driver, and a documented log.</p>
+      </article>
+      <article class="card feat rv d2">
+        <div class="ico" style="color:var(--jade)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3 data-en="Stolen car tracking" data-ar="تتبع السيارة المفقودة">Stolen car tracking</h3>
+        <p data-en="Live location, a geofence, and an alert the moment the car moves without you." data-ar="موقع مباشر، ونطاق جغرافي، وتنبيه لحظة تحرك السيارة بدونك.">Live location, a geofence, and an alert.</p>
+      </article>
+      <article class="card feat rv d3">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3 data-en="Fault diagnosis in plain Arabic" data-ar="تشخيص الأعطال بالعربي">Fault diagnosis in plain Arabic</h3>
+        <p data-en="Reads OBD-II codes from the car computer and explains them clearly, before a fault turns into a crash." data-ar="يقرأ رموز OBD-II من كمبيوتر السيارة ويشرحها بوضوح، قبل ما يتحول العطل لحادث.">Reads OBD-II codes and explains them clearly.</p>
+      </article>
+    </div>
+  </div>
+</section><section id="how">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="How it works" data-ar="كيف تعمل">How it works</span>
+    <h2 class="h2 rv d1" data-en="From impact to ambulance, without anyone lifting a finger" data-ar="من الصدمة إلى الإسعاف، بدون ما يتدخل أحد">From impact to ambulance</h2>
+    <p class="lede rv d2" data-en="Press the button to play a crash and watch what YAQIZ does, step by step." data-ar="اضغط الزر لتشغيل حادث تجريبي وشوف وش يسوي يَقِظ خطوة بخطوة.">Press the button to play a crash.</p>
+    <div class="sim">
+      <div class="road rv" id="road">
+        <div class="edge" style="top:40%"></div><div class="edge" style="top:76%"></div>
+        <div class="lane"></div>
+        <div class="flash"></div>
+        <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
+        <svg class="car" viewBox="0 0 150 60" aria-hidden="true"><path d="M8 40 L14 26 Q18 20 28 19 L52 18 Q60 8 78 7 L100 7 Q114 8 122 18 L136 22 Q144 24 144 32 L144 40 Z" fill="#F4EFE6"/><path d="M58 18 Q64 11 78 10 L88 10 L88 18 Z M92 10 L100 10 Q110 11 116 18 L92 18 Z" fill="#14121C" opacity=".85"/><rect x="66" y="26" width="18" height="12" rx="3" fill="none" stroke="#F0A42B" stroke-width="2"/><circle cx="75" cy="32" r="2" fill="#1FA38A"/><circle cx="36" cy="42" r="10" fill="#14121C" stroke="#8E86A6" stroke-width="3"/><circle cx="118" cy="42" r="10" fill="#14121C" stroke="#8E86A6" stroke-width="3"/></svg>
+        <svg class="amb" viewBox="0 0 120 56" aria-hidden="true"><rect x="6" y="10" width="76" height="34" rx="5" fill="#F4EFE6"/><path d="M82 18 L104 18 L114 32 L114 44 L82 44 Z" fill="#F4EFE6"/><path d="M88 22 L102 22 L109 32 L88 32Z" fill="#14121C" opacity=".8"/><path d="M38 20v16M30 28h16" stroke="#E0553A" stroke-width="5"/><rect class="siren" x="40" y="4" width="12" height="6" rx="2" fill="#E0553A"/><circle cx="26" cy="46" r="8" fill="#14121C" stroke="#8E86A6" stroke-width="3"/><circle cx="96" cy="46" r="8" fill="#14121C" stroke="#8E86A6" stroke-width="3"/></svg>
+        <div class="hud"><div><span data-en="Speed" data-ar="السرعة">Speed</span><b id="hSpeed">92</b></div><div><span data-en="Impact force" data-ar="قوة الصدمة">Impact force</span><b id="hG">0.2 g</b></div><div><span data-en="Status" data-ar="الحالة">Status</span><b id="hSt" style="color:var(--jade)" data-en="Normal" data-ar="طبيعي">Normal</b></div></div>
+        <div class="bar">
+          <button type="button" class="btn pri" id="simBtn"><span data-en="Simulate a crash" data-ar="محاكاة حادث">Simulate a crash</span></button>
+          <div class="okq" id="okq"><span data-en="Are you OK?" data-ar="هل أنت بخير؟">Are you OK?</span> <b id="okN">10</b> <button type="button" class="chip-btn" id="okBtn" data-en="I'm OK, cancel" data-ar="أنا بخير، إلغاء">I'm OK, cancel</button></div>
+        </div>
+      </div>
+      <div class="steps" id="steps">
+        <div class="step"><span class="no">1</span><div><b data-en="Impact" data-ar="الصدمة">Impact</b><span data-en="A force above the normal limit is detected and the incident file opens." data-ar="قوة تتجاوز الحد المعتاد تُرصد ويُفتح ملف الحادث.">A force above the normal limit is detected.</span></div></div>
+        <div class="step"><span class="no">2</span><div><b data-en="Camera reading" data-ar="قراءة الكاميرا">Camera reading</b><span data-en="Number of passengers, movement, consciousness, possible bleeding." data-ar="عدد الركاب، الحركة، الوعي، احتمال النزيف.">Number of passengers, movement, consciousness.</span></div></div>
+        <div class="step"><span class="no">3</span><div><b data-en="“Are you OK?”" data-ar="«هل أنت بخير؟»">“Are you OK?”</b><span data-en="A voice prompt to the driver, who can cancel with one tap." data-ar="تنبيه صوتي للسائق، ويقدر يلغي البلاغ بلمسة.">A voice prompt to the driver.</span></div></div>
+        <div class="step"><span class="no">4</span><div><b data-en="Call 911" data-ar="الاتصال بـ 911">Call 911</b><span data-en="Exact location and severity reach the ambulance." data-ar="الموقع الدقيق ومستوى الخطورة يوصلون للإسعاف.">Exact location and severity reach the ambulance.</span></div></div>
+        <div class="step"><span class="no">5</span><div><b data-en="Notify everyone" data-ar="إشعار الجميع">Notify everyone</b><span data-en="Family, insurer and fleet on the app and the dashboard." data-ar="الأسرة والتأمين والأسطول على التطبيق ولوحة التحكم.">Family, insurer and fleet.</span></div></div>
+      </div>
+    </div>
+    <div class="layers">
+      <div class="card layer rv"><div class="num">01</div><h4 data-en="Sensors" data-ar="الحساسات">Sensors</h4><p data-en="Accelerometer, gyroscope, cabin camera, GPS and the car computer via OBD." data-ar="تسارع وجيروسكوب وكاميرا داخلية وGPS وقراءة كمبيوتر السيارة عبر OBD.">Accelerometer, gyroscope, camera, GPS, OBD.</p></div>
+      <div class="card layer rv d1"><div class="num">02</div><h4 data-en="AI on the chip" data-ar="ذكاء على الشريحة">AI on the chip</h4><p data-en="Light models analyse the impact and each passenger on the device, without waiting for the internet." data-ar="نماذج خفيفة تحلل الصدمة وحالة الراكب داخل الجهاز دون انتظار الإنترنت.">Light models run on the device.</p></div>
+      <div class="card layer rv d2"><div class="num">03</div><h4 data-en="Cloud" data-ar="السحابة">Cloud</h4><p data-en="A 4G link sends the location, the report and a camera frame, only when a crash happens." data-ar="اتصال 4G يرسل الموقع والتقرير ولقطة من الكاميرا عند وقوع الحادث فقط.">4G sends the report only on a crash.</p></div>
+      <div class="card layer rv d3"><div class="num">04</div><h4 data-en="Response" data-ar="الاستجابة">Response</h4><p data-en="911, the family, the insurer and the fleet dashboard, at the same moment." data-ar="الإسعاف 911 والأسرة وشركة التأمين ولوحة الأسطول في نفس اللحظة.">911, family, insurer, fleet.</p></div>
+    </div>
+    <div class="privacy rv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-en="Privacy first: images are analysed inside the device and are only sent when a crash happens." data-ar="الخصوصية أولاً: الصور تُحلَّل داخل الجهاز ولا تُرسل إلا عند الحادث.">Privacy first.</span></div>
+  </div>
+</section>
+<section class="next-page"><div class="wrap"><a class="card nextp rv" href="../chip/"><span class="muted" data-en="Next" data-ar="التالي">Next</span><b data-en="The chip" data-ar="الشريحة">The chip</b><span class="arr">→</span></a></div></section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+        <p style="max-width:340px;margin:14px 0 0" data-en="An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia." data-ar="عينٌ لا تنام على الطريق. شريحة ذكية للسيارة من السعودية.">An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia.</p>
+      </div>
+      <div><h4 data-en="Product" data-ar="المنتج">Product</h4><a href="../about/" data-en="About us" data-ar="من نحن">About us</a><a href="../features/" data-en="Features" data-ar="المزايا">Features</a><a href="../chip/" data-en="The chip" data-ar="الشريحة">The chip</a><a href="../plans/" data-en="Plans" data-ar="الاشتراكات">Plans</a><a href="../faq/" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a></div>
+      <div><h4 data-en="Try it" data-ar="جرّبها">Try it</h4><a href="../../site/" data-en="Live demo" data-ar="العرض المباشر">Live demo</a><a href="../../app/" data-en="Driver app" data-ar="تطبيق السائق">Driver app</a><a href="../../dashboard/" data-en="Company dashboard" data-ar="داشبورد الشركات">Company dashboard</a><a href="../../site/#ops" data-en="Operations room" data-ar="غرفة العمليات">Operations room</a></div>
+      <div><h4 data-en="Account" data-ar="الحساب">Account</h4><a href="../account/" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a><a href="../account/?signup=1" data-en="Create account" data-ar="إنشاء حساب">Create account</a><a href="https://github.com/HarribelSA/Smart_chip" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="legal">
+      <span data-en="© 2026 YAQIZ. Student project, prototype stage." data-ar="© 2026 يَقِظ. مشروع طلابي في مرحلة النموذج الأولي.">© 2026 YAQIZ. Student project, prototype stage.</span>
+      <span data-en="Prices are proposed and will be tested with first customers. In an emergency always call 911." data-ar="الأسعار مقترحة وتُختبر مع أول العملاء. في الطوارئ اتصل دائماً بـ 911.">Prices are proposed and will be tested with first customers. In an emergency always call 911.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/yaqiz.js"></script>
+<script src="../assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>YAQIZ · The chip</title>
+<meta name="title-en" content="YAQIZ · The chip">
+<meta name="title-ar" content="يَقِظ · الشريحة">
+<meta name="description" content="YAQIZ is a smart in-car chip that detects crashes and injuries, calls 911 on its own, alerts on speeding, tracks a stolen car and explains faults.">
+<meta name="theme-color" content="#14121C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314121C'/%3E%3Cg fill='none' stroke='%23F0A42B' stroke-width='3.6' stroke-linecap='round'%3E%3Crect x='13' y='13' width='38' height='38' rx='11'/%3E%3Cpath d='M20 32 Q32 20 44 32 Q32 44 20 32 Z'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%231FA38A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<script>try{if(localStorage.getItem("yaqiz-lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+<link rel="stylesheet" href="../assets/yaqiz.css">
+<link rel="stylesheet" href="../assets/home.css">
+</head>
+<body class="sub">
+<div id="progress"></div>
+<a class="sr" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="YAQIZ"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="../about/" data-en="About" data-ar="من نحن">About</a>
+      <a href="../features/" data-en="Features" data-ar="المزايا">Features</a>
+      <a href="../features/#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+      <a href="../chip/" aria-current="page" class="on" data-en="The chip" data-ar="الشريحة">The chip</a>
+      <a href="../plans/" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+      <a href="../business/" data-en="Business" data-ar="للأعمال">Business</a>
+      <a href="../#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+    </nav>
+    <div class="actions">
+      <button type="button" class="chip-btn lang-toggle" aria-label="Language">عربي</button>
+      <a class="chip-btn hide-m" href="../account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+      <a class="btn pri hide-m" href="../account/?signup=1" style="padding:9px 18px;font-size:14px" data-en="Get YAQIZ" data-ar="اشترك الآن">Get YAQIZ</a>
+      <button type="button" id="menuBtn" aria-expanded="false" data-al-en="Menu" data-al-ar="القائمة" aria-label="Menu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" aria-label="Menu">
+  <a href="../about/" data-en="About" data-ar="من نحن">About</a>
+      <a href="../features/" data-en="Features" data-ar="المزايا">Features</a>
+  <a href="../features/#how" data-en="How it works" data-ar="كيف تعمل">How it works</a>
+  <a href="../chip/" aria-current="page" class="on" data-en="The chip" data-ar="الشريحة">The chip</a>
+  <a href="../plans/" data-en="Plans" data-ar="الاشتراكات">Plans</a>
+  <a href="../business/" data-en="Business" data-ar="للأعمال">Business</a>
+  <a href="../#demos" data-en="Demos" data-ar="جرّبها">Demos</a>
+  <a href="../account/" data-account data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a>
+</div>
+<main id="main">
+<section class="first" id="chip">
+  <div class="wrap">
+    <span class="eyebrow rv" data-en="The chip" data-ar="الشريحة">The chip</span>
+    <h2 class="h2 rv d1" data-en="What is inside YAQIZ" data-ar="وش داخل يَقِظ">What is inside YAQIZ</h2>
+    <p class="lede rv d2" data-en="Tap a part to see what it does. It installs in any car through the OBD port, in minutes." data-ar="اضغط على أي قطعة تشوف وش دورها. تُركّب في أي سيارة عبر منفذ OBD خلال دقائق.">Tap a part to see what it does.</p>
+    <div class="chipzone">
+      <div class="chipviz rv" id="chipviz">
+        <svg class="board" viewBox="0 0 400 400" aria-hidden="true">
+          <g id="pins"></g>
+          <rect x="60" y="60" width="280" height="280" rx="70" fill="#17141F" stroke="#F0A42B" stroke-width="5"/>
+          <path class="trace" d="M120 130 H200 V200 M280 130 H200 M120 270 H200 V200 M280 270 H200"/>
+          <path class="pulse" d="M120 130 H200 V200 H280 V270 H120 Z"/>
+          <g class="comp" data-k="ai" transform="translate(150 165)"><rect width="100" height="70" rx="14"/><path d="M30 35 Q50 15 70 35 Q50 55 30 35Z" fill="none" stroke="#F0A42B" stroke-width="3"/><circle id="eye" cx="50" cy="35" r="7" fill="#1FA38A"/></g>
+          <g class="comp" data-k="lte" transform="translate(85 95)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">4G</text></g>
+          <g class="comp" data-k="obd" transform="translate(241 95)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">OBD</text></g>
+          <g class="comp" data-k="gps" transform="translate(85 257)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">GPS</text></g>
+          <g class="comp" data-k="imu" transform="translate(241 257)"><rect width="74" height="48" rx="10"/><text x="37" y="29" text-anchor="middle">IMU</text></g>
+          <g class="comp" data-k="cam" transform="translate(170 250)"><rect width="60" height="40" rx="20"/><circle cx="30" cy="20" r="9" fill="none" stroke="#8E86A6" stroke-width="2.5"/></g>
+          <g class="comp" data-k="sim" transform="translate(178 104)"><rect width="44" height="34" rx="6"/><text x="22" y="22" text-anchor="middle">SIM</text></g>
+        </svg>
+      </div>
+      <div class="speclist rv d1" id="specs"></div>
+    </div>
+
+    <div class="mto card rv">
+      <div class="mto-head"><span class="mto-badge" data-en="Made to order" data-ar="يُصنع حسب الطلب">Made to order</span><h3 data-en="Every YAQIZ device is built for you after you order it" data-ar="كل جهاز يَقِظ يُصنع لك بعد ما تطلبه">Every YAQIZ device is built for you after you order it</h3><p data-en="We don't keep stock. Each chip is assembled, set up for your car and tested once your order is confirmed, so you get a device made for your vehicle, not one from a shelf." data-ar="ما عندنا مخزون جاهز. كل شريحة تُجمَّع وتُضبط على سيارتك وتُختبر بعد تأكيد طلبك، فيوصلك جهاز مصنوع لمركبتك، مو من الرف.">We don't keep stock.</p></div>
+      <ol class="mto-steps">
+        <li><i>1</i><b data-en="You order" data-ar="تطلب">You order</b><span data-en="Choose your plan and reserve your device" data-ar="تختار اشتراكك وتحجز جهازك">Choose your plan and reserve</span></li>
+        <li><i>2</i><b data-en="We build it" data-ar="نصنعه">We build it</b><span data-en="Assembled for your order" data-ar="يُجمَّع خصيصاً لطلبك">Assembled for your order</span></li>
+        <li><i>3</i><b data-en="Set up & tested" data-ar="ضبط واختبار">Set up & tested</b><span data-en="Configured for your car and checked" data-ar="يُضبط على سيارتك ويُفحص">Configured and checked</span></li>
+        <li><i>4</i><b data-en="Installed" data-ar="التركيب">Installed</b><span data-en="In minutes, through the OBD port" data-ar="خلال دقائق عبر منفذ OBD">In minutes via OBD</span></li>
+      </ol>
+    </div>
+
+    <h3 class="h2 rv" style="font-size:clamp(24px,3vw,34px);margin-top:80px" data-en="Chip editions" data-ar="أنواع الشريحة">Chip editions</h3>
+    <div class="models">
+      <article class="card model featured rv">
+        <span class="badge" data-en="Made to order" data-ar="تُصنع حسب الطلب">Made to order</span>
+        <h3 data-en="YAQIZ Family" data-ar="يَقِظ للأفراد">YAQIZ Family</h3>
+        <div class="price">499 <small data-en="SAR device, once" data-ar="ريال للجهاز، مرة واحدة">SAR device, once</small></div>
+        <ul>
+          <li data-en="Full chip: camera, crash sensors, GPS, 4G, OBD" data-ar="الشريحة كاملة: كاميرا، حساسات الحادث، GPS، 4G، OBD">Full chip</li>
+          <li data-en="Driver and family app" data-ar="تطبيق السائق والأسرة">Driver and family app</li>
+          <li data-en="Works with the 30 SAR/month family plan" data-ar="مع اشتراك الأسرة 30 ريال شهرياً">Works with the family plan</li>
+        </ul>
+      </article>
+      <article class="card model rv d1">
+        <span class="badge" data-en="Made to order · for companies" data-ar="تُصنع حسب الطلب · للشركات">Made to order · for companies</span>
+        <h3 data-en="YAQIZ Fleet" data-ar="يَقِظ للأساطيل">YAQIZ Fleet</h3>
+        <div class="price">499 <small data-en="SAR per vehicle, once" data-ar="ريال لكل مركبة، مرة واحدة">SAR per vehicle, once</small></div>
+        <ul>
+          <li data-en="Same chip in every vehicle, built for your fleet order" data-ar="نفس الشريحة في كل مركبة، تُصنع حسب طلب أسطولك">Same chip in every vehicle</li>
+          <li data-en="Fleet dashboard, incidents, claims and violations" data-ar="لوحة الأسطول: الحوادث والمطالبات والمخالفات">Fleet dashboard</li>
+          <li data-en="Works with the 120 SAR/vehicle/month fleet plan" data-ar="مع اشتراك الأساطيل 120 ريال للمركبة شهرياً">Works with the fleet plan</li>
+        </ul>
+      </article>
+      <article class="card model rv d2">
+        <span class="badge plan" data-en="Planned · not priced yet" data-ar="مخطط لها · السعر لم يحدد">Planned · not priced yet</span>
+        <h3 data-en="YAQIZ Lite" data-ar="يَقِظ لايت">YAQIZ Lite</h3>
+        <div class="price" style="font-size:22px;color:var(--muted)" data-en="Coming later" data-ar="لاحقاً">Coming later</div>
+        <ul>
+          <li data-en="Crash detection, GPS tracking, OBD faults" data-ar="كشف الحادث، تتبع GPS، أعطال OBD">Crash detection, GPS, OBD</li>
+          <li class="no" data-en="No cabin camera or injury assessment" data-ar="بدون كاميرا المقصورة أو تقييم الإصابة">No cabin camera</li>
+          <li data-en="A roadmap idea, shown here for transparency" data-ar="فكرة ضمن خطة التطوير، معروضة هنا للشفافية">A roadmap idea</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="next-page"><div class="wrap"><a class="card nextp rv" href="../plans/"><span class="muted" data-en="Next" data-ar="التالي">Next</span><b data-en="Plans" data-ar="الاشتراكات">Plans</b><span class="arr">→</span></a></div></section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#F0A42B" stroke-width="3.6" stroke-linecap="round"><rect x="13" y="13" width="38" height="38" rx="11"/><path d="M24 6v5M32 6v5M40 6v5M24 53v5M32 53v5M40 53v5M6 24h5M6 32h5M6 40h5M53 24h5M53 32h5M53 40h5"/><path d="M20 32 Q32 20 44 32 Q32 44 20 32 Z"/></g><circle class="pupil" cx="32" cy="32" r="4.5" fill="#1FA38A"/></svg><span data-en="YAQIZ" data-ar="يَقِظ">YAQIZ</span></a>
+        <p style="max-width:340px;margin:14px 0 0" data-en="An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia." data-ar="عينٌ لا تنام على الطريق. شريحة ذكية للسيارة من السعودية.">An eye that never sleeps on the road. A smart in-car chip made in Saudi Arabia.</p>
+      </div>
+      <div><h4 data-en="Product" data-ar="المنتج">Product</h4><a href="../about/" data-en="About us" data-ar="من نحن">About us</a><a href="../features/" data-en="Features" data-ar="المزايا">Features</a><a href="../chip/" data-en="The chip" data-ar="الشريحة">The chip</a><a href="../plans/" data-en="Plans" data-ar="الاشتراكات">Plans</a><a href="../faq/" data-en="FAQ" data-ar="الأسئلة الشائعة">FAQ</a></div>
+      <div><h4 data-en="Try it" data-ar="جرّبها">Try it</h4><a href="../../site/" data-en="Live demo" data-ar="العرض المباشر">Live demo</a><a href="../../app/" data-en="Driver app" data-ar="تطبيق السائق">Driver app</a><a href="../../dashboard/" data-en="Company dashboard" data-ar="داشبورد الشركات">Company dashboard</a><a href="../../site/#ops" data-en="Operations room" data-ar="غرفة العمليات">Operations room</a></div>
+      <div><h4 data-en="Account" data-ar="الحساب">Account</h4><a href="../account/" data-en="Sign in" data-ar="تسجيل الدخول">Sign in</a><a href="../account/?signup=1" data-en="Create account" data-ar="إنشاء حساب">Create account</a><a href="https://github.com/HarribelSA/Smart_chip" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="legal">
+      <span data-en="© 2026 YAQIZ. Student project, prototype stage." data-ar="© 2026 يَقِظ. مشروع طلابي في مرحلة النموذج الأولي.">© 2026 YAQIZ. Student project, prototype stage.</span>
+      <span data-en="Prices are proposed and will be tested with first customers. In an emergency always call 911." data-ar="الأسعار مقترحة وتُختبر مع أول العملاء. في الطوارئ اتصل دائماً بـ 911.">Prices are proposed and will be tested with first customers. In an emergency always call 911.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/yaqiz.js"></script>
+<script src="../assets/home.js"></script>
+</body>
+</html>

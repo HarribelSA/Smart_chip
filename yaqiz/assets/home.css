@@ -319,3 +319,46 @@
 .aud .card a:hover .arr{transform:translateX(4px)}
 [dir=rtl] .aud .card a .arr{transform:scaleX(-1)}
 [dir=rtl] .aud .card a:hover .arr{transform:scaleX(-1) translateX(4px)}
+/* simulator v2 */
+.road{direction:ltr}
+.hud{inset-inline:auto;left:12px;right:12px;direction:inherit}
+[dir=rtl] .hud{flex-direction:row-reverse}
+.hud div{white-space:nowrap;min-width:0}
+.hud div:last-child{flex:1;max-width:60%;overflow:hidden;text-overflow:ellipsis}
+[dir=rtl] .hud div{text-align:right}
+.hud b{font-size:17px;overflow:hidden;text-overflow:ellipsis}
+.road .bar{left:14px;right:14px;inset-inline:auto}
+[dir=rtl] .road .bar{flex-direction:row-reverse}
+.car{left:22%}
+.car .haz{opacity:0}
+.road.stop .car .haz{animation:haz .8s steps(2) infinite}
+@keyframes haz{50%{opacity:1}}
+.car .crack{opacity:0;transition:opacity .2s}
+.road.stop .car .crack{opacity:1}
+.road.hit .car{animation:hit .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hit{0%{transform:translateX(30px)}20%{transform:translateX(-6px) rotate(-4deg)}45%{transform:translateX(4px) rotate(1.5deg)}70%{transform:translateX(-2px)}100%{transform:none}}
+.wall{position:absolute;left:calc(22% + 152px);top:calc(58% - 52px);display:flex;flex-direction:column;gap:3px;opacity:0;transform:translateX(120px);transition:transform .25s ease-in,opacity .2s}
+.wall i{display:block;width:14px;height:12px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--saffron) 0 5px,#14121C 5px 10px);border:1px solid #3A3548}
+.road.stop .wall{opacity:1;transform:none}
+.smoke{position:absolute;left:calc(22% + 128px);top:calc(58% - 50px);pointer-events:none}
+.smoke i{position:absolute;width:18px;height:18px;border-radius:50%;background:rgba(165,159,178,.35);opacity:0}
+.road.stop .smoke i{animation:smoke 2.2s ease-out infinite}
+.road.stop .smoke i:nth-child(2){animation-delay:.7s;left:6px}.road.stop .smoke i:nth-child(3){animation-delay:1.4s;left:-6px}
+@keyframes smoke{0%{opacity:0;transform:translateY(0) scale(.4)}20%{opacity:.8}100%{opacity:0;transform:translateY(-46px) scale(1.8)}}
+.signal{position:absolute;left:calc(22% + 75px);top:calc(58% - 34px);width:0;height:0}
+.ring{position:absolute;left:-60px;top:-60px;width:120px;height:120px;margin:0;border-radius:50%;border:2px solid var(--saffron);opacity:0;transform:scale(.1)}
+.road.call .ring{animation:wave2 1.8s ease-out infinite}.road.call .ring.r2{animation-delay:.6s}.road.call .ring.r3{animation-delay:1.2s}
+@keyframes wave2{0%{opacity:.9;transform:scale(.1)}100%{opacity:0;transform:scale(1.6)}}
+.bubble{position:absolute;left:-30px;top:-58px;display:flex;align-items:center;gap:5px;font:700 13px Alexandria,sans-serif;color:var(--ink);background:var(--saffron);border-radius:999px;padding:5px 10px;opacity:0;transform:translateY(8px) scale(.8);transition:.35s cubic-bezier(.2,.8,.2,1);box-shadow:0 8px 20px -6px rgba(240,164,43,.7)}
+.bubble::after{content:"";position:absolute;left:24px;bottom:-5px;border:6px solid transparent;border-bottom:0;border-top-color:var(--saffron)}
+.road.call .bubble{opacity:1;transform:none}
+.road.arrive .bubble{opacity:0}
+.amb{right:-170px;left:auto;inset-inline-end:auto;transition:right 2.4s cubic-bezier(.2,.8,.2,1)}
+.road.arrive .amb{right:-170px}
+.amb{left:-170px;right:auto;transition:left 2.6s cubic-bezier(.2,.8,.2,1)}
+.road.arrive .amb{left:calc(22% - 140px);right:auto}
+@media (max-width:920px){.car{left:30%;width:120px}.wall{left:calc(30% + 122px);top:calc(58% - 46px)}.smoke{left:calc(30% + 100px);top:calc(58% - 44px)}.signal{left:calc(30% + 60px);top:calc(58% - 28px)}.amb{width:96px}.road.arrive .amb{left:calc(30% - 104px)}}
+/* hero floats: keep them off the video on phones */
+@media (max-width:620px){.stage{display:flex;flex-wrap:wrap;gap:8px}.frame{width:100%;flex:none}.float,.f1,.f2,.f3{position:static;display:flex;animation:none;flex:1 1 calc(50% - 8px);min-width:0;box-shadow:none}.f2{display:flex}.float small{display:none}.hero .wrap{gap:36px}}
+.hud div:last-child{max-width:none;text-overflow:clip}
+.road.arrive .amb .siren{animation:siren .4s steps(2) infinite}

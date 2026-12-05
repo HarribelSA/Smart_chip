@@ -95,7 +95,6 @@
   }
   function count(n) {
     var to = parseFloat(n.dataset.count), dec = (n.dataset.count.split(".")[1] || "").length, t0 = performance.now(), dur = 1600;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) dur = 1;
     (function f(t) { var p = Math.min(1, (t - t0) / dur), v = to * (1 - Math.pow(1 - p, 3)); n.textContent = v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec }); if (p < 1) requestAnimationFrame(f); })(t0);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

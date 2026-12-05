@@ -1,7 +1,7 @@
 // Home page interactions. Depends on yaqiz.js (window.Y).
 (function () {
   var Y = window.Y, $ = function (s) { return document.querySelector(s); };
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = false;
 
   // ---- splash ----
   (function () {
@@ -66,19 +66,19 @@
     running = true; cancelled = false;
     btn.firstElementChild.dataset.en = "Reset"; btn.firstElementChild.dataset.ar = "إعادة"; btn.firstElementChild.textContent = Y.t("Reset", "إعادة");
     road.classList.add("hit", "stop"); setStep(0); hS.textContent = "0"; hG.textContent = "4.6 g"; status("Crash", "حادث", "var(--ember)");
-    T(function () { road.classList.remove("hit"); hG.textContent = "0.0 g"; setStep(1); status("Reading cabin", "قراءة المقصورة", "var(--saffron)"); }, 1500);
+    T(function () { road.classList.remove("hit"); hG.textContent = "0.0 g"; setStep(1); status("Camera check", "فحص الكاميرا", "var(--saffron)"); }, 1500);
     T(function () {
       setStep(2); okq.classList.add("show"); var n = 10; okN.textContent = n;
       var iv = setInterval(function () { n--; okN.textContent = n; if (n <= 0 || cancelled || !running) { clearInterval(iv); } if (n <= 0 && !cancelled && running) call(); }, 450); timers.push(iv);
     }, 3200);
   }
   function call() {
-    okq.classList.remove("show"); setStep(3); road.classList.add("call"); status("Calling 911", "اتصال بـ 911", "var(--ember)");
-    T(function () { setStep(4); road.classList.add("arrive"); status("Help on the way", "المساعدة بالطريق", "var(--jade)"); }, 2200);
+    okq.classList.remove("show"); setStep(3); road.classList.add("call"); status("Calling 911", "اتصال 911", "var(--ember)");
+    T(function () { setStep(4); road.classList.remove("call"); road.classList.add("arrive"); status("Help coming", "الإسعاف قادم", "var(--jade)"); }, 2200);
     T(function () { setStep(5); }, 4200);
   }
   btn.addEventListener("click", run);
-  $("#okBtn").addEventListener("click", function () { cancelled = true; okq.classList.remove("show"); setStep(-1); steps[0].classList.add("done"); steps[1].classList.add("done"); steps[2].classList.add("done"); status("Cancelled by driver", "ألغاه السائق", "var(--jade)"); Y.toast("Alert cancelled. Drive safe.", "تم إلغاء البلاغ. الله يحفظك."); });
+  $("#okBtn").addEventListener("click", function () { cancelled = true; okq.classList.remove("show"); setStep(-1); steps[0].classList.add("done"); steps[1].classList.add("done"); steps[2].classList.add("done"); status("Cancelled", "أُلغي البلاغ", "var(--jade)"); Y.toast("Alert cancelled. Drive safe.", "تم إلغاء البلاغ. الله يحفظك."); });
 
   })();
   if (document.querySelector("#specs")) (function () {

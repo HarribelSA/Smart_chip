@@ -106,5 +106,6 @@ footer .legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);
 
 @keyframes look{0%,100%{translate:0 0}30%{translate:-3px 0}60%{translate:3px 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* Reduced motion: only soften big movements; the marquee, simulator and brand animations keep running (owner request). */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{transform:none}}
 [hidden]{display:none!important}

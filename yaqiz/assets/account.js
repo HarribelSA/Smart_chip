@@ -141,7 +141,6 @@
 
   // little celebration in brand colours
   function confetti() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var c = document.createElement("canvas"), x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight, P = [], cols = ["#F0A42B", "#1FA38A", "#F4EFE6", "#8E86A6"];
     c.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:95"; document.body.appendChild(c);
     for (var i = 0; i < 120; i++) P.push({ x: W / 2, y: H / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 2, r: Math.random() * 6 + 3, c: cols[i % 4], a: Math.random() * 6 });

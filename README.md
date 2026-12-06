@@ -115,7 +115,7 @@ Prices are proposals based on tracking services Saudi customers already pay for,
 ```
 main branch
 ├── README.md
-└── PythonProject/          Original desktop prototype (Python)
+└── PythonProject/          Desktop app (Python)
     ├── main.py             Tkinter dashboard: load an image or video, classify injury level, write a report
     ├── motion_detection.py Movement / stillness check with OpenCV
     ├── blood_detection.py  Red-pixel based blood check with OpenCV
@@ -134,7 +134,7 @@ gh-pages branch             Everything that is live on GitHub Pages
 └── shared/                 Language switch and live incident link between pages
 ```
 
-### Run the Python prototype
+### Run the Python desktop app
 
 ```bash
 cd PythonProject
@@ -163,13 +163,13 @@ The live demo's camera needs `http://localhost` or `https`.
 | Person and pose detection in the browser (MediaPipe) | Vehicle sensors, GPS route and OBD data |
 | Eye closure, stillness and breathing estimates from the camera | Smartwatch vitals and medical file |
 | Blood-colour detection per body area | Insurance claim and damage estimate |
-| Injury classifier (MobileNetV2) in the Python prototype | Company dashboard data (sample customers) |
+| Injury classifier (MobileNetV2) in the Python desktop app | Company dashboard data (sample customers) |
 | Website, app and dashboard interfaces | Sign-in: saved only in the browser, no server yet |
 
 ## Roadmap
 
-1. **Prototype** working today
-2. **Integrated device**: from prototype to one finished chip
+1. **Working system**: crash simulation, cabin AI, app and dashboard
+2. **Integrated device**: all parts in one finished chip
 3. **Pilot on 500 vehicles** with a company partner, measuring real accuracy and false alarms
 4. **Launch** for families, companies and insurers
 
@@ -224,7 +224,7 @@ The live demo's camera needs `http://localhost` or `https`.
 - شركات التأمين: بالتفاوض
 
 ### الحالة
-النموذج الأولي يعمل اليوم. بيانات المركبة والتأمين والداشبورد في العرض محاكاة، والتسجيل في الموقع تجريبي ومحفوظ في المتصفح فقط. الخطوة القادمة: جهاز متكامل وتجربة على 500 مركبة.
+المنظومة تعمل اليوم. بيانات المركبة والتأمين والداشبورد في العرض محاكاة، والتسجيل في الموقع تجريبي ومحفوظ في المتصفح فقط. الخطوة القادمة: جهاز متكامل وتجربة على 500 مركبة.
 
 ### الفريق
 - **الفكرة:** رزان راشد الرشيدي
